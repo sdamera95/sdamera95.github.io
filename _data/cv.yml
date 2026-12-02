@@ -1,0 +1,54 @@
+cv:
+  name: Sandeep S. Damera
+  label: Ph.D. Candidate in Electrical and Computer Engineering
+  email: sdamera@umd.edu
+
+  address:
+    city: College Park
+    region: MD
+
+  sections:
+    Education:
+      - institution: University of Maryland
+        area: Electrical and Computer Engineering
+        studyType: Ph.D. / M.S.
+        date: Expected 2027 / 2026
+        highlights:
+          - Concentration in controls, robotics, and dynamical systems.
+
+      - institution: M. N. National Institute of Technology, India
+        area: Electrical Engineering
+        studyType: B.Tech.
+        date: 2017
+        highlights:
+          - "Thesis: *On Noise Benefits in Markov Chains*."
+
+    Experience:
+      - company: Palo Alto Research Center (PARC)
+        position: Research Intern
+        date: Summer 2022
+        summary: Ab initio development of a Julia-based optimization library for security-constrained AC-OPF.
+
+      - company: CCDC U.S. Army Research Laboratory
+        position: Journeyman Fellow
+        date: Summer 2020
+        summary: Cooperative game theory and dynamical coalition formation in mobile sensor networks.
+
+    Teaching:
+      - bullet: Teaching Assistant, University of Maryland.
+      - bullet: "**Graduate level:** ENEE 660 *System Theory*, ENEE 661 *Nonlinear Control Systems*"
+      - bullet: "**Undergraduate level:** ENEE 460 *Control Systems*, ENES 489P *Hands-on Systems Engineering*"
+
+    Honors and Awards:
+      - title: NVIDIA Academic Grant Program
+        awarder: Proposal author and project collaborator
+        date: 2026
+        summary: "LA3SE: Learning Assured and Active Autonomy in Synthetic Environments (PI: J. S. Baras)."
+
+      - title: ECE Outstanding Graduate Teaching Assistant Award
+        awarder: University of Maryland
+        date: 2026
+
+      - title: Dean's Fellowship
+        awarder: University of Maryland
+        date: 2019

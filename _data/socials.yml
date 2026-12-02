@@ -1,0 +1,10 @@
+# this file contains the social media links and usernames of the author
+# the socials will be displayed in the order they are defined here
+# for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
+cv_pdf: /assets/pdf/Sandeep_S_Damera_CV.pdf
+email: sdamera@umd.edu
+github_username: sdamera95
+# TODO: fill in and uncomment
+# scholar_userid: # Google Scholar ID
+# linkedin_username:
+# orcid_id:

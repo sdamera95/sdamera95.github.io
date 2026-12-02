@@ -1,0 +1,215 @@
+// Site overrides on top of the al-folio theme.
+// Light: deep ultramarine on a ceramic cream background.
+// Dark: pure black background for OLED and mini-LED panels, with deep indigo
+// surfaces and badges and a periwinkle accent. Every text color has at least
+// 4.5:1 contrast against the background it sits on.
+
+// ------------------------------------------------------------------
+// palette
+
+:root {
+  --global-bg-color: #f5f0e6;
+  --global-card-bg-color: #fbf8f1;
+  --global-text-color: #15172b;
+  --global-text-color-light: #4f5470;
+  --global-theme-color: #1e2c86;
+  --global-hover-color: #1e2c86;
+  --global-hover-text-color: #f5f0e6;
+  --global-highlight-color: #1e2c86;
+  --global-divider-color: rgba(30, 44, 134, 0.13);
+  --site-line-color: rgba(30, 44, 134, 0.32);
+  --site-badge-bg: #1e2c86;
+  --site-badge-fg: #f5f0e6;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #000000;
+  --global-card-bg-color: #0b0a18;
+  --global-text-color: #e6e4f0;
+  --global-text-color-light: #8f8fa8;
+  --global-theme-color: #8c9eff;
+  --global-hover-color: #8c9eff;
+  --global-hover-text-color: #000000;
+  --global-highlight-color: #8c9eff;
+  --global-divider-color: #17152e;
+  --site-line-color: #33307a;
+  --site-badge-bg: #241f5c;
+  --site-badge-fg: #ddd6fe;
+}
+
+// ------------------------------------------------------------------
+// section headings, styled like the CV's section titles
+
+@mixin section-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  text-align: left;
+  border-top: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, transparent);
+  padding: 0 0 0.4rem 0;
+  margin: 2.5rem 0 1.25rem 0;
+}
+
+.publications h2.bibliography {
+  @include section-label;
+}
+
+.post article h2:has(> a[href$="/publications/"]) {
+  @include section-label;
+}
+
+.cv .card .card-title {
+  @include section-label;
+  margin-top: 0.5rem;
+}
+
+// ------------------------------------------------------------------
+// about page
+
+.profile .more-info {
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+// on phones the profile photo stacks above the text; keep it from filling the screen
+@media (max-width: 575.98px) {
+  .profile img {
+    max-width: 60%;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+// the text keeps its own column beside the photo instead of wrapping under it
+.post article > .clearfix {
+  display: flow-root;
+}
+
+.post article h2:has(> a[href$="/publications/"]) {
+  clear: both;
+}
+
+// on phones the photo block takes the full width and the text starts below it
+@media (max-width: 575.98px) {
+  .post article > .profile {
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .post article > .clearfix {
+    clear: both;
+  }
+}
+
+// CV, email, Scholar and GitHub icons under the photo
+.profile .profile-social {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-top: 0.75rem;
+}
+
+.profile .profile-social a {
+  margin: 0 0.45rem;
+  color: var(--global-text-color);
+}
+
+.profile .profile-social a:hover {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+// ------------------------------------------------------------------
+// publications
+
+// the entry text takes all the width beside the venue badge; the theme
+// reserves two empty columns for thumbnails, which this site does not use
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 {
+    flex: 1 1 0%;
+    max-width: none;
+    min-width: 0; // the hidden BibTeX block would otherwise set the minimum width
+  }
+}
+
+// on narrow screens the badge stacks above the entry; keep it badge-sized.
+// The theme's .w-100 sets width: 100% !important inside a cascade layer, which
+// an unlayered !important cannot override, so cap max-width instead.
+@media (max-width: 575.98px) {
+  .publications ol.bibliography li .abbr .badge {
+    max-width: max-content;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+// venue badges: blue fill with light text in both modes
+.publications ol.bibliography li .abbr abbr {
+  background-color: var(--site-badge-bg);
+  color: var(--site-badge-fg) !important;
+}
+
+// link buttons (DOI, arXiv, Bib, Code) outlined in the blue line color
+.publications ol.bibliography li .links a.btn {
+  color: var(--global-text-color);
+  border: 1px solid var(--site-line-color);
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+
+// own name in bold, as in the CV, instead of underlined
+.publications ol.bibliography li .author > em {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+#bibsearch {
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--site-line-color);
+  border-radius: 0.25rem;
+}
+
+#bibsearch::placeholder {
+  color: var(--global-text-color-light);
+}
+
+// ------------------------------------------------------------------
+// CV page: v1.2 ships without the Bootstrap list and table resets
+
+.cv .card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.cv ul.list-group {
+  list-style: none;
+  padding-left: 0;
+}
+
+.cv table.table-cv td {
+  border-top: 0;
+  padding: 0;
+}
+
+// dates as plain muted text, as in the CV, so long dates wrap instead of overflowing
+.cv .card .list-group-item .badge {
+  background-color: transparent !important;
+  color: var(--global-text-color-light) !important;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 0.85rem;
+  white-space: normal;
+  min-width: 0 !important;
+  padding: 0;
+}

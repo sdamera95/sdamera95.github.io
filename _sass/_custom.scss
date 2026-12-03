@@ -57,8 +57,19 @@ html[data-theme="dark"] {
   @include section-label;
 }
 
-.post article h2:has(> a[href$="/publications/"]) {
+.post article h2:has(> a[href$="/publications/"]),
+.post article h2:has(> a[href$="/news/"]) {
   @include section-label;
+  clear: both;
+}
+
+// news: dates as plain secondary text beside one-line items
+.news table th {
+  font-weight: 400;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--global-text-color-light);
+  padding-left: 0;
 }
 
 .cv .card .card-title {

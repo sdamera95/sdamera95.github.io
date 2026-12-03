@@ -1,11 +1,10 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
 description:
-nav: false
-sitemap: false
-nav_order: 3
+nav: true
+nav_order: 2
 display_categories:
 horizontal: false
 ---

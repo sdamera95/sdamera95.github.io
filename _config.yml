@@ -26,10 +26,6 @@ back_to_top: true # set to false to disable the back to top button
 # Theme
 # -----------------------------------------------------------------------------
 
-# repo color theme
-# the extra parameters recolor the cards to the site palette
-repo_theme_light: "default&bg_color=FBF8F1&title_color=1E2C86&text_color=4F5470&icon_color=1E2C86&border_color=DCD6CB" # https://github.com/stats-organization/github-stats-extended/blob/master/packages/core/src/themes/README.md
-repo_theme_dark: "dark&bg_color=0B0A18&title_color=8C9EFF&text_color=8F8FA8&icon_color=8C9EFF&border_color=241F5C" # https://github.com/stats-organization/github-stats-extended/blob/master/packages/core/src/themes/README.md
 # Off by default: addresses are then split at build time so the HTML contains no
 # `user@host` and no `mailto:` for harvesters to scrape, and clicking one copies
 # it to the clipboard instead of opening a mail client.
@@ -150,16 +146,16 @@ related_blog_posts:
 # Giscus comments (RECOMMENDED)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
 giscus:
-  repo: # <your-github-user-name>/<your-github-repo-name>
-  repo_id: # leave empty or specify your repo_id (see https://giscus.app/)
-  category: Comments # name of the category under which discussions will be created
-  category_id: # leave empty or specify your category_id (see https://giscus.app/)
-  mapping: title # identify discussions by post title
+  repo: sdamera95/sdamera95.github.io # also set at build time by deploy.yml
+  repo_id: R_kgDOWEDFag
+  category: Announcements # only the owner and giscus can open discussions here
+  category_id: DIC_kwDOWEDFas4DMexO
+  mapping: pathname # one discussion per page path
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions
   input_position: bottom # whether to display input form below (bottom) or above (top) the comments
-  dark_theme: dark # name of the dark color scheme (preferred works well with al-folio dark mode)
-  light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
+  dark_theme: transparent_dark # blends with the pure black background
+  light_theme: light
   emit_metadata: 0
   lang: en
 
@@ -187,6 +183,8 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
+  news:
+    output: false # one-line items shown inline; no page per item
   projects:
     output: true
 

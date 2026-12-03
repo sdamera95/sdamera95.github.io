@@ -1,8 +1,0 @@
-repo_description_lines_max: 2
-
-github_repos:
-  - SEIL-ISR/IDDMBSE
-  - SEIL-ISR/ros2-sysmlv2
-  - sdamera95/SparseMax-dSTL
-  - sdamera95/DiffTernLGN
-  - sdamera95/robo-lean

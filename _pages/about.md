@@ -17,7 +17,9 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: false
+  enabled: true
+  scrollable: true # adds a scroll bar beyond 3 items
+  limit: 5 # newest items shown on About; all of them on /news/
 
 latest_posts:
   enabled: false

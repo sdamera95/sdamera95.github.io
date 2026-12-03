@@ -117,17 +117,17 @@ html[data-theme="dark"] {
   }
 }
 
-// CV, email, Scholar, GitHub, LinkedIn and ORCID icons under the photo. A flex row
-// with a fixed gap ignores the whitespace between the links, so all six fit on one
-// line in the narrow photo column; they still wrap on screens too narrow for that.
+// CV, email, Scholar, GitHub and LinkedIn icons under the photo. A flex row with a
+// fixed gap ignores the whitespace between the links, so they fit on one line in the
+// narrow photo column; they still wrap on screens too narrow for that.
 .profile .profile-social {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55em;
-  // the photo column is about 29% of the window and the row about 9em wide, so
-  // 2.9vw keeps all six icons on one line until the layout stacks at 576px
+  // the photo column is about 29% of the window and a row of six icons about 9em
+  // wide, so 2.9vw keeps the row on one line until the layout stacks at 576px
   font-size: clamp(1rem, 2.9vw, 1.6rem);
   margin-top: 0.75rem;
 }

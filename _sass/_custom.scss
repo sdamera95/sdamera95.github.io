@@ -117,15 +117,29 @@ html[data-theme="dark"] {
   }
 }
 
-// CV, email, Scholar and GitHub icons under the photo
+// CV, email, Scholar, GitHub, LinkedIn and ORCID icons under the photo. A flex row
+// with a fixed gap ignores the whitespace between the links, so all six fit on one
+// line in the narrow photo column; they still wrap on screens too narrow for that.
 .profile .profile-social {
-  text-align: center;
-  font-size: 1.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55em;
+  // the photo column is about 29% of the window and the row about 9em wide, so
+  // 2.9vw keeps all six icons on one line until the layout stacks at 576px
+  font-size: clamp(1rem, 2.9vw, 1.6rem);
   margin-top: 0.75rem;
 }
 
+// stacked layout on phones: the row has the full width
+@media (max-width: 575.98px) {
+  .profile .profile-social {
+    font-size: 1.6rem;
+  }
+}
+
 .profile .profile-social a {
-  margin: 0 0.45rem;
   color: var(--global-text-color);
 }
 

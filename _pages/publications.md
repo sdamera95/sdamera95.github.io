@@ -3,6 +3,7 @@ layout: page
 permalink: /publications/
 title: Publications
 description: Grouped by research area.
+meta_description: Publications of Sai Sandeep Damera in robot learning and controls, model-based systems engineering for robotics, neurosymbolic AI, and cybersecurity for robotics.
 nav: true
 nav_order: 1
 ---

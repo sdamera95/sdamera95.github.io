@@ -3,6 +3,7 @@ layout: page
 title: Projects
 permalink: /projects/
 description:
+meta_description: "Research software by Sai Sandeep Damera: IDDMBSE, ros2-sysmlv2, SparseMax-∂STL, DiffTernLGN, and Robo Lean."
 nav: true
 nav_order: 2
 display_categories:

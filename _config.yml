@@ -3,12 +3,13 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
-first_name: Sandeep
-middle_name: S.
+first_name: Sai Sandeep
+middle_name:
 last_name: Damera
+alternate_name: Sandeep S. Damera # the name on the CV; listed as alternateName in the Schema.org block
 contact_note:
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Sandeep S. Damera, Ph.D. candidate in Electrical and Computer Engineering at the University of Maryland, College Park.
+description: >- # ">" joins the lines below into one; "-" drops the final newline, which would break the JSON-LD block in the page head
+  Sai Sandeep Damera, Ph.D. candidate in Electrical and Computer Engineering at the University of Maryland, College Park.
   Learning-based control, formal methods, model-based systems engineering, and cybersecurity for robotics.
 footer_text:
 keywords: robotics, learning-based control, model predictive control, signal temporal logic, formal methods, neurosymbolic AI, model-based systems engineering, SysML v2, ROS2, encrypted control

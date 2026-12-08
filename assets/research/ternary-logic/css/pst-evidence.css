@@ -1,0 +1,71 @@
+/* Series colours and table view for the two evidence figures of the first
+   paper (scaling-gap, wdbc-abstention). Class names carry rx-pe- so they
+   cannot collide with other figures' files, which the page loads together.
+   Red, amber and green are taken by False, Unknown and True on this page,
+   and orange is too close to the Unknown amber under protanopia, so the
+   series are a blue and a magenta, checked for colour-blind separation and
+   contrast on the light and the dark card surface. */
+
+.rx-fig {
+  --rx-pe-c1: #257de0;
+  --rx-pe-c2: #e24d8b;
+  --rx-pe-band: 42%;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --rx-pe-c1: #338ced;
+  --rx-pe-c2: #e24d8b;
+  --rx-pe-band: 58%;
+}
+
+.rx-pe-c1 { fill: var(--rx-pe-c1); }
+.rx-pe-c2 { fill: var(--rx-pe-c2); }
+.rx-pe-s-c1 { stroke: var(--rx-pe-c1); }
+.rx-pe-s-c2 { stroke: var(--rx-pe-c2); }
+.rx-pe-c1-tint { fill: color-mix(in srgb, var(--rx-pe-c1) var(--rx-tint), var(--rx-surface)); }
+.rx-pe-c2-tint { fill: color-mix(in srgb, var(--rx-pe-c2) var(--rx-tint), var(--rx-surface)); }
+.rx-pe-c1-band { fill: color-mix(in srgb, var(--rx-pe-c1) var(--rx-pe-band), var(--rx-surface)); }
+.rx-pe-c2-band { fill: color-mix(in srgb, var(--rx-pe-c2) var(--rx-pe-band), var(--rx-surface)); }
+.rx-pe-s-surface { stroke: var(--rx-surface); }
+.rx-pe-hit { fill: transparent; cursor: pointer; }
+
+.rx-pe-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--rx-mute);
+}
+
+.rx-pe-tablewrap {
+  overflow-x: auto;
+}
+
+.rx-pe-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rx-ink);
+}
+
+.rx-pe-table th,
+.rx-pe-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rx-pe-table th {
+  font-weight: 500;
+  color: var(--rx-mute);
+}
+
+.rx-pe-table th:first-child,
+.rx-pe-table td:first-child {
+  text-align: left;
+}
+
+.rx-pe-table .rx-dim {
+  color: var(--rx-mute);
+}

@@ -1,0 +1,131 @@
+/* Evidence figures of the second paper (dropout-replay, pointmaze-table).
+   The three monitor colours are checked for colour-blind and normal-vision
+   separation and for contrast against the light and the dark card surface,
+   and are kept away from the truth-value colours. Each series also has its
+   own marker shape. */
+
+.rx-fig {
+  --rx-ctq: #1a95d8;
+  --rx-qtc: #524bc2;
+  --rx-rnn: #822b6a;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --rx-ctq: #1a95d8;
+  --rx-qtc: #5f5bd3;
+  --rx-rnn: #a24988;
+}
+
+.rx-ctq { fill: var(--rx-ctq); }
+.rx-qtc { fill: var(--rx-qtc); }
+.rx-rnn { fill: var(--rx-rnn); }
+.rx-s-ctq { stroke: var(--rx-ctq); }
+.rx-s-qtc { stroke: var(--rx-qtc); }
+.rx-s-rnn { stroke: var(--rx-rnn); }
+
+.rx-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--rx-mute);
+}
+
+/* tables */
+
+.rx-scroll {
+  overflow-x: auto;
+}
+
+.rx-table {
+  width: 100%;
+  margin: 0.6rem 0 0;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--rx-ink);
+}
+
+.rx-table th,
+.rx-table td {
+  padding: 0.3rem 0.45rem;
+  border-bottom: 1px solid var(--rx-line);
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.rx-table th {
+  font-weight: 500;
+  color: var(--rx-mute);
+}
+
+.rx-table thead th {
+  border-bottom-color: var(--rx-mute);
+}
+
+.rx-table .rx-l {
+  text-align: left;
+}
+
+.rx-table th[colspan],
+.rx-table td[colspan] {
+  text-align: center;
+}
+
+.rx-table td.rx-l {
+  white-space: normal;
+}
+
+.rx-table .rx-n {
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-table .rx-soft {
+  color: var(--rx-mute);
+  font-size: 0.92em;
+}
+
+.rx-table .rx-task {
+  display: block;
+  font-size: 0.92em;
+  color: var(--rx-mute);
+}
+
+/* On a phone the table scrolls sideways; the row names stay in view. */
+.rx-table tbody th,
+.rx-table tfoot th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--rx-surface);
+}
+
+/* formulas stay on one line */
+.rx-table .rx-formula {
+  font-size: 1.02em;
+  white-space: nowrap;
+}
+
+.rx-fig .rx-always {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0 0.08em 0 0.04em;
+  border: 1.3px solid currentColor;
+  border-radius: 1px;
+  vertical-align: -0.02em;
+}
+
+/* the highest value in a row within the group shown: bold and boxed */
+.rx-table .rx-best span.rx-v {
+  font-weight: 700;
+  outline: 1px solid var(--rx-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.rx-table tfoot th,
+.rx-table tfoot td {
+  border-bottom: none;
+  border-top: 1px solid var(--rx-mute);
+}

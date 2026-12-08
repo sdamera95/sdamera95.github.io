@@ -238,3 +238,44 @@ html[data-theme="dark"] {
   min-width: 0 !important;
   padding: 0;
 }
+
+// ------------------------------------------------------------------
+// research index: one linked block per research area
+
+.research-areas {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.research-area {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--site-line-color);
+  border-radius: 8px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    color: var(--global-theme-color);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .research-area-papers {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}

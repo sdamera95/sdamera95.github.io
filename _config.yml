@@ -192,6 +192,9 @@ collections:
     output: false # one-line items shown inline; no page per item
   projects:
     output: true
+  research:
+    output: true # one page per research area, at /research/<name>/
+    permalink: /research/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings

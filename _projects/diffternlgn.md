@@ -12,5 +12,6 @@ Standard differentiable logic gate networks learn a softmax distribution over a 
 
 The target application is learning Signal Temporal Logic (STL) specifications from trajectory data. The core library is application-agnostic.
 
+- Research overview with interactive figures: [Ternary logic gate networks]({{ '/research/ternary-logic-gate-networks/' | relative_url }})
 - Code: [sdamera95/DiffTernLGN](https://github.com/sdamera95/DiffTernLGN)
 - Paper: International Conference on Neuro-symbolic Systems (NeuS) 2026, [arXiv:2603.00302](https://arxiv.org/abs/2603.00302)

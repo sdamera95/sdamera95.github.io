@@ -1,0 +1,55 @@
+/* spot-monitor: a recorded run of the Spot testbed beside its video.
+   The page links every file in this folder, so every rule is scoped to the
+   figure's own classes. The two-column switch is made in JavaScript from the
+   root's width (class rx-spot-wide), because the figure's box is not the window. */
+
+/* the video column is capped so that at the widest box the figure stays
+   about 520 px tall; below about 1090 px the split is 56 to 44 */
+.rx-spot.rx-spot-wide {
+  display: grid;
+  grid-template-columns: minmax(0, min(56%, 610px)) minmax(0, 1fr);
+  gap: 0 1.1rem;
+  align-items: start;
+}
+
+.rx-spot .rx-controls {
+  flex-wrap: nowrap;
+  margin-top: 0.5rem;
+}
+
+/* the shared 9rem slider would be five ticks per pixel on the longer run */
+.rx-spot .rx-controls input[type="range"].rx-spot-scrub {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 5rem;
+}
+
+.rx-spot .rx-readout {
+  margin-top: 0.35rem;
+}
+
+.rx-spot-wide .rx-readout,
+.rx-spot-wide .rx-spot-note {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rx-spot-note {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--rx-mute);
+}
+
+.rx-spot-right {
+  margin-top: 0.75rem;
+}
+
+.rx-spot-wide .rx-spot-right {
+  margin-top: 0;
+}
+
+.rx-spot-plot {
+  cursor: col-resize;
+}

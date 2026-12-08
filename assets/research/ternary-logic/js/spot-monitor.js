@@ -356,7 +356,7 @@ function build(root, d, fig) {
     sync();
     const r = run(), token = ++seq;
     tries = 0;
-    note.textContent = "Recorded run of the teacher policy, from the monitor's training set.";
+    note.textContent = "Recorded run of the teacher policy.";
     scrub.max = r.n - 1;
     tick = 0;
     layout(true);

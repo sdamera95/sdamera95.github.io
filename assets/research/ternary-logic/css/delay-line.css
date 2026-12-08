@@ -1,0 +1,48 @@
+/* delay-line figure: the input stream is a row of real buttons laid over
+   the same columns as the drawing below it (x from 20 to 540 of 560). */
+
+.rx-dl-head {
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+  margin-bottom: 0.25rem;
+}
+
+.rx-controls.rx-dl-in {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0 calc(100% * 20 / 560);
+}
+
+.rx-dl-in button {
+  min-width: 0;
+  height: 1.7rem;
+  margin: 0 1px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rx-ink);
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.rx-dl-in button.f { background: color-mix(in srgb, var(--rx-f) var(--rx-tint), var(--rx-surface)); border-color: var(--rx-f); }
+.rx-dl-in button.u { background: color-mix(in srgb, var(--rx-u) var(--rx-tint), var(--rx-surface)); border-color: var(--rx-u); }
+.rx-dl-in button.t { background: color-mix(in srgb, var(--rx-t) var(--rx-tint), var(--rx-surface)); border-color: var(--rx-t); }
+.rx-dl-in button.later { opacity: 0.5; }
+.rx-dl-in button.now { box-shadow: 0 0 0 2px var(--rx-accent); }
+
+.rx-dl-in button:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .rx-dl {
+    min-width: var(--rx-minw, 480px);
+  }
+}

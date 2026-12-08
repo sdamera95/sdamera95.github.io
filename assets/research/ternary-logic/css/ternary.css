@@ -312,6 +312,14 @@ html[data-theme="dark"] .rx-fig {
   min-width: 0;
 }
 
+/* A display equation wider than the text column scrolls inside its own box.
+   The theme has this rule, but MathJax creates mjx-container in the browser, so
+   the build's unused-CSS pass finds no such element and drops it. */
+
+mjx-container[jax="CHTML"][display="true"] {
+  overflow-x: auto;
+}
+
 /* The demo at the top of the page is wider than the text column: it is centred
    on the column and may use up to 1180px of the window. */
 

@@ -1,0 +1,107 @@
+/* handoff-loop: the hold-up closed loop, the scene beside its timeline.
+   The page links every file in this folder, so every rule is scoped to the
+   figure's own classes. The two-column switch is made in JavaScript from the
+   root's width (class sm-handoff-loop-wide), because the figure's box is not
+   the window. */
+
+.sm-handoff-loop.sm-handoff-loop-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 1.4rem;
+  align-items: start;
+}
+
+.sm-handoff-loop .rx-controls {
+  margin-top: 0.35rem;
+}
+
+.sm-handoff-loop-wide .rx-controls {
+  flex-wrap: nowrap;
+}
+
+/* the shared 9rem slider would be several samples per pixel; on a narrow
+   screen it takes a line of its own */
+.sm-handoff-loop .rx-controls input[type="range"].sm-handoff-loop-scrub {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 5rem;
+}
+
+/* one line beside the timeline holds up to two arms in four cells each */
+.sm-handoff-loop .rx-readout {
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+}
+
+.sm-handoff-loop-wide .rx-readout {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-handoff-loop-right {
+  margin-top: 0.9rem;
+}
+
+.sm-handoff-loop-wide .sm-handoff-loop-right {
+  margin-top: 0;
+}
+
+.sm-handoff-loop .rx-key {
+  margin-top: 0.45rem;
+}
+
+.sm-handoff-loop-plot {
+  cursor: col-resize;
+}
+
+/* each arm's series colour, for its capsules */
+.sm-handoff-loop-r { --a: var(--sm-p); }
+.sm-handoff-loop-l { --a: var(--sm-g); }
+
+/* labels drawn over the moving arms keep a rim of the card colour */
+.sm-handoff-loop-halo {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.rx-key .sm-handoff-loop-dash::before {
+  width: 1.2em;
+  height: 0;
+  border-top: 1.5px dashed var(--rx-ink);
+  border-radius: 0;
+  background: none;
+  vertical-align: middle;
+}
+
+.sm-handoff-loop-rim {
+  stroke: var(--rx-surface);
+}
+
+/* the drawing keeps its own height; the link meshes are on a canvas on the
+   drawing's box, beneath the drawing, which keeps the trails, cells and
+   labels above the arms */
+.sm-handoff-loop-view {
+  position: relative;
+}
+
+.sm-handoff-loop .sm-handoff-loop-view > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sm-handoff-loop .sm-handoff-loop-view > svg {
+  position: relative;
+}
+
+/* a capsule per link: the series colour, lighter on the lit side and darker
+   on the far side, inside a darker edge */
+.sm-handoff-loop-k0 { stop-color: color-mix(in srgb, var(--a) 78%, white); }
+.sm-handoff-loop-k1 { stop-color: color-mix(in srgb, var(--a) 62%, white); }
+.sm-handoff-loop-k2 { stop-color: var(--a); }
+.sm-handoff-loop-k3 { stop-color: color-mix(in srgb, var(--a) 66%, black); }
+.sm-handoff-loop-edge { stroke: color-mix(in srgb, var(--a) 48%, black); }

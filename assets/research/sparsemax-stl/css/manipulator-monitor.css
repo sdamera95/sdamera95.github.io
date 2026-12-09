@@ -1,0 +1,67 @@
+/* The manipulator monitor: the video with the controls and readout beside it,
+   the drawing below; stacked on a phone. */
+
+.sm-manipulator-monitor-top {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(12rem, 1fr);
+  gap: 0.6rem 0.9rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .sm-manipulator-monitor-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sm-manipulator-monitor-video video {
+  aspect-ratio: 2 / 1;
+  cursor: pointer;
+}
+
+.sm-manipulator-monitor-side .rx-controls {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
+.sm-manipulator-monitor-side .rx-controls input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.sm-manipulator-monitor-readout {
+  margin-top: 0.45rem;
+  line-height: 1.45;
+}
+
+.sm-manipulator-monitor-head {
+  margin-top: 0.2rem;
+}
+
+.sm-manipulator-monitor-grid {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 1em;
+}
+
+.sm-manipulator-monitor-grid > span:nth-child(2n) {
+  text-align: right;
+}
+
+.sm-manipulator-monitor-sw {
+  display: inline-block;
+  width: 0.9em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  border-top: 2px solid var(--k);
+}
+
+.sm-manipulator-monitor-sw-e { --k: var(--rx-ink); }
+.sm-manipulator-monitor-sw-l { --k: var(--sm-l); }
+.sm-manipulator-monitor-sw-q { --k: var(--sm-q); }
+.sm-manipulator-monitor-sw-p { --k: var(--sm-l); border-top-style: dashed; }
+
+.sm-manipulator-monitor-plot {
+  margin-top: 0.6rem;
+}

@@ -3,7 +3,7 @@ layout: page
 title: Research
 permalink: /research/
 description:
-meta_description: "Research areas of Sai Sandeep Damera, each explained with interactive figures: ternary logic gate networks for learning and monitoring, and SparseMax-∂STL for planning and control under signal temporal logic."
+meta_description: "Research areas of Sai Sandeep Damera, each explained with interactive figures: ternary logic gate networks for learning and monitoring, SparseMax-∂STL for planning and control under signal temporal logic, and contract-based design for agentic systems engineering of robot autonomy stacks."
 nav: true
 nav_order: 0
 ---

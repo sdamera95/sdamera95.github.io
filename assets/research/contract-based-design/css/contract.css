@@ -1,0 +1,66 @@
+/* Series colours of the contract-based design page. They follow the paper's
+   figures (assumptions amber, guarantees and fixed components blue) with a
+   green for the quotient-derived requirement and a purple for the
+   mission-only one, and were stepped with a palette validator against the
+   site's card surfaces, every pair, in both themes. A natural-language task
+   is drawn in the muted ink, dashed. A violation is never a colour: it is a
+   cross or a hatched region in the text ink, with its label. */
+
+.rx-fig {
+  --cb-a: #b87400;
+  --cb-g: #0072b2;
+  --cb-q: #009e73;
+  --cb-m: #a9448a;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --cb-a: #c98a1e;
+  --cb-g: #2f8fd6;
+  --cb-q: #12ad82;
+  --cb-m: #b8559a;
+}
+
+.cb-a { fill: var(--cb-a); }
+.cb-g { fill: var(--cb-g); }
+.cb-q { fill: var(--cb-q); }
+.cb-m { fill: var(--cb-m); }
+.cb-s-a { stroke: var(--cb-a); }
+.cb-s-g { stroke: var(--cb-g); }
+.cb-s-q { stroke: var(--cb-q); }
+.cb-s-m { stroke: var(--cb-m); }
+
+.cb-a-tint { fill: color-mix(in srgb, var(--cb-a) var(--rx-tint), var(--rx-surface)); }
+.cb-g-tint { fill: color-mix(in srgb, var(--cb-g) var(--rx-tint), var(--rx-surface)); }
+.cb-q-tint { fill: color-mix(in srgb, var(--cb-q) var(--rx-tint), var(--rx-surface)); }
+.cb-m-tint { fill: color-mix(in srgb, var(--cb-m) var(--rx-tint), var(--rx-surface)); }
+
+/* a neutral band or region behind marks, and a neutral fill for inactive cells */
+.cb-shade { fill: color-mix(in srgb, var(--rx-mute) 14%, var(--rx-surface)); }
+.cb-shade-strong { fill: color-mix(in srgb, var(--rx-mute) 30%, var(--rx-surface)); }
+
+/* the natural-language task and other unformalised series */
+.cb-s-n { stroke: var(--rx-mute); stroke-dasharray: 4 3; }
+
+/* a violated clause, a counterexample, a refused delivery */
+.cb-s-x { stroke: var(--rx-ink); stroke-width: 1.6; fill: none; }
+
+.rx-key .ka { --k: var(--cb-a); }
+.rx-key .kg { --k: var(--cb-g); }
+.rx-key .kq { --k: var(--cb-q); }
+.rx-key .km { --k: var(--cb-m); }
+.rx-key .ke { --k: var(--rx-ink); }
+.rx-key .kn { --k: var(--rx-mute); }
+
+/* a clause or formula as the kernel renders it */
+.cb-formula {
+  font-family: var(--rx-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--rx-ink);
+  overflow-wrap: anywhere;
+}
+
+/* typeset formulas: a formula is a row of pieces that wraps between them */
+.cb-math { line-height: 1.75; }
+.cb-math-part { white-space: nowrap; }
+.cb-math mjx-container { margin: 0 !important; }

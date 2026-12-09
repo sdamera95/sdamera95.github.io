@@ -1,0 +1,173 @@
+/* three aspect cards in a row, the reliance arrows drawn over the board */
+.cb-reliance-order-top {
+  margin: 0 0 0.25rem;
+}
+
+.cb-reliance-order-top label,
+.cb-reliance-order-top select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cb-reliance-order-board {
+  position: relative;
+  padding: 22px 0 18px;
+}
+
+.cb-reliance-order-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 26px;
+}
+
+.cb-reliance-order-card {
+  padding: 0.4rem 0.45rem 0.45rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.cb-reliance-order-name {
+  font-weight: 500;
+}
+
+.cb-reliance-order-sym,
+.cb-reliance-order-tool,
+.cb-reliance-order-dim,
+.cb-reliance-order-key,
+.cb-reliance-order-count {
+  color: var(--rx-mute);
+}
+
+.cb-reliance-order-tool {
+  font-size: 0.75rem;
+}
+
+.cb-reliance-order-relies {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.72rem;
+  color: var(--rx-mute);
+}
+
+.cb-reliance-order-relies label {
+  color: var(--rx-ink);
+  align-items: flex-start;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.cb-reliance-order-relies input {
+  margin: 0.12rem 0 0;
+  accent-color: var(--cb-a);
+}
+
+.rx-stage svg.cb-reliance-order-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.cb-reliance-order-halo {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+}
+
+.cb-reliance-order-key {
+  font-size: 0.75rem;
+}
+
+.cb-reliance-order-verdict {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.cb-reliance-order-why {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.cb-reliance-order-more {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+}
+
+.cb-reliance-order-count {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.cb-reliance-order-details {
+  margin-top: 0.6rem;
+}
+
+.cb-reliance-order-statements .cb-formula {
+  font-size: 0.78rem;
+}
+
+.cb-reliance-order-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.rx-fig table.cb-reliance-order-table {
+  width: auto;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border-collapse: collapse;
+  caption-side: bottom;
+}
+
+.rx-fig .cb-reliance-order-table tr,
+.rx-fig .cb-reliance-order-table th,
+.rx-fig .cb-reliance-order-table td {
+  padding: 0.05rem 0.7rem 0.05rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--rx-ink);
+}
+
+.rx-fig .cb-reliance-order-table th {
+  color: var(--rx-mute);
+}
+
+.rx-fig .cb-reliance-order-table caption {
+  padding: 0.15rem 0 0;
+  text-align: left;
+  color: var(--rx-ink);
+}
+
+.rx-stage svg.cb-reliance-order-grid {
+  width: min(100%, 300px);
+}
+
+@media (max-width: 640px) {
+  .cb-reliance-order-scroll {
+    overflow-x: auto;
+  }
+
+  .cb-reliance-order-board,
+  .cb-reliance-order-key {
+    min-width: 560px;
+  }
+}

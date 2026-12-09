@@ -1,0 +1,6 @@
+/* key swatch for the dispatched requirement's outlined bars */
+
+.rx-key .cb-contract-variants-kd::before {
+  background: color-mix(in srgb, var(--cb-q) var(--rx-tint), var(--rx-surface));
+  box-shadow: inset 0 0 0 1.2px var(--cb-q);
+}

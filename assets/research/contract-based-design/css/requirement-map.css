@@ -1,0 +1,62 @@
+/* The map beside its verdict, the moment on the line below. */
+
+.cb-requirement-map-top {
+  --rx-left: 1.25fr;
+  --rx-right: 1fr;
+}
+
+.cb-requirement-map-verdict {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--rx-ink);
+}
+
+.cb-requirement-map-formula {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--rx-ink);
+}
+
+/* a tap or a press anywhere on the plane places the handle; a drag starts on the handle on a phone,
+   so that a finger on the map still scrolls the page */
+.cb-requirement-map-plot,
+.cb-requirement-map-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.cb-requirement-map-handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.cb-requirement-map-handle:focus-visible .cb-requirement-map-ring {
+  stroke: var(--rx-accent);
+  stroke-width: 2.6;
+}
+
+/* labels over the shaded plane keep a rim of the card colour */
+.cb-requirement-map-halo {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.cb-requirement-map-scene {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .cb-requirement-map-scene {
+    overflow-x: auto;
+  }
+}
+
+.cb-requirement-map-count {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--rx-mute);
+}

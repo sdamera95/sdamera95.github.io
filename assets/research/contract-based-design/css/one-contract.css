@@ -1,0 +1,225 @@
+/* one clause of the dispatched requirement in its four uses */
+
+.cb-one-contract-lede {
+  margin-bottom: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--rx-mute);
+}
+
+.cb-one-contract-grid {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+.rx-controls.cb-one-contract-list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin-top: 0;
+}
+
+.cb-one-contract-clause {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.cb-one-contract-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  width: 100%;
+}
+
+.cb-one-contract-keeps {
+  font-size: 0.72rem;
+  color: var(--rx-mute);
+}
+
+.cb-one-contract-swatch {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.3em;
+  border-radius: 2px;
+  background: var(--cb-g);
+}
+
+.cb-one-contract-mini {
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.cb-one-contract-group {
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--rx-mute);
+}
+
+.cb-one-contract-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cb-one-contract-headline {
+  margin-bottom: 0.45rem;
+  line-height: 1.45;
+}
+
+.cb-one-contract-headname {
+  margin-right: 0.6em;
+  font-size: 0.76rem;
+  color: var(--rx-mute);
+}
+
+.cb-one-contract-big {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.cb-one-contract-head {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: var(--rx-mute);
+}
+
+.rx-fig pre.cb-one-contract-pre {
+  max-height: 2.95rem;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  overflow: auto;
+  border: 1px solid var(--rx-line);
+  border-radius: 4px;
+  background: none;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.cb-one-contract-panel .cb-one-contract-small {
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+/* the kernel's tree: each node on its own line, joined to its parent by an elbow */
+
+.cb-one-contract-tree {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--rx-ink);
+}
+
+.cb-one-contract-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cb-one-contract-tree ul ul {
+  margin-left: 0.4rem;
+}
+
+.cb-one-contract-tree ul ul li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.cb-one-contract-tree ul ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.7rem;
+  height: 0.75em;
+  border-left: 1px solid var(--rx-line);
+  border-bottom: 1px solid var(--rx-line);
+}
+
+.cb-one-contract-tree ul ul li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  bottom: 0;
+  border-left: 1px solid var(--rx-line);
+}
+
+.cb-one-contract-tree .cb-math {
+  line-height: 1.3;
+}
+
+.cb-one-contract-edge {
+  margin-right: 0.4em;
+  font-size: 0.7rem;
+  color: var(--rx-mute);
+}
+
+.cb-one-contract-live {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rx-line);
+}
+
+.rx-controls.cb-one-contract-pick {
+  margin-top: 0;
+}
+
+.cb-one-contract-pick .cb-one-contract-head {
+  margin: 0;
+}
+
+.cb-one-contract-pick select {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.8rem;
+}
+
+.cb-one-contract-line {
+  display: inline-block;
+  width: 18px;
+  border-top: 3px solid var(--cb-q);
+}
+
+.cb-one-contract-mission-only {
+  border-top-color: var(--cb-m);
+}
+
+.cb-one-contract-natural-language {
+  border-top: 2px dashed var(--rx-mute);
+}
+
+.rx-readout.cb-one-contract-says {
+  margin-top: 0.3rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .cb-one-contract-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rx-controls.cb-one-contract-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cb-one-contract-group {
+    flex-basis: 100%;
+  }
+}

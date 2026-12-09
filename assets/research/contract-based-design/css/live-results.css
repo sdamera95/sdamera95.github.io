@@ -1,0 +1,20 @@
+/* round key swatches, as the dots; the natural-language task dashed; the cross */
+
+.cb-live-results-key span::before {
+  border-radius: 50%;
+}
+
+.rx-key .cb-live-results-kn::before {
+  background: none;
+  border: 1.5px dashed var(--rx-mute);
+  box-sizing: border-box;
+}
+
+.rx-key .cb-live-results-kx::before {
+  content: "×";
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--rx-ink);
+  font-weight: 700;
+}

@@ -1,0 +1,382 @@
+/* the C-BASE architecture: cards over one layer of arrows, and the step line under it */
+
+.cb-cbase-overview-lede {
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--rx-mute);
+}
+
+/* the board keeps its width and scrolls sideways in a narrow column; the
+   padding keeps the badges and rings at its edges inside the scroll area */
+.cb-cbase-overview-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px;
+}
+
+.cb-cbase-overview-board {
+  --cb-cbase-overview-bay: color-mix(in srgb, var(--rx-mute) 8%, var(--rx-surface));
+  position: relative;
+  min-width: 620px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--rx-ink);
+  text-align: center;
+}
+
+.cb-cbase-overview-card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 5px 6px;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+  background: var(--rx-surface);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.cb-cbase-overview-on.cb-cbase-overview-card,
+.cb-cbase-overview-on.cb-cbase-overview-chip,
+.cb-cbase-overview-on.cb-cbase-overview-result {
+  border-color: var(--rx-ink);
+  box-shadow: inset 0 0 0 1px var(--rx-ink);
+}
+
+.cb-cbase-overview-q,
+.cb-cbase-overview-on.cb-cbase-overview-q {
+  border-color: var(--cb-q);
+  background: color-mix(in srgb, var(--cb-q) var(--rx-tint), var(--rx-surface));
+}
+
+.cb-cbase-overview-on.cb-cbase-overview-q {
+  box-shadow: inset 0 0 0 1px var(--cb-q);
+}
+
+.cb-cbase-overview-g {
+  border-color: var(--cb-g);
+  background: color-mix(in srgb, var(--cb-g) var(--rx-tint), var(--rx-surface));
+}
+
+.cb-cbase-overview-bay {
+  padding: 0;
+  background: var(--cb-cbase-overview-bay);
+}
+
+.cb-cbase-overview-bayhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 10px;
+}
+
+.cb-cbase-overview-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.cb-cbase-overview-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.cb-cbase-overview-head {
+  position: relative;
+  min-height: 20px;
+  margin-bottom: 1px;
+}
+
+.cb-cbase-overview-head .cb-cbase-overview-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* in the kernel the badge may reach below the title: the lines under it are centred clear of it */
+.cb-cbase-overview-kernel {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.cb-cbase-overview-kernel .cb-cbase-overview-head {
+  min-height: 17px;
+}
+
+.cb-cbase-overview-head .cb-cbase-overview-title {
+  display: block;
+  padding-top: 1px;
+}
+
+.cb-cbase-overview-text {
+  white-space: nowrap;
+}
+
+.cb-cbase-overview-mute {
+  color: var(--rx-mute);
+}
+
+.cb-cbase-overview-board .cb-math {
+  line-height: 1.2;
+}
+
+/* the marks keep their own colours; the one drawn in currentColor takes the ink */
+.cb-cbase-overview-mark {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.rx-stage .cb-cbase-overview-mark svg {
+  display: block;
+  min-width: 0;
+  overflow: visible;
+}
+
+.rx-stage .cb-cbase-overview-tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.rx-stage .cb-cbase-overview-by .cb-cbase-overview-tool svg {
+  width: 19px;
+  height: 19px;
+}
+
+.rx-stage .cb-cbase-overview-cube svg {
+  width: 27px;
+  height: 31px;
+}
+
+.cb-cbase-overview-model .cb-cbase-overview-title {
+  margin-top: 3px;
+}
+
+.cb-cbase-overview-cube,
+.cb-cbase-overview-tools .cb-cbase-overview-mark {
+  display: flex;
+}
+
+.cb-cbase-overview-cube {
+  height: 31px;
+  margin: 7px 0 3px;
+}
+
+.cb-cbase-overview-result {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 22px;
+  margin-top: -11px;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+  line-height: 20px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.cb-cbase-overview-q.cb-cbase-overview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cb-cbase-overview-tools {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.cb-cbase-overview-tools .cb-cbase-overview-text {
+  margin-top: 2px;
+}
+
+/* the live system: three fixed components and the controller in its slot */
+.cb-cbase-overview-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.cb-cbase-overview-chips {
+  display: flex;
+  gap: 4px;
+}
+
+.cb-cbase-overview-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: box-shadow 0.3s;
+}
+
+.cb-cbase-overview-two {
+  line-height: 1.15;
+}
+
+.cb-cbase-overview-op {
+  line-height: 34px;
+  color: var(--rx-mute);
+}
+
+.cb-cbase-overview-brace {
+  position: relative;
+  height: 6px;
+  margin: 4px 6px 0;
+  border: 1px solid var(--cb-g);
+  border-top: 0;
+}
+
+.cb-cbase-overview-brace > span {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  padding: 0 4px;
+  background: var(--rx-surface);
+  transform: translate(-50%, -50%);
+}
+
+/* the arrows */
+.rx-stage svg.cb-cbase-overview-wires {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.cb-cbase-overview-arrow {
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  transition: opacity 0.3s, stroke-width 0.3s;
+}
+
+.cb-cbase-overview-arrow.cb-cbase-overview-on {
+  stroke-width: 1.8px;
+  opacity: 1;
+}
+
+.cb-cbase-overview-dash {
+  stroke-dasharray: 4 3;
+  stroke-linecap: butt;
+}
+
+.cb-cbase-overview-doc {
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  transition: stroke-width 0.3s;
+}
+
+.cb-cbase-overview-doc.cb-cbase-overview-on {
+  stroke-width: 2px;
+}
+
+.cb-cbase-overview-token {
+  stroke: var(--rx-surface);
+  stroke-width: 1.5px;
+}
+
+/* labels and badges over the arrows */
+.cb-cbase-overview-tag {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.cb-cbase-overview-mid { transform: translate(-50%, -50%); }
+.cb-cbase-overview-up { transform: translate(-50%, -100%); }
+.cb-cbase-overview-left { transform: translate(-100%, -50%); }
+.cb-cbase-overview-right { transform: translate(0, -50%); }
+
+.cb-cbase-overview-label {
+  color: var(--rx-mute);
+  text-align: left;
+  transition: color 0.3s;
+}
+
+.cb-cbase-overview-label.cb-cbase-overview-on {
+  color: var(--rx-ink);
+}
+
+.cb-cbase-overview-up.cb-cbase-overview-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cb-cbase-overview-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--rx-line);
+  border-radius: 50%;
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.cb-cbase-overview-badge:hover {
+  border-color: var(--rx-accent);
+}
+
+.cb-cbase-overview-badge:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+
+.cb-cbase-overview-badge[aria-current="step"] {
+  border-color: var(--rx-ink);
+  background: var(--rx-ink);
+  color: var(--rx-surface);
+}
+
+/* the step line: as tall as the longest step, so that the figure keeps its height */
+.cb-cbase-overview-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cb-cbase-overview-foot .rx-controls {
+  flex: none;
+  margin-top: 0;
+}
+
+.cb-cbase-overview-say {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--rx-ink);
+}
+
+.cb-cbase-overview-say > * {
+  grid-area: 1 / 1;
+}
+
+.cb-cbase-overview-sizer {
+  visibility: hidden;
+}

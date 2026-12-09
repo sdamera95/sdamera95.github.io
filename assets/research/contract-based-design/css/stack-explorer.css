@@ -1,0 +1,101 @@
+/* the stack and its contracts: the diagram's boxes and arrows, and the panel under it */
+
+.cb-stack-explorer-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.cb-stack-explorer-node:focus-visible .cb-stack-explorer-ring {
+  stroke: var(--rx-accent);
+}
+
+.cb-stack-explorer-edge,
+.cb-stack-explorer-obl,
+.cb-stack-explorer-tag {
+  transition: opacity 0.2s;
+}
+
+.cb-stack-explorer-dim { opacity: 0.22; }
+.cb-stack-explorer-off { opacity: 0; pointer-events: none; }
+
+.cb-stack-explorer-panel {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--rx-mute);
+}
+
+/* room for the largest panel, so that what is below stays in place on a selection */
+@media (min-width: 641px) {
+  .cb-stack-explorer-panel { min-height: 13.65rem; }
+}
+
+.cb-stack-explorer-head,
+.cb-stack-explorer-sub {
+  margin-bottom: 0.1rem;
+}
+
+.cb-stack-explorer-sub { margin-top: 0.3rem; }
+
+.cb-stack-explorer-head strong,
+.cb-stack-explorer-sub strong {
+  color: var(--rx-ink);
+  font-weight: 500;
+}
+
+.cb-stack-explorer-v { color: var(--rx-ink); }
+
+.cb-stack-explorer-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.05rem 0.6rem;
+}
+
+.cb-stack-explorer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.cb-stack-explorer-group { margin-top: 0.15rem; }
+
+.cb-stack-explorer-clause {
+  position: relative;
+  padding-left: 0.95em;
+  color: var(--rx-ink);
+}
+
+.cb-stack-explorer-clause::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+.cb-stack-explorer-a { --k: var(--cb-a); }
+.cb-stack-explorer-g { --k: var(--cb-g); }
+.cb-stack-explorer-e { --k: var(--rx-ink); }
+.cb-stack-explorer-e::before { border-radius: 50%; }
+
+.cb-stack-explorer-truth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: 0.15rem 1rem;
+}
+
+.cb-stack-explorer-via { padding-left: 1.05em; }
+
+@media (max-width: 640px) {
+  .cb-stack-explorer-cols,
+  .cb-stack-explorer-truth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* one column: each clause is followed by the truth it reads, indented under it */
+  .cb-stack-explorer-rhead { display: none; }
+  .cb-stack-explorer-read { padding-left: 0.95em; }
+}

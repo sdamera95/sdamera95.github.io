@@ -1,0 +1,162 @@
+/* the shift onto observables: per hidden signal, the atom as stated, the lemma
+   with its tolerances, and the atom as dispatched; the clauses below */
+
+.cb-shift-observables-what {
+  margin-bottom: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+}
+
+.cb-shift-observables-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.75fr) minmax(0, 1.05fr);
+  gap: 0 0.9rem;
+  align-items: start;
+}
+
+.cb-shift-observables-col,
+.cb-shift-observables-lab {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--rx-mute);
+}
+
+.cb-shift-observables-cell {
+  padding: 0.2rem 0 0.15rem;
+  border-top: 1px solid var(--rx-line);
+}
+
+.cb-shift-observables-cell[hidden],
+.cb-shift-observables-cell [hidden] {
+  display: none;
+}
+
+.cb-shift-observables-wide {
+  grid-column: span 2;
+}
+
+.cb-shift-observables-cell .cb-math {
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.cb-shift-observables-out {
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--cb-q);
+}
+
+.cb-shift-observables-out.cb-shift-observables-none {
+  border-left-color: var(--rx-line);
+}
+
+.cb-shift-observables-lemma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+}
+
+.cb-shift-observables-rows .rx-controls {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.cb-shift-observables-cell svg {
+  margin: 0.05rem 0;
+}
+
+.cb-shift-observables-consts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  font-size: 0.72rem;
+  color: var(--rx-mute);
+}
+
+.cb-shift-observables-consts .cb-math {
+  font-size: 0.8rem;
+  color: var(--rx-ink);
+}
+
+.cb-shift-observables-sw::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.3em;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+.cb-shift-observables-sw.kg { --k: var(--cb-g); }
+.cb-shift-observables-sw.ka { --k: var(--cb-a); }
+
+.cb-shift-observables-clauses {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0.2rem 0.7rem;
+  align-items: baseline;
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--rx-line);
+}
+
+.cb-shift-observables-clauses + .rx-readout {
+  margin-top: 0.3rem;
+}
+
+.cb-shift-observables-clauses .cb-math {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cb-shift-observables-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.8rem;
+}
+
+.cb-shift-observables-key .cb-math {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.cb-shift-observables-refusal {
+  font-size: 0.78rem;
+  color: var(--rx-ink);
+}
+
+.rx-stage svg.cb-shift-observables-x {
+  display: inline-block;
+  width: 10px;
+  min-width: 0;
+  height: 10px;
+  margin: 0;
+  vertical-align: -1px;
+}
+
+/* the three columns need about 600 px; narrower, each row stacks */
+@media (max-width: 760px) {
+  .cb-shift-observables-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cb-shift-observables-rows > .cb-shift-observables-col:not(.cb-shift-observables-key),
+  .cb-shift-observables-key .cb-shift-observables-head {
+    display: none;
+  }
+
+  .cb-shift-observables-wide {
+    grid-column: auto;
+  }
+
+  .cb-shift-observables-cell:not(.cb-shift-observables-first) {
+    padding-top: 0.1rem;
+    border-top: 0;
+  }
+
+  .cb-shift-observables-clauses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,92 @@
+/* the replay of one recorded delegation, round by round */
+
+/* the drawing keeps the scale it has in the page's text column */
+.rx-stage svg.cb-orchestration-svg {
+  max-width: 640px;
+}
+
+.cb-orchestration-cell {
+  cursor: pointer;
+}
+
+.rx-readout.cb-orchestration-say {
+  margin-top: 0.55rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.cb-orchestration-detail {
+  min-height: 14.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--rx-ink);
+}
+
+.cb-orchestration-detail > * {
+  margin-top: 0.4rem;
+}
+
+.cb-orchestration-who,
+.cb-orchestration-dim {
+  color: var(--rx-mute);
+}
+
+.cb-orchestration-who {
+  margin-right: 0.4em;
+}
+
+.cb-orchestration-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.cb-orchestration-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 0 0.9rem;
+  align-items: baseline;
+}
+
+.cb-orchestration-short {
+  font-size: 0.76rem;
+  color: var(--rx-mute);
+}
+
+.cb-orchestration-rows .cb-math {
+  line-height: 1.5;
+}
+
+.cb-orchestration-row {
+  display: contents;
+}
+
+.rx-stage svg.cb-orchestration-x {
+  display: inline-block;
+  width: 10px;
+  min-width: 0;
+  height: 10px;
+  vertical-align: -1px;
+}
+
+@media (max-width: 640px) {
+  .cb-orchestration-rows {
+    display: block;
+  }
+
+  .cb-orchestration-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .cb-orchestration-row .cb-math {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.cb-orchestration-wo > * {
+  margin-bottom: 0.3rem;
+}

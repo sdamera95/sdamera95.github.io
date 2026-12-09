@@ -10,6 +10,7 @@ toc:
   sidebar: left
 ---
 
+<link rel="stylesheet" href="{{ '/assets/research/common/css/base.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/research/ternary-logic/css/ternary.css' | relative_url }}">
 {% for f in site.static_files %}{% if f.path contains '/assets/research/ternary-logic/css/' and f.name != 'ternary.css' %}<link rel="stylesheet" href="{{ f.path | relative_url }}">
 {% endif %}{% endfor %}
@@ -309,4 +310,4 @@ The same construction gives a second monitor that agrees with the exact monitor 
 - S. S. Damera, R. Matheu, A. G. Puranic, J. S. Baras, C. Belta. *On the stability and realizability of recurrent polynomial surrogate ternary logic gate networks.* CDC 2026. [arXiv:2605.24649](https://arxiv.org/abs/2605.24649).
 - R. Matheu, S. S. Damera, J. S. Baras, C. Belta. *Differentiable ternary temporal logic semantics with polynomial surrogate networks.* Under review, 2026. [arXiv:2610.04662](https://arxiv.org/abs/2610.04662).
 
-<script type="module" src="{{ '/assets/research/ternary-logic/js/main.js' | relative_url }}"></script>
+<script type="module" data-rx-area="ternary-logic" src="{{ '/assets/research/common/js/main.js' | relative_url }}"></script>

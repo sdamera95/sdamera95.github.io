@@ -1,27 +1,9 @@
-// Shared helpers for the figures on the ternary logic page.
-// No dependencies. Each figure module exports mount(root).
+// Helpers for the figures on the ternary logic page: truth values and the
+// polynomial neuron. The generic helpers come from the shared base module.
 
-const SVGNS = "http://www.w3.org/2000/svg";
+import { h, s } from "../../common/js/base.js";
 
-// ------------------------------------------------------------------
-// elements
-
-function fill(el, attrs, kids) {
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v === null || v === undefined || v === false) continue;
-    if (k === "text") el.textContent = v;
-    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  for (const kid of kids.flat()) if (kid) el.append(kid);
-  return el;
-}
-
-export const h = (tag, attrs, ...kids) => fill(document.createElement(tag), attrs, kids);
-export const s = (tag, attrs, ...kids) => fill(document.createElementNS(SVGNS, tag), attrs, kids);
-
-let count = 0;
-export const uid = (p) => `${p}-${++count}`;
+export { h, s, uid, reducedMotion, watch, loop, playButton, fmt } from "../../common/js/base.js";
 
 // ------------------------------------------------------------------
 // trits: False = -1, Unknown = 0, True = +1
@@ -44,43 +26,6 @@ export function cell(x, y, size, v, { label = letter, blank = false, r = 3 } = {
     g.append(s("text", { x: x + size / 2, y: y + size / 2, "text-anchor": "middle", "dominant-baseline": "central", class: "rx-ink rx-glyph", text: label(v) }));
   }
   return g;
-}
-
-// ------------------------------------------------------------------
-// motion
-
-export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Calls onChange(true) when el enters the viewport and onChange(false) when it leaves.
-export function watch(el, onChange) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => onChange(e.isIntersecting)), { threshold: 0.25 });
-  io.observe(el);
-  return io;
-}
-
-// A repeating step that runs only while the figure is on screen and playing.
-// With reduced motion set, it never starts by itself.
-export function loop(el, step, ms) {
-  let id = null, onScreen = false, playing = !reducedMotion();
-  const sync = () => {
-    const run = onScreen && playing;
-    if (run && id === null) id = setInterval(step, ms);
-    if (!run && id !== null) { clearInterval(id); id = null; }
-  };
-  watch(el, (v) => { onScreen = v; sync(); });
-  return {
-    get playing() { return playing; },
-    set(p) { playing = p; sync(); },
-    toggle() { playing = !playing; sync(); return playing; },
-  };
-}
-
-export function playButton(ctl, label = "animation") {
-  const b = h("button", { class: "rx-btn", type: "button" });
-  const paint = () => { b.textContent = ctl.playing ? "Pause" : "Play"; b.setAttribute("aria-label", `${ctl.playing ? "Pause" : "Play"} ${label}`); };
-  b.addEventListener("click", () => { ctl.toggle(); paint(); });
-  paint();
-  return b;
 }
 
 // ------------------------------------------------------------------
@@ -110,5 +55,3 @@ export function solve(A, b) {
   }
   return M.map((row) => row[n]);
 }
-
-export const fmt = (x, d = 2) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace("-", "−");

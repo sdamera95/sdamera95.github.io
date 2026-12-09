@@ -84,10 +84,7 @@ const py = (P, v) => P.bot - ((v - P.lo) / (P.hi - P.lo)) * (P.bot - P.top);
 
 const PITCH = 12.4, CELL = 10.8, PER_ROW = 43;
 
-function dataUrl() {
-  const main = document.querySelector('script[src*="ternary-logic/js/main.js"]');
-  return new URL("../data/wdbc-abstention.json", main ? main.src : location.href);
-}
+const dataUrl = () => new URL("../data/wdbc-abstention.json", import.meta.url);
 
 export function mount(root) {
   fetch(dataUrl())

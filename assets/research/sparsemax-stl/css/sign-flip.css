@@ -1,0 +1,11 @@
+/* The sign flip figure: slider widths and their values. */
+
+.sm-sign-flip-val {
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rx-ink);
+}
+
+.rx-controls input.sm-sign-flip-range {
+  width: 5rem;
+}

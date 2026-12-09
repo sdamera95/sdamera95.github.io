@@ -1,0 +1,18 @@
+/* The state inputs of the worked example, styled like the buttons and
+   selects of the shared figure styles. */
+
+.sm-pattern-example-in {
+  width: 3.7rem;
+  font: inherit;
+  line-height: 1.2;
+  padding: 0.25rem 0.3rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rx-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-pattern-example-in:hover {
+  border-color: var(--rx-accent);
+}

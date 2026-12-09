@@ -1,0 +1,18 @@
+/* The until node figure: a labelled group of buttons, and slider values. */
+
+.sm-until-node-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--rx-mute);
+}
+
+.sm-until-node-val {
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rx-ink);
+}
+
+.rx-controls input.sm-until-node-range {
+  width: 6rem;
+}

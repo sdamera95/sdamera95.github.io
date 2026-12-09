@@ -1,0 +1,43 @@
+/* Series colours of the sparsemax page. They follow the papers' figures
+   (sparsemax vermilion, log-sum-exp blue, generalized-mean robustness green,
+   a purple fourth series) and were stepped with a palette validator against
+   the site's card surfaces, every pair, in both themes. The exact robustness
+   is drawn in the text ink. Every coloured mark also carries a label. */
+
+.rx-fig {
+  --sm-q: #d55e00;
+  --sm-l: #0072b2;
+  --sm-g: #009e73;
+  --sm-p: #a9448a;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --sm-q: #e0661a;
+  --sm-l: #2f8fd6;
+  --sm-g: #12ad82;
+  --sm-p: #b8559a;
+}
+
+.sm-q { fill: var(--sm-q); }
+.sm-l { fill: var(--sm-l); }
+.sm-g { fill: var(--sm-g); }
+.sm-p { fill: var(--sm-p); }
+.sm-s-q { stroke: var(--sm-q); }
+.sm-s-l { stroke: var(--sm-l); }
+.sm-s-g { stroke: var(--sm-g); }
+.sm-s-p { stroke: var(--sm-p); }
+
+.sm-q-tint { fill: color-mix(in srgb, var(--sm-q) var(--rx-tint), var(--rx-surface)); }
+.sm-l-tint { fill: color-mix(in srgb, var(--sm-l) var(--rx-tint), var(--rx-surface)); }
+.sm-g-tint { fill: color-mix(in srgb, var(--sm-g) var(--rx-tint), var(--rx-surface)); }
+.sm-p-tint { fill: color-mix(in srgb, var(--sm-p) var(--rx-tint), var(--rx-surface)); }
+
+/* a neutral band or region behind marks, and a neutral fill for inactive cells */
+.sm-shade { fill: color-mix(in srgb, var(--rx-mute) 14%, var(--rx-surface)); }
+.sm-shade-strong { fill: color-mix(in srgb, var(--rx-mute) 30%, var(--rx-surface)); }
+
+.rx-key .kq { --k: var(--sm-q); }
+.rx-key .kl { --k: var(--sm-l); }
+.rx-key .kg { --k: var(--sm-g); }
+.rx-key .kp { --k: var(--sm-p); }
+.rx-key .ke { --k: var(--rx-ink); }

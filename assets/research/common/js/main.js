@@ -1,10 +1,15 @@
-// Mounts every interactive figure on the page.
+// Mounts every interactive figure on a research page.
 // A figure is <figure class="rx-fig" data-rx="name"> with an empty
-// <div class="rx-stage"> inside; the module ./name.js exports mount(stage).
+// <div class="rx-stage"> inside. Its module is <area>/js/name.js and exports
+// mount(stage, figure). The area is named on this script's tag,
+// <script type="module" data-rx-area="area" ...>, or on a figure as data-rx-area.
+
+const pageArea = document.querySelector("script[data-rx-area]")?.dataset.rxArea;
 
 for (const fig of document.querySelectorAll("figure[data-rx]")) {
   const stage = fig.querySelector(".rx-stage");
-  import(`./${fig.dataset.rx}.js`)
+  const area = fig.dataset.rxArea || pageArea;
+  import(new URL(`../../${area}/js/${fig.dataset.rx}.js`, import.meta.url).href)
     .then((m) => {
       stage.replaceChildren();
       m.mount(stage, fig);
@@ -33,4 +38,3 @@ for (const hero of document.querySelectorAll("figure.rx-hero")) {
   addEventListener("resize", place);
   place();
 }
-

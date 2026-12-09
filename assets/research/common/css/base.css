@@ -1,0 +1,309 @@
+/* Interactive figures on the research pages: the card, its controls and
+   readout, the marks shared by every drawing, and the page furniture.
+   Each research area adds its own colours in its own stylesheet. */
+
+.rx-fig {
+  --rx-ink: var(--global-text-color);
+  --rx-mute: var(--global-text-color-light);
+  --rx-line: var(--site-line-color);
+  --rx-accent: var(--global-theme-color);
+  --rx-surface: var(--global-card-bg-color);
+  --rx-tint: 20%;
+  margin: 1.75rem 0 2rem;
+  padding: 1rem 1rem 0.85rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 8px;
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+}
+
+html[data-theme="dark"] .rx-fig {
+  --rx-tint: 26%;
+}
+
+.rx-fig figcaption {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--rx-mute);
+}
+
+.rx-fig figcaption strong {
+  color: var(--rx-ink);
+  font-weight: 500;
+}
+
+.rx-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.rx-split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--rx-left, 1.7fr)) minmax(0, var(--rx-right, 1fr));
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .rx-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone a wide drawing keeps a readable size and scrolls sideways. */
+  .rx-stage {
+    overflow-x: auto;
+  }
+
+  .rx-stage svg {
+    min-width: var(--rx-minw, 480px);
+  }
+}
+
+/* controls */
+
+.rx-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.rx-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--rx-mute);
+}
+
+.rx-btn,
+.rx-controls select {
+  font: inherit;
+  line-height: 1.2;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rx-ink);
+  cursor: pointer;
+}
+
+.rx-btn:hover,
+.rx-controls select:hover {
+  border-color: var(--rx-accent);
+}
+
+.rx-btn:focus-visible,
+.rx-controls select:focus-visible,
+.rx-controls input:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+
+.rx-btn[aria-pressed="true"] {
+  border-color: var(--rx-accent);
+  color: var(--rx-accent);
+  background: color-mix(in srgb, var(--rx-accent) 12%, transparent);
+}
+
+.rx-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rx-controls input[type="range"] {
+  width: 9rem;
+  accent-color: var(--rx-accent);
+}
+
+.rx-readout {
+  margin-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--rx-ink);
+  min-height: 1.2rem;
+}
+
+.rx-readout .rx-dim {
+  color: var(--rx-mute);
+}
+
+/* marks inside the SVGs */
+
+.rx-ink { fill: var(--rx-ink); }
+.rx-mute { fill: var(--rx-mute); }
+.rx-accent { fill: var(--rx-accent); }
+.rx-s-ink { stroke: var(--rx-ink); }
+.rx-s-mute { stroke: var(--rx-mute); }
+.rx-s-line { stroke: var(--rx-line); }
+.rx-s-accent { stroke: var(--rx-accent); }
+.rx-surface { fill: var(--rx-surface); }
+.rx-none { fill: none; }
+
+.rx-blank { fill: color-mix(in srgb, var(--rx-mute) 10%, var(--rx-surface)); }
+
+.rx-label { font-size: 11px; }
+.rx-small { font-size: 9.5px; }
+.rx-head { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+.rx-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+.rx-glyph { font-size: 12px; font-weight: 700; }
+
+/* legend line under a figure: coloured swatch plus its name */
+
+.rx-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+}
+
+.rx-key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.35em;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+/* video figures */
+
+.rx-fig video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-fig * {
+    transition: none !important;
+  }
+}
+
+/* Scroll areas are positioned so that the visually hidden labels inside them
+   (which are absolutely positioned) are clipped with the rest of the content.
+   Otherwise a hidden label far to the right widens the whole page. */
+
+.rx-stage,
+.rx-fig .rx-scroll {
+  position: relative;
+}
+
+.rx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rx-failed,
+.rx-fig noscript {
+  font-size: 0.86rem;
+  color: var(--rx-mute);
+}
+
+/* page furniture: the numbered thread at the top and the paper lines */
+
+.rx-thread {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.rx-thread a {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--site-line-color);
+  border-radius: 8px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.rx-thread a:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.rx-thread strong {
+  font-weight: 500;
+  color: var(--global-theme-color);
+}
+
+.rx-thread-n {
+  font-weight: 700;
+  color: var(--global-theme-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-paper {
+  margin: 0 0 1.25rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--global-theme-color);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.rx-paper strong {
+  color: var(--global-text-color);
+  font-weight: 500;
+}
+
+/* a figure taken from a paper: shown on a white plate in both themes,
+   because the published figure was drawn for a white page */
+
+.rx-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* The content column is a flex item. Without this its minimum width is that of
+   its widest unbreakable child (a long equation or a table), which makes the
+   whole page scroll sideways on a phone instead of the one wide element. */
+
+.col-sm-9,
+.col-sm-9 > .post {
+  min-width: 0;
+}
+
+/* A display equation wider than the text column scrolls inside its own box.
+   The theme has this rule, but MathJax creates mjx-container in the browser, so
+   the build's unused-CSS pass finds no such element and drops it. */
+
+mjx-container[jax="CHTML"][display="true"] {
+  overflow-x: auto;
+}
+
+/* The demo at the top of the page is wider than the text column: it is centred
+   on the column and may use up to 1180px of the window. */
+
+.rx-hero {
+  --rx-hero-w: min(1180px, calc(100vw - 2rem));
+  width: var(--rx-hero-w);
+  margin-left: calc((100% - var(--rx-hero-w)) / 2);
+  margin-top: 0.5rem;
+}

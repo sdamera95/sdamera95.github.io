@@ -1,0 +1,11 @@
+/* Five sliders fit on two lines of the text column. */
+
+.sm-support-hessian-ctl input[type="range"] {
+  width: 6.5rem;
+}
+
+.sm-support-hessian-val {
+  min-width: 2.4em;
+  color: var(--rx-ink);
+  font-variant-numeric: tabular-nums;
+}

@@ -6,6 +6,13 @@ meta_description: "A guided account of contract-based agentic systems engineerin
 importance: 3
 listed: true
 papers: "arXiv 2610.33349 · Multi-Aspect Contracts for the Design of Autonomous Robots"
+idea: "We compute the requirement to hand a design agent: the contract quotient of the system requirement by the fixed components' contracts. Of 384 candidate governors it admits 12, all safe, where a mission-only requirement admits 112, of which 88 are unsafe."
+collaborators:
+  - { name: "Ryan Matheu", key: matheu }
+  - { name: "John S. Baras", key: baras }
+  - { name: "Calin Belta", key: belta }
+card_image: /assets/research/contract-based-design/media/card.jpg
+card_image_alt: "A warehouse robot 1.61 m from a walking worker, with its 0.40 m limit drawn around it."
 toc:
   sidebar: left
 ---
@@ -15,7 +22,7 @@ toc:
 {% for f in site.static_files %}{% if f.path contains '/assets/research/contract-based-design/css/' and f.name != 'contract.css' %}<link rel="stylesheet" href="{{ f.path | relative_url }}">
 {% endif %}{% endfor %}
 
-<p class="rx-byline">Collaborators: <a href="{{ site.data.coauthors.matheu[0].url }}">Ryan Matheu</a>, <a href="{{ site.data.coauthors.baras[0].url }}">John S. Baras</a>, <a href="{{ site.data.coauthors.belta[0].url }}">Calin Belta</a></p>
+<p class="rx-byline">Collaborators: {% include research_collaborators.liquid people=page.collaborators %}</p>
 
 <figure class="rx-fig rx-hero" data-rx="three-deliveries">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>

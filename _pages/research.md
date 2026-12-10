@@ -11,10 +11,24 @@ nav_order: 0
 <div class="research-areas">
 {% assign areas = site.research | where: "listed", true | sort: "importance" %}
 {% for area in areas %}
-  <a class="research-area" href="{{ area.url | relative_url }}">
-    <h2>{{ area.title }}</h2>
-    <p>{{ area.description }}</p>
-    {% if area.papers %}<p class="research-area-papers">{{ area.papers }}</p>{% endif %}
-  </a>
+  <article class="research-area">
+    {% if area.card_image %}
+    <div class="research-area-shot">
+      {% if area.card_image_dark %}
+      <img class="research-area-shot-light" src="{{ area.card_image | relative_url }}" alt="{{ area.card_image_alt }}">
+      <img class="research-area-shot-dark" src="{{ area.card_image_dark | relative_url }}" alt="{{ area.card_image_alt }}">
+      {% else %}
+      <img src="{{ area.card_image | relative_url }}" alt="{{ area.card_image_alt }}">
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="research-area-text">
+      <h2><a href="{{ area.url | relative_url }}">{{ area.title }}</a></h2>
+      <p class="research-area-sub">{{ area.description }}</p>
+      {% if area.idea %}<p class="research-area-idea">{{ area.idea }}</p>{% endif %}
+      {% if area.collaborators %}<p class="research-area-people">Collaborators: {% include research_collaborators.liquid people=area.collaborators %}</p>{% endif %}
+      {% if area.papers %}<p class="research-area-papers">{{ area.papers }}</p>{% endif %}
+    </div>
+  </article>
 {% endfor %}
 </div>

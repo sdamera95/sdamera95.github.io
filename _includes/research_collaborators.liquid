@@ -1,0 +1,14 @@
+{%- comment -%}
+  The collaborators of a research area as a comma-separated line. `people` is the
+  `collaborators` list of the area's front matter: a display name and a key into
+  _data/coauthors.yml. A name is linked when that file has a site for the key.
+{%- endcomment -%}
+{%- for person in include.people -%}
+  {%- assign entry = site.data.coauthors[person.key] -%}
+  {%- if entry and entry[0].url -%}
+    <a href="{{ entry[0].url }}">{{ person.name }}</a>
+  {%- else -%}
+    {{ person.name }}
+  {%- endif -%}
+  {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}

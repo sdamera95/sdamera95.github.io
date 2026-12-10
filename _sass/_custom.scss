@@ -20,6 +20,8 @@
   --site-line-color: rgba(30, 44, 134, 0.32);
   --site-badge-bg: #1e2c86;
   --site-badge-fg: #f5f0e6;
+  --site-shot-light: block;
+  --site-shot-dark: none;
 }
 
 html[data-theme="dark"] {
@@ -35,6 +37,8 @@ html[data-theme="dark"] {
   --site-line-color: #33307a;
   --site-badge-bg: #241f5c;
   --site-badge-fg: #ddd6fe;
+  --site-shot-light: none;
+  --site-shot-dark: block;
 }
 
 // ------------------------------------------------------------------
@@ -240,7 +244,7 @@ html[data-theme="dark"] {
 }
 
 // ------------------------------------------------------------------
-// research index: one linked block per research area
+// research index: one card per research area, a still beside the idea
 
 .research-areas {
   display: grid;
@@ -249,33 +253,92 @@ html[data-theme="dark"] {
 }
 
 .research-area {
-  display: block;
-  padding: 1.1rem 1.25rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: 0.9rem 1.5rem;
+  align-items: center;
+  padding: 1rem;
   border: 1px solid var(--site-line-color);
   border-radius: 8px;
   background: var(--global-card-bg-color);
   color: var(--global-text-color);
-  text-decoration: none;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     border-color: var(--global-theme-color);
-    color: var(--global-text-color);
-    text-decoration: none;
   }
 
   h2 {
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.2rem;
     font-size: 1.35rem;
+  }
+
+  h2 a {
     color: var(--global-theme-color);
+    text-decoration: none;
+  }
+
+  // the title's link covers the whole card, so the card is one target as before
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
   }
 
   p {
     margin: 0;
   }
 
-  .research-area-papers {
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--global-text-color-light);
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.research-area-shot {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // a still drawn in the page's colours has one capture per theme
+  img.research-area-shot-light {
+    display: var(--site-shot-light, block);
+  }
+
+  img.research-area-shot-dark {
+    display: var(--site-shot-dark, none);
+  }
+}
+
+.research-area .research-area-sub {
+  font-size: 0.92rem;
+  color: var(--global-text-color-light);
+}
+
+.research-area .research-area-idea {
+  margin-top: 0.55rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.research-area .research-area-people,
+.research-area .research-area-papers {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}
+
+// the collaborators' links sit above the title's stretched link
+.research-area-people a {
+  position: relative;
+  z-index: 1;
 }

@@ -6,6 +6,14 @@ meta_description: "A guided account of sparsemax robustness for signal temporal 
 importance: 2
 listed: true
 papers: "arXiv 2610.23837 · arXiv 2611.29346"
+idea: "We smooth signal temporal logic with sparsemax lower extrema: the robustness is sound, and its gradient weight on the violating samples does not depend on the horizon. Its exact zeros make a planning program's derivatives sparse, for interior-point solves up to 27 times faster."
+collaborators:
+  - { name: "Ryan Matheu", key: matheu }
+  - { name: "John S. Baras", key: baras }
+  - { name: "Calin Belta", key: belta }
+card_image: /assets/research/sparsemax-stl/media/card-light.jpg
+card_image_dark: /assets/research/sparsemax-stl/media/card-dark.jpg
+card_image_alt: "Two arms of a dual-arm manipulator at a shared hand-off zone divided into five cells."
 toc:
   sidebar: left
 ---
@@ -15,7 +23,7 @@ toc:
 {% for f in site.static_files %}{% if f.path contains '/assets/research/sparsemax-stl/css/' and f.name != 'sparsemax.css' %}<link rel="stylesheet" href="{{ f.path | relative_url }}">
 {% endif %}{% endfor %}
 
-<p class="rx-byline">Collaborators: <a href="{{ site.data.coauthors.matheu[0].url }}">Ryan Matheu</a>, <a href="{{ site.data.coauthors.baras[0].url }}">John S. Baras</a>, <a href="{{ site.data.coauthors.belta[0].url }}">Calin Belta</a></p>
+<p class="rx-byline">Collaborators: {% include research_collaborators.liquid people=page.collaborators %}</p>
 
 <figure class="rx-fig rx-hero" data-rx="handoff-loop">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>

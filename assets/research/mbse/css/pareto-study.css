@@ -1,0 +1,72 @@
+/* pareto-study: the analysis case as a block of three parts, the five steps
+   of the design loop beside it, and the dominance condition under them */
+
+/* the lines of SysML are HTML over the drawing; their type is sized in units
+   of the drawing's width, so it scales with the SVG text around it */
+.mb-pareto-study-draw {
+  position: relative;
+  container-type: inline-size;
+}
+
+.mb-pareto-study-line {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.6rem;
+  font-size: calc(100cqw * 9.6 / 560);
+  line-height: 1.3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mb-pareto-study-line .mb-code-line {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-indent: calc(var(--mb-pareto-study-in, 0) * -1ch);
+}
+
+.mb-pareto-study-node {
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .mb-pareto-study-scroll {
+    overflow-x: auto;
+  }
+
+  .mb-pareto-study-draw {
+    min-width: 480px;
+  }
+}
+
+.mb-pareto-study-dominance {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--rx-mute);
+}
+
+.mb-pareto-study-dominance .rx-math {
+  color: var(--rx-ink);
+}
+
+.rx-controls.mb-pareto-study-steps {
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.mb-pareto-study-pick {
+  margin-right: 0.2rem;
+  color: var(--rx-mute);
+}
+
+.mb-pareto-study-step {
+  min-width: 2rem;
+}
+
+.mb-pareto-study-account {
+  min-height: 2.9em;
+}

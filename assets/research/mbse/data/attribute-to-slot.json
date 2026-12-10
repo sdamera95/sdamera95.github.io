@@ -1,0 +1,482 @@
+{
+ "variables": [
+  {
+   "key": "payload",
+   "attribute": "SpotAnalysis::SpotRobotAnalysis::payload::mass",
+   "slot": "phys:mass[_spot_os1]",
+   "units": "kg",
+   "on": {
+    "body": "_spot_os1"
+   },
+   "declared": {
+    "lang": "sysml",
+    "indent": 12,
+    "text": "            :>> mass = 0.726577[kg];",
+    "role": "a"
+   },
+   "marked": {
+    "lang": "sysml",
+    "indent": 4,
+    "text": "    metadata DesignVar about SpotRobotAnalysis::payload::mass { lo = 0.0; hi = 5.0; }",
+    "role": "a"
+   },
+   "row": [
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"builder_slot\": \"phys:mass[_spot_os1]\","
+    },
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"units\": \"kg\""
+    }
+   ]
+  },
+  {
+   "key": "knee",
+   "attribute": "SpotAnalysis::SpotRobotAnalysis::knee::torqueFlatPos",
+   "slot": "phys:actuator_law/knee/torqueFlatPos",
+   "units": "",
+   "on": {
+    "group": "knee"
+   },
+   "declared": {
+    "lang": "sysml",
+    "indent": 12,
+    "text": "            :>> torqueFlatPos = 97.0;",
+    "role": "a"
+   },
+   "marked": {
+    "lang": "sysml",
+    "indent": 4,
+    "text": "    metadata DesignVar about SpotRobotAnalysis::knee::torqueFlatPos { lo = 70.0; hi = 113.24; }",
+    "role": "a"
+   },
+   "row": [
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"builder_slot\": \"phys:actuator_law/knee/torqueFlatPos\","
+    },
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"units\": \"\""
+    }
+   ]
+  },
+  {
+   "key": "delay",
+   "attribute": "SpotBase::SpotJointInterface::targetDelaySteps",
+   "slot": "arch:jointInterface.targetDelaySteps",
+   "units": "",
+   "on": {
+    "node": "jointInterface"
+   },
+   "declared": {
+    "lang": "sysml",
+    "indent": 8,
+    "text": "        attribute targetDelaySteps : DeclaredParameter {",
+    "role": "s"
+   },
+   "marked": {
+    "lang": "sysml",
+    "indent": 4,
+    "text": "    metadata DesignVar about SpotBase::SpotJointInterface::targetDelaySteps { lo = 0.0; hi = 4.0; }",
+    "role": "a"
+   },
+   "row": [
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"builder_slot\": \"arch:jointInterface.targetDelaySteps\","
+    },
+    {
+     "lang": "json",
+     "indent": 4,
+     "text": "    \"units\": \"\""
+    }
+   ]
+  }
+ ],
+ "robot": {
+  "ground": 0.0,
+  "geoms": [
+   {
+    "body": "_spot_body",
+    "part": "trunk",
+    "y": 0.0,
+    "shape": "polygon",
+    "points": [
+     [
+      -0.4267,
+      0.5694
+     ],
+     [
+      -0.4229,
+      0.4294
+     ],
+     [
+      0.4267,
+      0.4525
+     ],
+     [
+      0.4229,
+      0.5925
+     ]
+    ]
+   },
+   {
+    "body": "_spot_fl_uleg",
+    "part": "flUpperLeg",
+    "y": 0.1725,
+    "shape": "capsule",
+    "a": [
+     0.0944,
+     0.3606
+    ],
+    "b": [
+     0.3243,
+     0.5525
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_fl_lleg",
+    "part": "flLowerLeg",
+    "y": 0.199,
+    "shape": "capsule",
+    "a": [
+     0.2734,
+     0.0551
+    ],
+    "b": [
+     0.0555,
+     0.3276
+    ],
+    "r": 0.015
+   },
+   {
+    "body": "_spot_fl_foot",
+    "part": "flFoot",
+    "y": 0.215,
+    "shape": "capsule",
+    "a": [
+     0.2654,
+     0.035
+    ],
+    "b": [
+     0.2654,
+     0.035
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_fr_uleg",
+    "part": "frUpperLeg",
+    "y": -0.1725,
+    "shape": "capsule",
+    "a": [
+     0.0944,
+     0.3606
+    ],
+    "b": [
+     0.3243,
+     0.5525
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_fr_lleg",
+    "part": "frLowerLeg",
+    "y": -0.199,
+    "shape": "capsule",
+    "a": [
+     0.2734,
+     0.0551
+    ],
+    "b": [
+     0.0555,
+     0.3276
+    ],
+    "r": 0.015
+   },
+   {
+    "body": "_spot_fr_foot",
+    "part": "frFoot",
+    "y": -0.215,
+    "shape": "capsule",
+    "a": [
+     0.2654,
+     0.035
+    ],
+    "b": [
+     0.2654,
+     0.035
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_hl_uleg",
+    "part": "hlUpperLeg",
+    "y": 0.1706,
+    "shape": "capsule",
+    "a": [
+     -0.5309,
+     0.388
+    ],
+    "b": [
+     -0.2673,
+     0.5306
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_hl_lleg",
+    "part": "hlLowerLeg",
+    "y": 0.1955,
+    "shape": "capsule",
+    "a": [
+     -0.4164,
+     0.0532
+    ],
+    "b": [
+     -0.5756,
+     0.3633
+    ],
+    "r": 0.015
+   },
+   {
+    "body": "_spot_hl_foot",
+    "part": "hlFoot",
+    "y": 0.2131,
+    "shape": "capsule",
+    "a": [
+     -0.4283,
+     0.035
+    ],
+    "b": [
+     -0.4283,
+     0.035
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_hr_uleg",
+    "part": "hrUpperLeg",
+    "y": -0.1706,
+    "shape": "capsule",
+    "a": [
+     -0.5309,
+     0.388
+    ],
+    "b": [
+     -0.2673,
+     0.5306
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_hr_lleg",
+    "part": "hrLowerLeg",
+    "y": -0.1955,
+    "shape": "capsule",
+    "a": [
+     -0.4164,
+     0.0532
+    ],
+    "b": [
+     -0.5756,
+     0.3633
+    ],
+    "r": 0.015
+   },
+   {
+    "body": "_spot_hr_foot",
+    "part": "hrFoot",
+    "y": -0.2131,
+    "shape": "capsule",
+    "a": [
+     -0.4283,
+     0.035
+    ],
+    "b": [
+     -0.4283,
+     0.035
+    ],
+    "r": 0.035
+   },
+   {
+    "body": "_spot_os1",
+    "part": "payload",
+    "y": 0.0,
+    "shape": "polygon",
+    "points": [
+     [
+      0.3169,
+      0.643
+     ],
+     [
+      0.317,
+      0.643
+     ],
+     [
+      0.3175,
+      0.6429
+     ],
+     [
+      0.3452,
+      0.6393
+     ],
+     [
+      0.3877,
+      0.6337
+     ],
+     [
+      0.4024,
+      0.6317
+     ],
+     [
+      0.4031,
+      0.6316
+     ],
+     [
+      0.4127,
+      0.7045
+     ],
+     [
+      0.4125,
+      0.7045
+     ],
+     [
+      0.4112,
+      0.7047
+     ],
+     [
+      0.4049,
+      0.7055
+     ],
+     [
+      0.3322,
+      0.7151
+     ],
+     [
+      0.3265,
+      0.7159
+     ]
+    ]
+   }
+  ],
+  "joints": [
+   {
+    "group": "hipX",
+    "node": "jointInterface",
+    "y": 0.055,
+    "at": [
+     0.2977,
+     0.519
+    ]
+   },
+   {
+    "group": "hipY",
+    "node": "jointInterface",
+    "y": 0.1654,
+    "at": [
+     0.2974,
+     0.5301
+    ]
+   },
+   {
+    "group": "knee",
+    "node": "jointInterface",
+    "y": 0.1872,
+    "at": [
+     0.0679,
+     0.3061
+    ]
+   },
+   {
+    "group": "hipX",
+    "node": "jointInterface",
+    "y": -0.055,
+    "at": [
+     0.2977,
+     0.519
+    ]
+   },
+   {
+    "group": "hipY",
+    "node": "jointInterface",
+    "y": -0.1654,
+    "at": [
+     0.2974,
+     0.5301
+    ]
+   },
+   {
+    "group": "knee",
+    "node": "jointInterface",
+    "y": -0.1872,
+    "at": [
+     0.0679,
+     0.3061
+    ]
+   },
+   {
+    "group": "hipX",
+    "node": "jointInterface",
+    "y": 0.055,
+    "at": [
+     -0.2977,
+     0.5029
+    ]
+   },
+   {
+    "group": "hipY",
+    "node": "jointInterface",
+    "y": 0.1654,
+    "at": [
+     -0.298,
+     0.5139
+    ]
+   },
+   {
+    "group": "knee",
+    "node": "jointInterface",
+    "y": 0.1821,
+    "at": [
+     -0.5677,
+     0.3397
+    ]
+   },
+   {
+    "group": "hipX",
+    "node": "jointInterface",
+    "y": -0.055,
+    "at": [
+     -0.2977,
+     0.5029
+    ]
+   },
+   {
+    "group": "hipY",
+    "node": "jointInterface",
+    "y": -0.1654,
+    "at": [
+     -0.298,
+     0.5139
+    ]
+   },
+   {
+    "group": "knee",
+    "node": "jointInterface",
+    "y": -0.1821,
+    "at": [
+     -0.5677,
+     0.3397
+    ]
+   }
+  ]
+ }
+}

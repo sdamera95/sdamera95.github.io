@@ -1,0 +1,119 @@
+/* attribute-to-slot: the robot on the left, the binding of the selected
+   design variable as three linked boxes on the right */
+
+.rx-fig[data-rx="attribute-to-slot"] .rx-lede {
+  margin-bottom: 0.4rem;
+}
+
+.rx-controls.mb-attribute-to-slot-pick {
+  margin-top: 0;
+}
+
+.mb-attribute-to-slot-main {
+  --rx-left: 0.92fr;
+  --rx-right: 1.2fr;
+  margin-top: 0.55rem;
+  align-items: center;
+}
+
+/* the drawing is narrow enough for a phone as it is */
+.mb-attribute-to-slot-robot {
+  --rx-minw: 0px;
+}
+
+/* the three variables lie over each other and the tallest sets the height */
+.mb-attribute-to-slot-stack {
+  display: grid;
+}
+
+.mb-attribute-to-slot-stack > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.mb-attribute-to-slot-off {
+  visibility: hidden;
+}
+
+.mb-attribute-to-slot-box {
+  padding: 0.25rem 0.45rem 0.35rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 6px;
+}
+
+/* the slot and the unit are the two boxes of one row of the binding table */
+.mb-attribute-to-slot-cap.mb-attribute-to-slot-row {
+  margin: 0.1rem 0 0.2rem;
+  color: var(--rx-ink);
+}
+
+.mb-attribute-to-slot-box + .mb-attribute-to-slot-box {
+  margin-top: 0.25rem;
+}
+
+/* the link from the model attribute down to its row */
+.mb-attribute-to-slot-link {
+  position: relative;
+  width: 0;
+  height: 0.85rem;
+  margin: 0 auto;
+  border-left: 1.5px solid var(--rx-ink);
+}
+
+.mb-attribute-to-slot-link::after {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  bottom: 0;
+  border: 4px solid transparent;
+  border-top: 6px solid var(--rx-ink);
+  border-bottom: 0;
+}
+
+.mb-attribute-to-slot-cap {
+  margin-bottom: 0.1rem;
+  line-height: 1.4;
+}
+
+.mb-attribute-to-slot-sym {
+  margin-right: 0.5em;
+  color: var(--rx-ink);
+}
+
+.rx-key.mb-attribute-to-slot-key {
+  display: inline-flex;
+  margin: 0 0 0 0.8em;
+  font-size: inherit;
+}
+
+/* a quoted line: no box of its own, and it wraps where it is longer than its box */
+.mb-attribute-to-slot-code {
+  padding: 0 0.15rem;
+  border: 0;
+  background: none;
+  font-size: 0.66rem;
+  overflow: visible;
+}
+
+.mb-attribute-to-slot-code + .mb-attribute-to-slot-code {
+  margin-top: 0.15rem;
+}
+
+.mb-attribute-to-slot-code .mb-code-line {
+  padding-left: calc(0.35rem + 1.5ch);
+  text-indent: calc((var(--mb-attribute-to-slot-in, 0) + 1.5) * -1ch);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mb-attribute-to-slot-name {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.mb-attribute-to-slot-slot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}

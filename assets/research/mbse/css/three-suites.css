@@ -1,0 +1,255 @@
+/* three-suites: three sensor suites on one rock field, one trial each on a
+   shared clock, with each suite's attributes and ranks under its panel.
+   Below 700 px of the figure's width the panels stack (class
+   mb-three-suites-narrow), and from there to 1000 px a panel's facts are one
+   column (class mb-three-suites-mid). Both are set in JavaScript from the
+   root's width, because the figure's box is not the window. */
+
+.mb-three-suites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.1rem;
+}
+
+.mb-three-suites-top,
+.mb-three-suites-tiles {
+  flex: 0 0 100%;
+}
+
+.mb-three-suites-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.mb-three-suites-top .rx-lede {
+  margin: 0;
+}
+
+/* the names of the marks in the panels */
+.mb-three-suites-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--rx-mute);
+}
+
+.mb-three-suites-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mb-three-suites .mb-three-suites-key svg {
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 12px;
+  min-width: 0;
+}
+
+/* the fields stay level when one panel's name takes two lines */
+.mb-three-suites-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1.1rem;
+  align-items: end;
+}
+
+.mb-three-suites-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--rx-mute);
+}
+
+.mb-three-suites-head strong {
+  font-weight: 500;
+  color: var(--rx-ink);
+}
+
+.mb-three-suites-head span {
+  white-space: nowrap;
+}
+
+/* the field ends at its own edge: a reach wider than the field is cut there */
+.mb-three-suites .mb-three-suites-field {
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.mb-three-suites-ground {
+  fill: color-mix(in srgb, var(--rx-mute) 5%, var(--rx-surface));
+  stroke: var(--rx-line);
+}
+
+/* a sensor's reach: a tint under the rocks, its outline over them */
+.mb-three-suites-reach {
+  fill: var(--mb-m);
+  fill-opacity: 0.09;
+}
+
+.mb-three-suites-rim {
+  fill: none;
+  stroke: var(--mb-m);
+  stroke-opacity: 0.6;
+  stroke-width: 0.9;
+}
+
+.mb-three-suites-reach-key {
+  fill-opacity: 0.22;
+  stroke: var(--mb-m);
+  stroke-width: 0.9;
+}
+
+.mb-three-suites-rock {
+  fill: color-mix(in srgb, var(--rx-mute) 34%, var(--rx-surface));
+}
+
+.mb-three-suites-trail {
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.mb-three-suites-thin {
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-opacity: 0.75;
+}
+
+.mb-three-suites-robot {
+  stroke: var(--rx-surface);
+  stroke-width: 1.2;
+}
+
+/* a cross and a label stay legible over a rock or a path */
+.mb-three-suites-halo {
+  fill: none;
+  stroke: var(--rx-surface);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.mb-three-suites-plate {
+  fill: var(--rx-surface);
+  fill-opacity: 0.88;
+}
+
+.mb-three-suites-t {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* a suite's attributes and ranks: the model-based column and the measured one */
+.mb-three-suites-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1.2rem;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--rx-mute);
+}
+
+.mb-three-suites-rank {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--rx-ink);
+}
+
+.mb-three-suites-sw {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+.mb-three-suites-swm { --k: var(--mb-m); }
+.mb-three-suites-swd { --k: var(--mb-d); }
+
+/* the controls and the readout share one line where there is room */
+.mb-three-suites > .rx-controls {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  margin-top: 0.55rem;
+}
+
+.mb-three-suites > .rx-account {
+  flex: 1 1 20rem;
+  margin-top: 0.55rem;
+}
+
+.mb-three-suites .rx-controls input[type="range"].mb-three-suites-scrub {
+  width: 11rem;
+  min-width: 5rem;
+}
+
+.mb-three-suites-clock {
+  min-width: 3.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rx-ink);
+}
+
+/* stacked panels: the controls stay at the foot of the window while a panel
+   is on screen, and the readout keeps the lines it needs */
+.rx-stage.mb-three-suites-stage {
+  overflow: visible;
+}
+
+.mb-three-suites-mid .mb-three-suites-facts {
+  grid-auto-flow: row;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mb-three-suites-mid .mb-three-suites-facts > :nth-child(4) {
+  margin-top: 0.3rem;
+}
+
+.mb-three-suites-narrow {
+  display: block;
+}
+
+.mb-three-suites-narrow .mb-three-suites-tiles {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.mb-three-suites-narrow > .rx-controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--rx-line);
+  background: var(--rx-surface);
+}
+
+.mb-three-suites-narrow .rx-controls input[type="range"].mb-three-suites-scrub {
+  flex: 1 1 6rem;
+  width: auto;
+}
+
+.mb-three-suites-narrow > .rx-account {
+  min-height: 4.4em;
+  margin-top: 0.2rem;
+}

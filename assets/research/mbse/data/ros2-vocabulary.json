@@ -1,0 +1,67 @@
+{
+ "elements": [
+  {
+   "key": "node",
+   "construct": "part def",
+   "package": "lifecycle",
+   "mirrors": "rclpy.node.Node(node_name, namespace=...)",
+   "text": "part def Node {\n    ...\n    attribute nodeName : String;\n    attribute namespace : String;\n}"
+  },
+  {
+   "key": "state",
+   "construct": "state def",
+   "package": "lifecycle",
+   "mirrors": "the default lifecycle state machine of rcl_lifecycle",
+   "text": "state def LifecycleStates {\n    ...\n    transition activate\n        first inactive\n        accept ActivateEvent\n        then activating;\n    ...\n}"
+  },
+  {
+   "key": "publisher",
+   "construct": "port def",
+   "package": "comm",
+   "mirrors": "rclpy Node.create_publisher(msg_type, topic, qos_profile)",
+   "text": "port def TopicPublisher {\n    ...\n    attribute topicName : String;\n    attribute qos : QoSProfile;\n    out item msg : Message;\n}"
+  },
+  {
+   "key": "topic",
+   "construct": "interface def",
+   "package": "comm",
+   "mirrors": "one publisher and one subscriber of one ROS 2 topic",
+   "text": "interface def TopicConnection {\n    ...\n    end pub : TopicPublisher;\n    end sub : TopicSubscriber;\n}"
+  },
+  {
+   "key": "message",
+   "construct": "item def",
+   "package": "sensor_msgs",
+   "mirrors": "sensor_msgs/msg/LaserScan",
+   "text": "item def LaserScan {\n    item header : Header;\n    attribute angleMin : Real;\n    attribute angleMax : Real;\n    ...\n    attribute ranges : Real[0..*] ordered nonunique;\n    attribute intensities : Real[0..*] ordered nonunique;\n}"
+  },
+  {
+   "key": "subscriber",
+   "construct": "port def",
+   "package": "comm",
+   "mirrors": "rclpy Node.create_subscription(msg_type, topic, callback, qos_profile)",
+   "text": "port def TopicSubscriber {\n    ...\n    attribute topicName : String;\n    attribute qos : QoSProfile;\n    in item msg : Message;\n}"
+  },
+  {
+   "key": "qos",
+   "construct": "attribute def",
+   "package": "comm",
+   "mirrors": "rclpy.qos.QoSProfile / rmw_qos_profile_t",
+   "text": "attribute def QoSProfile {\n    ...\n    attribute history : HistoryKind;\n    attribute depth : Integer;\n    attribute reliability : ReliabilityKind;\n    attribute durability : DurabilityKind;\n    ...\n}"
+  },
+  {
+   "key": "frame",
+   "construct": "part def",
+   "package": "tf2",
+   "mirrors": "a named coordinate frame of the tf2 tree, by its frame_id",
+   "text": "part def CoordinateFrame {\n    ...\n    attribute frameId : String;\n}"
+  },
+  {
+   "key": "transform",
+   "construct": "connection def",
+   "package": "tf2",
+   "mirrors": "a transform published once on /tf_static",
+   "text": "connection def StaticTransform {\n    ...\n    end parent : CoordinateFrame;\n    end child : CoordinateFrame;\n    item transform : TransformStamped;\n}"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "groups": [
+  "mechanical",
+  "electrical",
+  "requirements",
+  "behavior",
+  "allocation",
+  "nodes",
+  "ports",
+  "topic connections",
+  "coordinate frames",
+  "parameters"
+ ],
+ "elements": [
+  {
+   "group": "mechanical",
+   "name": "chassis",
+   "type": "Chassis",
+   "text": "part chassis : Chassis;"
+  },
+  {
+   "group": "mechanical",
+   "name": "massKg",
+   "type": "Real",
+   "text": "attribute massKg : Real = 3.5;"
+  },
+  {
+   "group": "electrical",
+   "name": "battery",
+   "type": "Battery",
+   "text": "part battery : Battery;"
+  },
+  {
+   "group": "electrical",
+   "name": "computer",
+   "type": "OnboardComputer",
+   "text": "part computer : OnboardComputer;"
+  },
+  {
+   "group": "requirements",
+   "name": "MaxMassReq",
+   "type": "MaxMassReq",
+   "text": "requirement def MaxMassReq {"
+  },
+  {
+   "group": "requirements",
+   "name": "massBudget",
+   "type": "MaxMassReq",
+   "text": "requirement massBudget : MaxMassReq {"
+  },
+  {
+   "group": "behavior",
+   "name": "operationalMode",
+   "type": "OperationalModes",
+   "text": "exhibit state operationalMode : OperationalModes;"
+  },
+  {
+   "group": "allocation",
+   "name": null,
+   "type": null,
+   "text": "allocate autonomyStack.control.trajectoryTracker to compute.computer;"
+  },
+  {
+   "group": "nodes",
+   "name": "trajectoryTracker",
+   "type": "TrajectoryTracker",
+   "text": "part trajectoryTracker : TrajectoryTracker;"
+  },
+  {
+   "group": "nodes",
+   "name": "velocitySmoother",
+   "type": "AGRVelocitySmoother",
+   "text": "part velocitySmoother : AGRVelocitySmoother;"
+  },
+  {
+   "group": "ports",
+   "name": "commandPub",
+   "type": "TopicPublisher",
+   "text": "port :>> commandPub : TopicPublisher {",
+   "owner": "trajectoryTracker",
+   "topic": "/cmd_vel"
+  },
+  {
+   "group": "ports",
+   "name": "cmdVelIn",
+   "type": "TopicSubscriber",
+   "text": "port :>> cmdVelIn : TopicSubscriber {",
+   "owner": "velocitySmoother"
+  },
+  {
+   "group": "topic connections",
+   "name": "cmdVelToSmoother",
+   "type": "TopicConnection",
+   "text": "connection cmdVelToSmoother : TopicConnection",
+   "ends": [
+    "commandPub",
+    "cmdVelIn"
+   ]
+  },
+  {
+   "group": "coordinate frames",
+   "name": "lidarFrame",
+   "type": "CoordinateFrame",
+   "text": "part lidarFrame : CoordinateFrame { :>> frameId = \"lidar_link\"; }",
+   "frame": "lidar_link"
+  },
+  {
+   "group": "parameters",
+   "name": "maxLinearVelocity",
+   "type": "DeclaredParameter",
+   "text": "attribute maxLinearVelocity : DeclaredParameter {",
+   "owner": "trajectoryTracker"
+  }
+ ],
+ "above": {
+  "TrajectoryTracker": "Controller",
+  "AGRVelocitySmoother": "VelocityFilter",
+  "Controller": "LifecycleNode",
+  "VelocityFilter": "LifecycleNode",
+  "LifecycleNode": "Node"
+ },
+ "heads": [
+  "Node",
+  "CoordinateFrame",
+  "DeclaredParameter",
+  "TopicPublisher",
+  "TopicSubscriber",
+  "ServiceServer",
+  "ServiceClient",
+  "ActionServer",
+  "ActionClient",
+  "TopicConnection",
+  "ServiceBinding",
+  "ActionBinding",
+  "StaticTransform",
+  "DynamicTransform"
+ ]
+}

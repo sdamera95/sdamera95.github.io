@@ -1,0 +1,127 @@
+/* ros2-vocabulary: a drawn ROS 2 fragment whose elements carry the SysML v2
+   construct of each, and under it the library's definition of the chosen
+   element. Below 520 px of the figure's width the drawing keeps its size and
+   scrolls sideways in its own box, and the definition and the control stack
+   (class mb-ros2-vocabulary-narrow, set in JavaScript from the root's width,
+   because the figure's box is not the window). */
+
+.mb-ros2-vocabulary-draw {
+  overflow-x: auto;
+}
+
+.rx-stage svg.mb-ros2-vocabulary-svg {
+  --rx-minw: 560px;
+}
+
+.mb-ros2-vocabulary-narrow svg.mb-ros2-vocabulary-svg {
+  min-width: 560px;
+}
+
+.mb-ros2-vocabulary-el {
+  cursor: pointer;
+}
+
+.mb-ros2-vocabulary-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+/* the label of an element: the construct, in the listing's face */
+.mb-ros2-vocabulary-chip rect {
+  fill: var(--rx-surface);
+  stroke: var(--rx-mute);
+}
+
+.mb-ros2-vocabulary-chip text,
+.mb-ros2-vocabulary-kind,
+.mb-ros2-vocabulary-source {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* the chosen element takes the library's colour, on its label and on its marks */
+.mb-ros2-vocabulary-on .mb-ros2-vocabulary-chip rect {
+  fill: color-mix(in srgb, var(--mb-s) var(--rx-tint), var(--rx-surface));
+  stroke: var(--mb-s);
+  stroke-width: 1.6;
+}
+
+.mb-ros2-vocabulary-on .mb-ros2-vocabulary-chip text {
+  font-weight: 700;
+}
+
+.mb-ros2-vocabulary-on .mb-ros2-vocabulary-mark {
+  stroke: var(--mb-s);
+  stroke-width: 2.2;
+}
+
+.rx-controls.mb-ros2-vocabulary-pick {
+  margin: 0 0 0.45rem;
+}
+
+/* one line under the definition: the ROS 2 source it answers to */
+.mb-ros2-vocabulary-mirrors {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--rx-mute);
+}
+
+.mb-ros2-vocabulary-source {
+  font-size: 0.74rem;
+  color: var(--rx-ink);
+}
+
+/* the definition, and beside it where it stands in the library and what holds of it */
+.mb-ros2-vocabulary-below {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+/* the definitions lie over each other, which keeps the tallest one's height */
+.mb-ros2-vocabulary-pane {
+  display: grid;
+}
+
+.mb-ros2-vocabulary-pane .mb-code {
+  grid-area: 1 / 1;
+  align-self: start;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.mb-ros2-vocabulary-off {
+  visibility: hidden;
+}
+
+.mb-ros2-vocabulary-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+}
+
+.mb-ros2-vocabulary-kind {
+  padding: 0 0.4em;
+  border: 1px solid var(--mb-s);
+  border-radius: 3px;
+  font-weight: 600;
+  color: var(--rx-ink);
+}
+
+.mb-ros2-vocabulary-below .rx-account {
+  margin-top: 0.35rem;
+}
+
+/* stacked, the control comes before the definition it chooses */
+.mb-ros2-vocabulary-narrow .mb-ros2-vocabulary-below {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mb-ros2-vocabulary-narrow .mb-ros2-vocabulary-side {
+  order: -1;
+}

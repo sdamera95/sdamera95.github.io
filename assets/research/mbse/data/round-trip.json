@@ -1,0 +1,180 @@
+{
+ "nodes": [
+  {
+   "node": "/sensors/lidar",
+   "specializes": "SensorDriver",
+   "publishes": [
+    "/scan",
+    "LaserScan",
+    "sensor data"
+   ],
+   "subscribes": []
+  },
+  {
+   "node": "/sensors/imu",
+   "specializes": "SensorDriver",
+   "publishes": [
+    "/imu/data",
+    "Imu",
+    "sensor data"
+   ],
+   "subscribes": []
+  },
+  {
+   "node": "/sensors/camera",
+   "specializes": "SensorDriver",
+   "publishes": [
+    "/camera/image",
+    "Image",
+    "sensor data"
+   ],
+   "subscribes": []
+  },
+  {
+   "node": "/perception/obstacle_detector",
+   "specializes": "PerceptionPipeline",
+   "publishes": [
+    "/detections",
+    "PointCloud2",
+    "default"
+   ],
+   "subscribes": [
+    "/scan",
+    "/camera/image"
+   ]
+  },
+  {
+   "node": "/estimation/ekf_localizer",
+   "specializes": "Estimator",
+   "publishes": [
+    "/odom_filtered",
+    "Odometry",
+    "default"
+   ],
+   "subscribes": [
+    "/imu/data",
+    "/scan"
+   ]
+  },
+  {
+   "node": "/planning/path_planner",
+   "specializes": "Planner",
+   "publishes": [
+    "/plan",
+    "Path",
+    "default"
+   ],
+   "subscribes": [
+    "/detections",
+    "/map"
+   ]
+  },
+  {
+   "node": "/control/trajectory_tracker",
+   "specializes": "Controller",
+   "publishes": [
+    "/cmd_vel",
+    "Twist",
+    "default"
+   ],
+   "subscribes": [
+    "/plan",
+    "/odom_filtered"
+   ]
+  },
+  {
+   "node": "/safety/velocity_smoother",
+   "specializes": "VelocityFilter",
+   "publishes": [
+    "/cmd_vel_smooth",
+    "Twist",
+    "system default"
+   ],
+   "subscribes": [
+    "/cmd_vel"
+   ]
+  },
+  {
+   "node": "/safety/collision_guard",
+   "specializes": "VelocityFilter",
+   "publishes": [
+    "/cmd_vel_out",
+    "Twist",
+    "default"
+   ],
+   "subscribes": [
+    "/cmd_vel_smooth",
+    "/scan"
+   ]
+  },
+  {
+   "node": "/map_server",
+   "specializes": "MapProvider",
+   "publishes": [
+    "/map",
+    "OccupancyGrid",
+    "best available"
+   ],
+   "subscribes": []
+  },
+  {
+   "node": "/mission_coordinator",
+   "specializes": "BehaviorCoordinator",
+   "publishes": [
+    "/mission_status",
+    "Path",
+    "none"
+   ],
+   "subscribes": []
+  }
+ ],
+ "runs": [
+  {
+   "run": "generated",
+   "lines": [
+    "[Conformance WARN] Nodes: 11/11 | Endpoint types: 22/22 (0 not compared) | Connections: 11/11 | QoS: 8/8 (2 not compared) | RxO: 11/11 | QoS-divergence: 18/18 (4 not compared)",
+    "...",
+    "actions         WARN  3 actions missing, 0 present",
+    "..."
+   ],
+   "named": []
+  },
+  {
+   "run": "topic",
+   "lines": [
+    "topic    [Conformance FAIL] Nodes: 11/11 | Endpoint types: 21/22 (0 not compared) | Connections: 8/11 | QoS: 7/8 (2 not compared) | RxO: 8/11 | QoS-divergence: 15/18 (4 not compared)",
+    "topic  topic_types  WARN  1 endpoints not yet discovered, 21 OK, 0 not compared; missing: pub /sensors/lidar on /scan",
+    "topic  connections  ERROR  3 connections broken, 8 OK; scanToDetector, scanToEkf, scanToGuard: pub /sensors/lidar not on /scan",
+    "..."
+   ],
+   "named": [
+    2,
+    3
+   ],
+   "publishes": "/scan_raw"
+  },
+  {
+   "run": "type",
+   "lines": [
+    "type     [Conformance FAIL] Nodes: 11/11 | Endpoint types: 21/22 (0 not compared) | Connections: 11/11 | QoS: 8/8 (2 not compared) | RxO: 11/11 | QoS-divergence: 18/18 (4 not compared)",
+    "type  topic_types  ERROR  1 type mismatches, 0 missing, 21 OK, 0 not compared; type_mismatch: pub /sensors/lidar on /scan: expected sensor_msgs.msg.LaserScan, got ['std_msgs/msg/String']"
+   ],
+   "named": [
+    2
+   ],
+   "publishes": "String"
+  },
+  {
+   "run": "qos",
+   "lines": [
+    "qos      [Conformance WARN] Nodes: 11/11 | Endpoint types: 22/22 (0 not compared) | Connections: 11/11 | QoS: 7/8 (2 not compared) | RxO: 11/11 | QoS-divergence: 15/18 (4 not compared)",
+    "qos  qos_policies  WARN  1 QoS mismatches, 7 OK, 0 without a publisher, 2 not compared; /scan: reliability: expected BEST_EFFORT, got RELIABLE; durability: expected VOLATILE, got TRANSIENT_LOCAL",
+    "..."
+   ],
+   "named": [
+    2
+   ],
+   "publishes": "reliable, transient-local"
+  }
+ ]
+}

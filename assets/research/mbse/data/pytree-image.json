@@ -1,0 +1,102 @@
+{
+ "metric": "enduranceMin",
+ "rows": [
+  {
+   "is": "module",
+   "path": [
+    "uav"
+   ],
+   "text": "UAV"
+  },
+  {
+   "is": "module",
+   "path": [
+    "uav",
+    "battery"
+   ],
+   "text": "battery : Battery"
+  },
+  {
+   "is": "leaf",
+   "path": [
+    "uav",
+    "battery",
+    "capacityWh"
+   ],
+   "text": "capacityWh = 100.0",
+   "of": "real"
+  },
+  {
+   "is": "leaf",
+   "path": [
+    "uav",
+    "battery",
+    "specificEnergy"
+   ],
+   "text": "specificEnergy = 200.0",
+   "of": "real"
+  },
+  {
+   "is": "function",
+   "path": [
+    "uav",
+    "battery",
+    "massKg"
+   ],
+   "text": "massKg = capacityWh / specificEnergy"
+  },
+  {
+   "is": "leaf",
+   "path": [
+    "uav",
+    "battery",
+    "nominalVoltage"
+   ],
+   "text": "nominalVoltage = 22.2",
+   "of": "real"
+  },
+  {
+   "is": "module",
+   "path": [
+    "uav",
+    "propulsion"
+   ],
+   "text": "propulsion : PropulsionSubsystem"
+  },
+  {
+   "is": "static",
+   "path": [
+    "uav",
+    "propulsion",
+    "numMotors"
+   ],
+   "text": "numMotors = 4",
+   "of": "integer"
+  },
+  {
+   "is": "more",
+   "under": [
+    "uav",
+    "propulsion"
+   ],
+   "modules": 1,
+   "leaves": 4
+  },
+  {
+   "is": "more",
+   "under": [
+    "uav"
+   ],
+   "modules": 7,
+   "leaves": 13
+  },
+  {
+   "is": "function",
+   "path": [
+    "uav",
+    "enduranceMin"
+   ],
+   "text": "enduranceMin : Real = enduranceHrs * 60.0"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Ternary logic gate networks
-description: Differentiable Three-valued Logic Gate Circuits that can answer Unknown
+title: Differentiable Ternary Logic Gate Networks
+description: Three-valued Logic Gate Circuits that can answer Unknown
 meta_description: "A guided account of polynomial surrogate training, recurrent ternary logic gate networks for temporal logic monitoring, differentiable ternary temporal logic, and ongoing work on solver-checked monitors for a quadruped."
 importance: 1
 listed: true
@@ -12,8 +12,9 @@ collaborators:
   - { name: "Aniruddh G. Puranic", key: puranic }
   - { name: "John S. Baras", key: baras }
   - { name: "Calin Belta", key: belta }
-card_image: /assets/research/ternary-logic/media/spot-crash-poster.jpg
-card_image_alt: "A Spot quadruped on a parkour course in simulation."
+card_image: /assets/research/ternary-logic/media/card-light.jpg
+card_image_dark: /assets/research/ternary-logic/media/card-dark.jpg
+card_image_alt: "A stream of true, unknown and false samples enters a four-cell shift register, and three AND gates give the verdict unknown."
 toc:
   sidebar: left
 ---

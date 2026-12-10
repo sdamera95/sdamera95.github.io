@@ -113,7 +113,7 @@ $$
 
 and at the root the budget is the largest sum of bands along a root-to-leaf path. The smoothed robustness is a lower bound of the exact one, so it is sound, and a margin on it is a margin on the exact robustness. The budget is fixed by the graph and the parameters before any trajectory is evaluated. An until node is one maximum over its witnesses whose children are minima, so it adds two bands to a path for any window length.
 
-### Where the log-sum-exp flips the sign
+### Sign flip of the log-sum-exp at until
 
 The log-sum-exp maximum $$\overline L_\beta(z)=\beta^{-1}\log\sum_i e^{\beta z_i}$$ lies above the maximum, by $$\log n/\beta$$ or more when $$n$$ entries attain it. An until operator produces such ties. When the deepest violation of $$\phi$$ precedes the window and $$\psi$$ holds through it, every witness attains the exact value $$-\delta$$, and the smoothed value $$\widehat\rho$$ of the node satisfies
 
@@ -128,7 +128,7 @@ with $$e$$ the error of the inner minima, so the log-sum-exp reports the violate
   <figcaption><strong>Sign flip at until.</strong> With 21 tied witnesses the plain LSE reports a violation of depth 0.015 as satisfied.</figcaption>
 </figure>
 
-### Gradient weight that does not decay with the horizon
+### Horizon-independent gradient allocation
 
 Soundness alone is available from the log-sum-exp as well: subtracting its worst-case excess gives the sound log-sum-exp $$L_\beta(z)=\overline L_\beta(z)-\log m/\beta$$, whose gradient is the softmax of $$\beta z$$ and is positive on every entry. To compare the two families at one node they receive the same worst-case error $$\varepsilon$$,
 
@@ -155,7 +155,7 @@ The inner minimum of an until node runs over every sample of the prefix. A traje
 
 <figure class="rx-fig" data-rx="horizon-drain">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>The wait drains the weight.</strong> Sparsemax keeps a weight of 1.000 on the samples inside the zone at every horizon.</figcaption>
+  <figcaption><strong>Weight per sample as the wait grows.</strong> Sparsemax keeps a weight of 1.000 on the samples inside the zone at every horizon.</figcaption>
 </figure>
 
 ## Planar unicycle
@@ -260,7 +260,7 @@ zero outside $$S_v\times S_v$$, while the Hessian of a log-sum-exp node is nonze
 
 <figure class="rx-fig rx-plate">
   <img src="{{ '/assets/research/sparsemax-stl/media/three-smoothings-circle.png' | relative_url }}" width="1500" height="800" loading="lazy" alt="The rows of the constraint Jacobian on the 64-cell circle under three smoothings, with the prescribed pattern in grey and the entries above a threshold in black. Under the sound log-sum-exp 13,177 of 34,881 entries are above the threshold and none is exactly zero. Under the generalized-mean robustness 23,086 are nonzero. Under sparsemax 2,072 are nonzero and 32,809 are exactly zero.">
-  <figcaption><strong>One pattern, three smoothings.</strong> Of 34,881 prescribed entries, sparsemax leaves 2,072 nonzero and 32,809 exactly zero.</figcaption>
+  <figcaption><strong>Nonzero Jacobian entries under three smoothings.</strong> Of 34,881 prescribed entries, sparsemax leaves 2,072 nonzero and 32,809 exactly zero.</figcaption>
 </figure>
 
 ### Derivative products and solve times

@@ -26,17 +26,17 @@ toc:
 
 <figure class="rx-fig rx-hero" data-rx="three-deliveries">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>Three deliveries, one draw.</strong> A delivery admitted by the mission-only harness passes within 0.22 m of the worker against the required 0.40 m.</figcaption>
+  <figcaption><strong>Three deliveries on one draw.</strong> A delivery admitted by the mission-only harness passes within 0.22 m of the worker against the required 0.40 m.</figcaption>
 </figure>
 
 A component that an agent builds from a prompt can satisfy the prompt and still break the system it joins, because the prompt omits what its neighbours assume of it. Here one language model designed the local controller of a warehouse robot under three requirements, and three of its deliveries run on the same draw. The one designed under a mission-only requirement passed its own tests and comes within 0.22 m of a worker it must keep 0.40 m from. The one designed under the requirement that C-BASE computes stops in time, and that requirement flags the unsafe delivery before the breach.
 
 <figure class="rx-fig" data-rx="cbase-overview">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>C-BASE at a glance.</strong> The requirement handed to the design agent is computed from the architecture model, and the evidence returns to it.</figcaption>
+  <figcaption><strong>Overview of C-BASE.</strong> The requirement handed to the design agent is computed from the architecture model, and the evidence returns to it.</figcaption>
 </figure>
 
-The requirement to hand over is computed, not written. A SysML v2 requirement with assumed and required constraints is an assume/guarantee contract, so when a system requirement is decomposed over fixed neighbours, the open component's requirement is the contract quotient: the weakest sound requirement, and again a SysML v2 requirement. Its required constraints carry the neighbours' assumptions, which a requirement for the mission alone drops and unit tests with mocked neighbours cannot reach. Of 384 candidate governors in the case study, the computed requirement admits 12, all safe, and the mission-only requirement admits 112, of which 88 are unsafe.
+The requirement to hand over is computed from the architecture model. A SysML v2 requirement with assumed and required constraints is an assume/guarantee contract, so when a system requirement is decomposed over fixed neighbours, the open component's requirement is the contract quotient: the weakest sound requirement, and again a SysML v2 requirement. Its required constraints carry the neighbours' assumptions, which a requirement for the mission alone drops and unit tests with mocked neighbours cannot reach. Of 384 candidate governors in the case study, the computed requirement admits 12, all safe, and the mission-only requirement admits 112, of which 88 are unsafe.
 
 <ol class="rx-thread">
   <li><a href="#requirements-as-contracts"><span class="rx-thread-n">1</span><span><strong>Delegation as quotient.</strong> A SysML v2 requirement is a contract, and the quotient of the system requirement by the fixed components' contracts is the requirement to hand over.</span></a></li>
@@ -67,7 +67,7 @@ $$
 \end{aligned}
 $$
 
-The quotient answers what composition leaves open: given the whole and one part, what must the other part be? Its universal property is
+Given the contract of the whole and of one part, the quotient is the most permissive contract for the missing component. Its universal property is
 
 $$
 \mathcal{C}_2\otimes\mathcal{C}\;\preccurlyeq\;\mathcal{C}_1 \quad\iff\quad \mathcal{C}\;\preccurlyeq\;\mathcal{C}_1/\mathcal{C}_2 ,
@@ -77,7 +77,7 @@ so the quotient is the largest contract whose composition with $$\mathcal{C}_2$$
 
 <figure class="rx-fig" data-rx="requirement-map">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>Which requirements are sound.</strong> A requirement for the controller is sound exactly when it is at least as strict as the quotient.</figcaption>
+  <figcaption><strong>Sound requirements for the controller.</strong> A requirement for the controller is sound exactly when it is at least as strict as the quotient.</figcaption>
 </figure>
 
 ## Delegation as the quotient
@@ -151,7 +151,7 @@ $$
 
 ## The contract kernel
 
-The requirement is one object from the architecture model to the live robot. The contract kernel computes the quotient and the dispatched requirement from the contracts in the SysML v2 model, and the work order, the admission test and the live evaluation are all built from that object, so the agent is scored on the formulas it receives. The evidence returns to the model, linked to the requirement it verifies. The algebra is machine-checked in Lean 4: the universal property of the quotient, the soundness of the delegated contract and of every requirement that refines it, and the person margin inequality.
+The contract kernel computes the quotient and the dispatched requirement from the contracts in the SysML v2 model, and the work order, the admission test and the live evaluation are all built from this one contract object, so the agent is scored on the formulas it receives. The evidence returns to the model, linked to the requirement it verifies. The algebra is machine-checked in Lean 4: the universal property of the quotient, the soundness of the delegated contract and of every requirement that refines it, and the person margin inequality.
 
 <figure class="rx-fig" data-rx="one-contract">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
@@ -177,7 +177,7 @@ $$
 
 The case study delegates the local controller of a Carter warehouse robot in NVIDIA Isaac Sim. The robot drives a 12 m route and must rest at the dock by 90 s, never faster than 0.5 m/s and never closer than 0.40 m to a worker who crosses its path. One language model designed the controller under the dispatched requirement, under the mission-only requirement and under a natural-language task that states every bound in words.
 
-Admission separates the requirements. Of the 384 governors in the menu, the dispatched requirement admits 12, all safe with the fixed components at their contract bounds, and the mission-only requirement admits 112, of which 88 are unsafe there. Under the mission-only requirement the agent's first selection fell among the 24 safe entries, and three of twenty further selections with fresh seeds fell among the 88; the first of those three went to the live system. The derived requirement also follows its neighbours: on the 288 governors without memory, under every variant of the neighbours' contracts, the quotient admits exactly the safe governors, and the mission-only requirement admits the same 120 of the 288.
+Of the 384 governors in the menu, the dispatched requirement admits 12, all safe with the fixed components at their contract bounds, and the mission-only requirement admits 112, of which 88 are unsafe there. Under the mission-only requirement the agent's first selection fell among the 24 safe entries, and three of twenty further selections with fresh seeds fell among the 88; the first of those three went to the live system. The derived requirement also follows its neighbours: on the 288 governors without memory, under every variant of the neighbours' contracts, the quotient admits exactly the safe governors, and the mission-only requirement admits the same 120 of the 288.
 
 <figure class="rx-fig" data-rx="contract-variants">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
@@ -188,7 +188,7 @@ Live, every delivery kept the worker safe on the 30 standard scenarios, so ordin
 
 <figure class="rx-fig" data-rx="live-results">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>The deliveries live.</strong> The delivery under the dispatched requirement stays more than 1.4 m from the worker, and the unsafe mission-only delivery comes within 0.14 m of her against the required 0.40 m.</figcaption>
+  <figcaption><strong>Closest approach to the worker.</strong> The delivery under the dispatched requirement stays more than 1.4 m from the worker, and the unsafe mission-only delivery comes within 0.14 m of her against the required 0.40 m.</figcaption>
 </figure>
 
 The preservation obligations refuse what the mission cannot see. A controller that spins at 1.2 rad/s before the dock is admitted by the mission-only harness in every scenario and refused by the dispatched requirement in every scenario. Live, in 9 of 9 episodes, the estimate docked while the robot stood 0.26 m from the dock.
@@ -199,7 +199,7 @@ The ongoing study moves the delegation onto a full autonomy stack: a Nova Carter
 
 <figure class="rx-fig" data-rx="stack-explorer">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>The stack and its contracts.</strong> Every assumption a fixed constituent places on the policy's command is a preservation obligation of the policy's computed requirement.</figcaption>
+  <figcaption><strong>Contracts of the Isaac ROS stack.</strong> Every assumption a fixed constituent places on the policy's command is a preservation obligation of the policy's computed requirement.</figcaption>
 </figure>
 
 The delegation runs on Strands Labs software. The policy is a policy class of Strands Robots, and the delegate is a Strands AI Function whose post-conditions are the kernel's, one per guarantee conjunct. We compare three conditions, with the agent, the round budget, the scenarios and the live draws held the same in each.

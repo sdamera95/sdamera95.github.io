@@ -1,0 +1,87 @@
+/* moment-wires figure */
+
+/* The output formula is HTML over the drawing, under the verdict box. Its type
+   is sized in units of the drawing's width, so it scales with the SVG text. */
+
+.rx-mw-draw {
+  position: relative;
+  container-type: inline-size;
+}
+
+.rx-mw-out {
+  position: absolute;
+  margin: 0;
+  text-align: right;
+  font-size: 0.78rem;
+  font-size: calc(100cqw * 11 / 560);
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--rx-ink);
+}
+
+.rx-mw-out .rx-mw-sub {
+  display: block;
+  font-size: calc(100% * 9.5 / 11);
+  color: var(--rx-mute);
+}
+
+/* sliders: one row per predicate, the noise and the buttons in the third column */
+
+.rx-controls.rx-mw-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.rx-mw-ctl label {
+  display: flex;
+  min-width: 0;
+}
+
+.rx-controls.rx-mw-ctl input[type="range"] {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.rx-mw-ctl .rx-num {
+  min-width: 5ch;
+  text-align: right;
+}
+
+.rx-mw-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* two lines at the width of the text column, so the figure keeps its height */
+.rx-mw-account {
+  min-height: 2.9em;
+}
+
+/* the site gives every span the text colour; inside a muted clause the
+   formulas and the verdict stay muted with it */
+.rx-mw-account .rx-dim span {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .rx-mw-scroll {
+    overflow-x: auto;
+  }
+
+  .rx-mw-draw {
+    min-width: var(--rx-minw, 480px);
+  }
+
+  .rx-controls.rx-mw-ctl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rx-mw-tau,
+  .rx-mw-btns {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}

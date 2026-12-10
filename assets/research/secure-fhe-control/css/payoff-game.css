@@ -1,0 +1,255 @@
+/* the graphs, grouped by what deters the adversary on them */
+
+.fc-payoff-game-graphs {
+  display: grid;
+  grid-template-columns: 2fr 1.12fr 2fr;
+  gap: 0.4rem 0.9rem;
+  margin: 0.2rem 0 0.7rem;
+  align-items: end;
+}
+
+.fc-payoff-game-regime > span {
+  display: block;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--rx-line);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--rx-mute);
+}
+
+.fc-payoff-game-regime > div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.fc-payoff-game-regime .rx-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.3rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* the matrix: a stance per row, its four postures, the operator's cost */
+
+.fc-payoff-game-row {
+  display: grid;
+  grid-template-columns: 6.6rem repeat(4, minmax(0, 1fr)) 10.5rem;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.fc-payoff-game-head {
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+  align-items: end;
+}
+
+.fc-payoff-game-h-flood {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.fc-payoff-game-h-payoff {
+  grid-area: 1 / 2 / 2 / 6;
+  text-align: center;
+}
+
+.fc-payoff-game-h-posture {
+  grid-row: 2;
+  text-align: center;
+  color: var(--rx-ink);
+}
+
+.fc-payoff-game-h-cost {
+  grid-area: 1 / 6 / 3 / 7;
+}
+
+.fc-payoff-game-h-cost,
+.fc-payoff-game-cost {
+  padding-left: 0.6rem;
+}
+
+.fc-payoff-game-row[data-stance] {
+  cursor: pointer;
+}
+
+.fc-payoff-game-on {
+  background: color-mix(in srgb, var(--rx-accent) 14%, transparent);
+}
+
+.fc-payoff-game-stance.rx-btn {
+  padding: 0.2rem 0.45rem 0.3rem;
+  text-align: left;
+}
+
+.fc-payoff-game-stance b {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+}
+
+.fc-payoff-game-flood {
+  display: block;
+  height: 5px;
+  margin-top: 0.25rem;
+  border-radius: 1px;
+  background: var(--fc-k);
+}
+
+.fc-payoff-game-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rx-mute) 10%, var(--rx-surface));
+  outline: 0 solid var(--rx-ink);
+  outline-offset: -1px;
+  transition: outline-width 0.2s 0.15s;
+}
+
+.fc-payoff-game-cell span {
+  padding: 0 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-payoff-game-cell small {
+  padding: 0 0.3em;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--rx-mute);
+}
+
+.fc-payoff-game-breached,
+.fc-payoff-game-excess {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--rx-ink) 45%, var(--rx-surface)) 0 1.2px, var(--rx-surface) 1.2px 5px);
+}
+
+.fc-payoff-game-breached > * {
+  background: var(--rx-surface);
+}
+
+.fc-payoff-game-caught small::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.3em;
+  border: 1.5px solid var(--rx-ink);
+  border-radius: 50%;
+}
+
+.fc-payoff-game-answer {
+  outline-width: 1px;
+}
+
+.fc-payoff-game-on .fc-payoff-game-answer {
+  outline-width: 2.5px;
+  font-weight: 700;
+}
+
+.fc-payoff-game-on .fc-payoff-game-cell small {
+  color: var(--rx-ink);
+}
+
+.fc-payoff-game-bar {
+  display: flex;
+  gap: 2px;
+  height: 11px;
+  margin: 0.15rem 0 0.1rem;
+}
+
+.fc-payoff-game-keys,
+.fc-payoff-game-excess {
+  border-radius: 1px;
+}
+
+.fc-payoff-game-keys {
+  background: var(--fc-k);
+}
+
+.fc-payoff-game-excess {
+  box-shadow: inset 0 0 0 1px var(--rx-ink);
+}
+
+.fc-payoff-game-h-cost i {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.3em;
+}
+
+.fc-payoff-game-h-cost .fc-payoff-game-excess {
+  margin-left: 0.8em;
+}
+
+.fc-payoff-game-cost b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-payoff-game-eq {
+  margin-left: 0.4rem;
+  padding: 0 0.35em;
+  border: 1px solid var(--rx-ink);
+  border-radius: 4px;
+  font-size: 0.74rem;
+}
+
+@media (max-width: 640px) {
+  .fc-payoff-game-graphs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* the operator's cost goes under its row */
+  .fc-payoff-game-row {
+    grid-template-columns: 5.9rem repeat(4, minmax(0, 1fr));
+    font-size: 0.78rem;
+  }
+
+  .fc-payoff-game-cell small {
+    padding: 0;
+    font-size: 0.66rem;
+  }
+
+  .fc-payoff-game-cost {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 7.8rem minmax(0, 1fr);
+    padding: 0.1rem 0.2rem 0.6rem;
+  }
+
+  .fc-payoff-game-bar {
+    order: 1;
+  }
+
+  .fc-payoff-game-h-cost {
+    grid-area: 1 / 1 / 2 / 6;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 0.3rem;
+  }
+
+  .fc-payoff-game-h-flood {
+    grid-area: 2 / 1 / 4 / 2;
+  }
+
+  .fc-payoff-game-h-payoff {
+    grid-area: 2 / 2 / 3 / 6;
+  }
+
+  .fc-payoff-game-h-posture {
+    grid-row: 3;
+  }
+
+  .fc-payoff-game-h-posture span {
+    display: block;
+  }
+}

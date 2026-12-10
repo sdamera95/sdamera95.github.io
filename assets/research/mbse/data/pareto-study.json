@@ -1,0 +1,1 @@
+{"case":{"subject":{"indent":8,"text":"        subject studyAlternatives : Anything[1..*];"},"objective":{"indent":8,"text":"        objective paretoObjective : ParetoObjective {"},"result":{"indent":8,"text":"        return nonDominated : Anything[1..*];"}}}

@@ -29,11 +29,37 @@ html[data-theme="dark"] .rx-fig {
 .rx-pe-s-surface { stroke: var(--rx-surface); }
 .rx-pe-hit { fill: transparent; cursor: pointer; }
 
-.rx-pe-note {
-  margin: 0.5rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--rx-mute);
+/* The page links every stylesheet of this folder, so the layout rules are
+   scoped to the class the two figures put on their stage. */
+
+/* the drawings are 600 units wide: on a phone they keep 520px, which holds
+   the labels at a readable size, and scroll sideways */
+.rx-pe {
+  --rx-minw: 520px;
+}
+
+.rx-pe .rx-controls {
+  margin-top: 0.5rem;
+}
+
+/* room for two lines, so the figure keeps its height when the sentence changes */
+.rx-pe .rx-account {
+  min-height: 2.9em;
+}
+
+/* the label of the patient strip: which patients, and how many were decided */
+.rx-pe-head {
+  margin: 0.35rem 0 0.2rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--rx-ink);
+}
+
+/* on a phone a drawing scrolls in its own box, so the text lines around it stay in place */
+@media (max-width: 640px) {
+  .rx-pe-scroll {
+    overflow-x: auto;
+  }
 }
 
 .rx-pe-tablewrap {
@@ -48,22 +74,38 @@ html[data-theme="dark"] .rx-fig {
   color: var(--rx-ink);
 }
 
-.rx-pe-table th,
-.rx-pe-table td {
-  padding: 0.3rem 0.5rem;
+/* The theme styles the cells of every table it has no class for with a
+   selector of one class and two elements, so these carry two classes. */
+.rx-pe .rx-pe-table th,
+.rx-pe .rx-pe-table td {
+  padding: 0.3rem 0.35rem;
+  border-top: 0;
   border-bottom: 1px solid var(--global-divider-color);
+  font-size: inherit;
   text-align: right;
   white-space: nowrap;
 }
 
-.rx-pe-table th {
+.rx-pe .rx-pe-table th {
   font-weight: 500;
   color: var(--rx-mute);
 }
 
-.rx-pe-table th:first-child,
-.rx-pe-table td:first-child {
+/* a long column name breaks into two lines before the table grows wider than the figure */
+.rx-pe .rx-pe-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.rx-pe .rx-pe-table th:first-child,
+.rx-pe .rx-pe-table td:first-child {
+  padding-left: 0;
   text-align: left;
+}
+
+.rx-pe .rx-pe-table th:last-child,
+.rx-pe .rx-pe-table td:last-child {
+  padding-right: 0;
 }
 
 .rx-pe-table .rx-dim {

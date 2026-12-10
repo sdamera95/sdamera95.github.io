@@ -137,6 +137,32 @@ html[data-theme="dark"] .rx-fig {
   color: var(--rx-mute);
 }
 
+/* one brief line above a drawing saying what it shows */
+.rx-lede {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--rx-mute);
+}
+
+/* one sentence under a drawing: what the current setting shows */
+.rx-account {
+  margin: 0.6rem 0 0;
+  min-height: 1.3rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--rx-ink);
+}
+
+.rx-account .rx-dim {
+  color: var(--rx-mute);
+}
+
+/* a formula typeset inside a figure (common/js/math.js) */
+.rx-math mjx-container {
+  margin: 0 !important;
+}
+
 /* marks inside the SVGs */
 
 .rx-ink { fill: var(--rx-ink); }
@@ -256,6 +282,15 @@ html[data-theme="dark"] .rx-fig {
   font-variant-numeric: tabular-nums;
 }
 
+/* the collaborators on the area's papers: one line under the page's subtitle,
+   set into the gap above the lead panel so that the panel keeps its place */
+.rx-byline {
+  margin: -1.45rem 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  color: var(--global-text-color-light);
+}
+
 .rx-paper {
   margin: 0 0 1.25rem;
   padding-left: 0.85rem;
@@ -279,6 +314,10 @@ html[data-theme="dark"] .rx-fig {
   height: auto;
   border-radius: 4px;
   background: #fff;
+}
+
+.rx-plate img + img {
+  margin-top: 0.5rem;
 }
 
 /* The content column is a flex item. Without this its minimum width is that of

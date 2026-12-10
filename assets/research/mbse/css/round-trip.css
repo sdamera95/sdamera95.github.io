@@ -1,0 +1,54 @@
+/* round-trip figure: the generated robot's topic graph over the monitor's lines */
+
+.mb-round-trip-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+}
+
+/* the swatch in the opening line that names the node boxes' colour */
+.mb-round-trip-sw {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin: 0 0.3em 0 0.1em;
+  border: 1px solid var(--mb-s);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mb-s) var(--rx-tint), var(--rx-surface));
+}
+
+.rx-controls.mb-round-trip-ctl {
+  margin: 0 0 0.4rem;
+}
+
+.mb-round-trip-ask {
+  color: var(--rx-mute);
+}
+
+/* A monitor line is longer than the column: it wraps, and its later rows
+   hang two characters in, so that each printed line still reads as one. */
+.mb-round-trip-log .mb-code {
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.64rem;
+  min-height: calc(10.5em + 0.5rem + 2px);
+  overflow-x: visible;
+}
+
+.mb-round-trip-log .mb-code-line {
+  padding-left: calc(0.35rem + 2ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* two rows at a desktop width, so that the page below keeps its place */
+.rx-account.mb-round-trip-account {
+  margin-top: 0.35rem;
+  min-height: 2.9em;
+}
+
+@media (max-width: 640px) {
+  .mb-round-trip-scroll {
+    overflow-x: auto;
+  }
+}

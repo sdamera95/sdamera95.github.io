@@ -60,18 +60,26 @@
 } /* Generic.Strong */ /* Generic.Subheading */
 .highlight .gt {
   color: #d22323;
-} /* Generic.Traceback */ /* Keyword.Constant */ /* Keyword.Declaration */
+} /* Generic.Traceback */
+.highlight .kc {
+  color: #6ab825;
+  font-weight: bold;
+} /* Keyword.Constant */
+.highlight .kd {
+  color: #6ab825;
+  font-weight: bold;
+} /* Keyword.Declaration */
 .highlight .kn {
   color: #6ab825;
   font-weight: bold;
 } /* Keyword.Namespace */
 .highlight .kp {
   color: #6ab825;
-} /* Keyword.Pseudo */ /* Keyword.Reserved */
-.highlight .kt {
+} /* Keyword.Pseudo */
+.highlight .kr {
   color: #6ab825;
   font-weight: bold;
-} /* Keyword.Type */
+} /* Keyword.Reserved */ /* Keyword.Type */
 .highlight .ld {
   color: #d0d0d0;
 } /* Literal.Date */

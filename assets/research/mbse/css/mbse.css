@@ -1,0 +1,92 @@
+/* Series colours of the model-based systems engineering page. Four roles:
+   what the model states or proves (blue), what the data measures (amber),
+   the elements a ROS 2 tool selects (green) and the elements an analysis
+   tool selects (purple). The hues are the ones stepped with a palette
+   validator against the site's card surfaces for the contract-based design
+   page, every pair, in both themes. A departure from the model is never a
+   colour: it is a cross or a hatched mark in the text ink, with its label. */
+
+.rx-fig {
+  --mb-m: #0072b2;
+  --mb-d: #b87400;
+  --mb-s: #009e73;
+  --mb-a: #a9448a;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --mb-m: #2f8fd6;
+  --mb-d: #c98a1e;
+  --mb-s: #12ad82;
+  --mb-a: #b8559a;
+}
+
+.mb-m { fill: var(--mb-m); }
+.mb-d { fill: var(--mb-d); }
+.mb-s { fill: var(--mb-s); }
+.mb-a { fill: var(--mb-a); }
+.mb-s-m { stroke: var(--mb-m); }
+.mb-s-d { stroke: var(--mb-d); }
+.mb-s-s { stroke: var(--mb-s); }
+.mb-s-a { stroke: var(--mb-a); }
+
+.mb-m-tint { fill: color-mix(in srgb, var(--mb-m) var(--rx-tint), var(--rx-surface)); }
+.mb-d-tint { fill: color-mix(in srgb, var(--mb-d) var(--rx-tint), var(--rx-surface)); }
+.mb-s-tint { fill: color-mix(in srgb, var(--mb-s) var(--rx-tint), var(--rx-surface)); }
+.mb-a-tint { fill: color-mix(in srgb, var(--mb-a) var(--rx-tint), var(--rx-surface)); }
+
+/* a neutral band or region behind marks, and a neutral fill for inactive cells */
+.mb-shade { fill: color-mix(in srgb, var(--rx-mute) 14%, var(--rx-surface)); }
+.mb-shade-strong { fill: color-mix(in srgb, var(--rx-mute) 30%, var(--rx-surface)); }
+
+/* a departure from the model, a failed run, a refused value */
+.mb-s-x { stroke: var(--rx-ink); stroke-width: 1.6; fill: none; }
+
+.rx-key .km { --k: var(--mb-m); }
+.rx-key .kd { --k: var(--mb-d); }
+.rx-key .ks { --k: var(--mb-s); }
+.rx-key .ka { --k: var(--mb-a); }
+.rx-key .ke { --k: var(--rx-ink); }
+.rx-key .kn { --k: var(--rx-mute); }
+
+/* a source listing: the text of a model, a message file, a generated file */
+.mb-code {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rx-line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rx-mute) 6%, var(--rx-surface));
+  color: var(--rx-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  tab-size: 4;
+}
+
+.mb-code-line {
+  display: block;
+  min-height: 1.5em;
+  padding: 0 0.35rem;
+  margin: 0 -0.35rem;
+  border-left: 3px solid transparent;
+  white-space: pre;
+}
+
+.mb-code-kw { font-weight: 600; }
+.mb-code-note { color: var(--rx-mute); }
+.mb-code-dim { opacity: 0.42; }
+
+/* a marked line takes the colour of its role as a rule and a tint */
+.mb-code-line.mb-hl-m { border-left-color: var(--mb-m); background: color-mix(in srgb, var(--mb-m) 13%, transparent); }
+.mb-code-line.mb-hl-d { border-left-color: var(--mb-d); background: color-mix(in srgb, var(--mb-d) 13%, transparent); }
+.mb-code-line.mb-hl-s { border-left-color: var(--mb-s); background: color-mix(in srgb, var(--mb-s) 13%, transparent); }
+.mb-code-line.mb-hl-a { border-left-color: var(--mb-a); background: color-mix(in srgb, var(--mb-a) 13%, transparent); }
+.mb-code-line.mb-hl-e { border-left-color: var(--rx-ink); background: color-mix(in srgb, var(--rx-mute) 16%, transparent); }
+
+/* the small heading over a listing or a column: where the text comes from */
+.mb-cap {
+  margin: 0 0 0.25rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--rx-mute);
+}

@@ -1,0 +1,73 @@
+/* pytree-image figure: three trees drawn on shared rows. The entries of the
+   gradient tree and the buttons over the rows are HTML laid over the drawing;
+   their type is sized in units of the drawing's width, so it scales with the
+   SVG text around it. */
+
+.mb-pytree-image-draw {
+  position: relative;
+  container-type: inline-size;
+}
+
+.mb-pytree-image-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+}
+
+.mb-pytree-image-entry {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 0.62rem;
+  font-size: calc(100cqw * 9 / 560);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rx-ink);
+  pointer-events: none;
+}
+
+/* one button per attribute, over its row of the three trees */
+.rx-controls.mb-pytree-image-rows {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+}
+
+.mb-pytree-image-rows button {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+
+.mb-pytree-image-rows button:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: -1px;
+}
+
+.mb-pytree-image-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.mb-pytree-image-account .rx-math {
+  font-size: 0.9em;
+}
+
+.rx-account.mb-pytree-image-account {
+  min-height: 2.9em;
+}
+
+@media (max-width: 640px) {
+  .mb-pytree-image-scroll {
+    overflow-x: auto;
+  }
+
+  .mb-pytree-image-draw {
+    min-width: 540px;
+  }
+}

@@ -1,0 +1,66 @@
+/* iddmbse-framework figure: the IDDMBSE process flow with its tool marks.
+   A block family carries its hue on the outline and a tint of it inside.
+   Requirements, structural models, behavioral models and the hub with its
+   data store take the page's four hues; trade-off analysis and verification
+   take one each of their own. */
+
+.mb-iddmbse-framework {
+  --mb-iddmbse-framework-t: #a42e0c;
+  --mb-iddmbse-framework-v: #8c7dd5;
+  --mb-iddmbse-framework-chip: var(--rx-surface);
+  --mb-iddmbse-framework-chip-ink: var(--rx-ink);
+  --mb-iddmbse-framework-lid: 9%;
+}
+
+html[data-theme="dark"] .mb-iddmbse-framework {
+  --mb-iddmbse-framework-t: #cb380d;
+  --mb-iddmbse-framework-v: #765fca;
+  --mb-iddmbse-framework-chip: #e2e0da;
+  --mb-iddmbse-framework-chip-ink: #1c1b24;
+  --mb-iddmbse-framework-lid: 42%;
+}
+
+.mb-iddmbse-framework-req { --mb-iddmbse-framework-hue: var(--mb-m); }
+.mb-iddmbse-framework-str { --mb-iddmbse-framework-hue: var(--mb-a); }
+.mb-iddmbse-framework-beh { --mb-iddmbse-framework-hue: var(--mb-s); }
+.mb-iddmbse-framework-dat { --mb-iddmbse-framework-hue: var(--mb-d); }
+.mb-iddmbse-framework-tra { --mb-iddmbse-framework-hue: var(--mb-iddmbse-framework-t); }
+.mb-iddmbse-framework-ver { --mb-iddmbse-framework-hue: var(--mb-iddmbse-framework-v); }
+.mb-iddmbse-framework-neu { --mb-iddmbse-framework-hue: var(--rx-mute); }
+
+.mb-iddmbse-framework-face {
+  fill: color-mix(in srgb, var(--mb-iddmbse-framework-hue) var(--rx-tint), var(--rx-surface));
+  stroke: var(--mb-iddmbse-framework-hue);
+  stroke-width: 1.2;
+}
+
+/* the lid of a cylinder is lighter than its side on either card */
+.mb-iddmbse-framework-lid {
+  fill: color-mix(in srgb, var(--mb-iddmbse-framework-hue) var(--mb-iddmbse-framework-lid), var(--rx-surface));
+  stroke: var(--mb-iddmbse-framework-hue);
+  stroke-width: 1.2;
+}
+
+/* the two plain steps of the flow: a weaker tint than a coloured family's */
+.mb-iddmbse-framework-neu .mb-iddmbse-framework-face {
+  fill: color-mix(in srgb, var(--rx-mute) 13%, var(--rx-surface));
+}
+
+/* the tray that holds the three environments */
+.mb-iddmbse-framework-tray {
+  fill: color-mix(in srgb, var(--rx-mute) 10%, var(--rx-surface));
+  stroke: var(--rx-mute);
+  stroke-width: 0.8;
+}
+
+.mb-iddmbse-framework-name { font-size: 11.5px; font-weight: 500; }
+.mb-iddmbse-framework-note { font-size: 10px; }
+.mb-iddmbse-framework-strong { font-weight: 500; }
+
+/* A mark drawn for a white page sits on a chip. On the light card the chip
+   has the card's own colour; on the dark card it is a light tile. A mark with
+   a white ground of its own is multiplied onto the chip, so that its ground
+   takes the chip's colour. */
+.mb-iddmbse-framework-chip { fill: var(--mb-iddmbse-framework-chip); }
+.mb-iddmbse-framework-white { mix-blend-mode: multiply; }
+.mb-iddmbse-framework-on-chip { fill: var(--mb-iddmbse-framework-chip-ink); }

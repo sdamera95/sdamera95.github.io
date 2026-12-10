@@ -1,0 +1,55 @@
+.fc-ps {
+  display: grid;
+  grid-template-columns: 5.3rem minmax(0, 1fr) minmax(0, 1.12fr) 6.9rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--rx-mute);
+}
+
+.fc-ps-row { display: contents; }
+
+.fc-ps-row > * {
+  padding: 0.5rem 0.55rem 0.5rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.fc-ps-row .fc-ps-head {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--rx-ink);
+}
+
+.fc-ps-stage { color: var(--rx-ink); font-size: 0.88rem; }
+.fc-ps .rx-math { display: block; min-height: 1.5rem; font-size: 0.95rem; color: var(--rx-ink); }
+
+/* what the scheme lacks, marked with a cross in the text ink */
+.fc-ps-lacks::before {
+  content: "×";
+  margin-right: 0.35em;
+  font-weight: 700;
+  color: var(--rx-ink);
+}
+
+.fc-ps-levels { display: flex; gap: 2px; margin-bottom: 0.2rem; height: 0.6rem; }
+.fc-ps-levels span { width: 0.6rem; border-radius: 2px; background: var(--fc-c); }
+.fc-ps-levels .fc-ps-back { width: 100%; background: var(--fc-r); }
+
+@media (max-width: 640px) {
+  .fc-ps { display: block; }
+  .fc-ps-row:first-child { display: none; }
+
+  .fc-ps-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "stage cost" "clear enc";
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .fc-ps-row > * { padding: 0.1rem 0.4rem 0.1rem 0; border-top: 0; }
+  .fc-ps-stage { grid-area: stage; }
+  .fc-ps-cost { grid-area: cost; }
+  .fc-ps-clear { grid-area: clear; }
+  .fc-ps-enc { grid-area: enc; }
+  .fc-ps .rx-math { font-size: 0.82rem; }
+}

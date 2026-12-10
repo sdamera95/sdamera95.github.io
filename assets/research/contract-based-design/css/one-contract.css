@@ -1,4 +1,4 @@
-/* one clause of the dispatched requirement in its four uses */
+/* one clause of the dispatched requirement and its verdict; its three other forms behind a switch */
 
 .cb-one-contract-lede {
   margin-bottom: 0.2rem;
@@ -8,7 +8,7 @@
 
 .cb-one-contract-grid {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-columns: 13.25rem minmax(0, 1fr);
   gap: 0.75rem 1rem;
   align-items: start;
 }
@@ -65,27 +65,40 @@
   color: var(--rx-mute);
 }
 
-.cb-one-contract-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.35rem;
+.cb-one-contract-main {
   min-width: 0;
 }
 
+.cb-one-contract-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  min-width: 0;
+  margin-top: 0.55rem;
+}
+
+.cb-one-contract-panels[hidden] {
+  display: none;
+}
+
+.rx-btn.cb-one-contract-toggle {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+}
+
 .cb-one-contract-headline {
-  margin-bottom: 0.45rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .cb-one-contract-headname {
-  margin-right: 0.6em;
-  font-size: 0.76rem;
+  display: block;
+  font-size: 0.78rem;
   color: var(--rx-mute);
 }
 
 .cb-one-contract-big {
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 1.08rem;
+  line-height: 1.6;
 }
 
 .cb-one-contract-head {
@@ -97,7 +110,7 @@
 }
 
 .rx-fig pre.cb-one-contract-pre {
-  max-height: 2.95rem;
+  max-height: 7.5rem;
   margin: 0;
   padding: 0.25rem 0.45rem;
   overflow: auto;
@@ -169,8 +182,8 @@
 }
 
 .cb-one-contract-live {
-  margin-top: 0.45rem;
-  padding-top: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--rx-line);
 }
 
@@ -203,9 +216,9 @@
 }
 
 .rx-readout.cb-one-contract-says {
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 

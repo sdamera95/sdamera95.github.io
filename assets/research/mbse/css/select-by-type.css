@@ -1,0 +1,139 @@
+/* select-by-type: a box of model elements over the library that types some
+   of them, and the graph the typed ones make. Below 520 px of the figure's
+   width the drawing keeps its size and scrolls sideways in its own box, and
+   the controls under it stack (class mb-select-by-type-narrow, set in
+   JavaScript from the root's width, because the figure's box is not the
+   window). */
+
+.mb-select-by-type-draw {
+  overflow-x: auto;
+}
+
+.rx-stage svg.mb-select-by-type-svg {
+  --rx-minw: 560px;
+}
+
+.mb-select-by-type-narrow svg.mb-select-by-type-svg {
+  min-width: 560px;
+}
+
+/* an element of the model: its name in a chip. The library's types set its colour. */
+.mb-select-by-type-chip,
+.mb-select-by-type-param,
+.mb-select-by-type-node,
+.mb-select-by-type-port,
+.mb-select-by-type-wire,
+.mb-select-by-type-frame {
+  cursor: pointer;
+}
+
+.mb-select-by-type-chip rect,
+.mb-select-by-type-param rect {
+  fill: var(--rx-surface);
+  stroke: var(--rx-ink);
+}
+
+.mb-select-by-type-chip text,
+.mb-select-by-type-param text {
+  fill: var(--rx-ink);
+}
+
+.mb-select-by-type-out rect {
+  stroke: var(--rx-mute);
+}
+
+.mb-select-by-type-out text {
+  fill: var(--rx-mute);
+}
+
+.mb-select-by-type-in.mb-select-by-type-chip rect {
+  fill: color-mix(in srgb, var(--mb-s) var(--rx-tint), var(--rx-surface));
+  stroke: var(--mb-s);
+}
+
+.mb-select-by-type-param rect {
+  stroke: var(--mb-s);
+}
+
+.mb-select-by-type-dim {
+  opacity: 0.6;
+}
+
+/* the chosen element, in the box and in the graph */
+.mb-select-by-type-cur rect:not(.mb-select-by-type-hit),
+.mb-select-by-type-cur path:not(.mb-select-by-type-hit) {
+  stroke-width: 2.4;
+}
+
+.mb-select-by-type-cur.mb-select-by-type-chip text,
+.mb-select-by-type-cur.mb-select-by-type-param text {
+  font-weight: 700;
+}
+
+.mb-select-by-type-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.mb-select-by-type-off {
+  visibility: hidden;
+}
+
+/* the control and the formula on one row, then the chosen element's line */
+.rx-controls.mb-select-by-type-rule {
+  margin-top: 0.55rem;
+  gap: 0.3rem 0.8rem;
+  color: var(--rx-ink);
+}
+
+.mb-select-by-type-name {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+}
+
+.mb-select-by-type-rule .rx-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.rx-controls.mb-select-by-type-decl {
+  margin-top: 0.45rem;
+  flex-wrap: nowrap;
+}
+
+.mb-select-by-type-decl select {
+  flex: none;
+}
+
+.mb-select-by-type-line {
+  flex: 1;
+  min-width: 0;
+}
+
+.mb-select-by-type-line .mb-code {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.66rem;
+}
+
+.mb-select-by-type-decl + .rx-account {
+  margin-top: 0.45rem;
+}
+
+.mb-select-by-type-narrow .rx-controls.mb-select-by-type-decl {
+  flex-wrap: wrap;
+}
+
+.mb-select-by-type-narrow .mb-select-by-type-name {
+  margin-left: 0;
+}
+
+.mb-select-by-type-narrow .mb-select-by-type-rule .rx-math {
+  font-size: 0.78rem;
+}
+
+.mb-select-by-type-narrow .mb-select-by-type-line {
+  flex-basis: 100%;
+}

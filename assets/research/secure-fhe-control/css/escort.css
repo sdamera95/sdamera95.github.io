@@ -1,0 +1,38 @@
+/* The escort: the moving fleet is a canvas laid over the drawing of the route. */
+
+.fc-escort-plan {
+  position: relative;
+}
+
+.fc-escort-fleet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fc-escort-ledger {
+  margin-top: 0.4rem;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* the labels carry running numbers: equal digits and a fixed width keep the sliders still */
+.fc-escort-controls label span {
+  min-width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-escort-controls input[type="range"] {
+  width: 8rem;
+}
+
+.fc-escort-account {
+  min-height: 2.9em;
+}
+
+@media (max-width: 640px) {
+  .fc-escort-account {
+    min-height: 5.8em;
+  }
+}

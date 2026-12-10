@@ -1,0 +1,51 @@
+.fc-design-rule-cycle {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* A station's two lines are HTML laid over its box at the drawing's own
+   coordinates, in units of the drawing's width so that they scale with it. */
+.fc-design-rule-st {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: calc(100cqw * 12.5 / 300);
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fc-design-rule-st div + div {
+  font-size: calc(100cqw * 10 / 300);
+}
+
+.fc-design-rule-spec div,
+.fc-design-rule-spec div + div {
+  font-size: calc(100cqw * 10.5 / 300);
+  line-height: 1.5;
+}
+
+.fc-design-rule-scales {
+  display: inline-grid;
+}
+
+.fc-design-rule-scales > * {
+  grid-area: 1 / 1;
+}
+
+.fc-design-rule-halo {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+}
+
+/* hollow swatches for the entries the rule refuses */
+.rx-key .fc-design-rule-kt::before,
+.rx-key .fc-design-rule-kf::before {
+  background: none;
+  border: 1.5px solid var(--fc-p);
+  border-radius: 50%;
+}
+
+.rx-key .fc-design-rule-kf::before {
+  border-color: var(--fc-r);
+}

@@ -1,0 +1,28 @@
+Tool marks and photos of the IDDMBSE framework figure
+
+The marks in this folder are trademarks of their respective owners. They are
+shown as in the published figure, to name the tools it names.
+
+  ros.png               ROS
+  ros2.jpg              ROS 2
+  nvidia-isaac.jpg      NVIDIA Isaac
+  gazebo.jpg            Gazebo
+  sysml.jpg             OMG Systems Modeling Language (SysML)
+  python.png            Python
+  redis.png             Redis
+  rest-api.png          REST API
+  sqlite.png            SQLite
+  flask.jpg             Flask
+  ibm-cplex.jpg         IBM CPLEX
+  consol-optcad.jpg     Consol-Optcad
+  jump.jpg              JuMP
+  gurobi.jpg            Gurobi Optimization
+  matlab-simulink.jpg   MATLAB and Simulink
+  prism.png             PRISM model checker
+  uppaal.jpg            UPPAAL
+
+The three photos are the published figure's own.
+
+  photo-real-world.jpg  a ground robot in the field
+  photo-isaac.jpg       a ground robot in an NVIDIA Isaac scene
+  photo-gazebo.jpg      a ground robot in a Gazebo scene

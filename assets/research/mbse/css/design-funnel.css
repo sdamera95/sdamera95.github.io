@@ -1,0 +1,100 @@
+/* design-funnel figure: what each stage of the sequence shows, and the dots'
+   glide from the grid of all subsets to their place in the plot. */
+
+.rx-controls.mb-design-funnel-steps {
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.mb-design-funnel-steps .rx-btn {
+  padding: 0.3rem 0.55rem;
+}
+
+.rx-key.mb-design-funnel-key {
+  margin-top: 0.3rem;
+}
+
+.rx-key .mb-design-funnel-ring::before {
+  box-sizing: border-box;
+  border: 1.5px solid var(--rx-ink);
+  border-radius: 50%;
+  background: none;
+}
+
+.rx-controls.mb-design-funnel-pick {
+  margin-top: 0.4rem;
+}
+
+.rx-controls.mb-design-funnel-pick select {
+  padding: 0.2rem 0.5rem;
+}
+
+/* two lines, so the page below keeps its place as the sentence changes */
+.mb-design-funnel-account {
+  min-height: 2.9em;
+}
+
+.mb-design-funnel-dot {
+  opacity: 0.4;
+  transition: transform 0.8s ease, opacity 0.4s;
+}
+
+.mb-design-funnel-dot.mb-m {
+  opacity: 0.95;
+}
+
+.mb-design-funnel-s0 .mb-design-funnel-dot {
+  opacity: 0;
+}
+
+.mb-design-funnel-s1 .mb-design-funnel-dot {
+  opacity: 0.6;
+}
+
+.mb-design-funnel-catalogue,
+.mb-design-funnel-rest,
+.mb-design-funnel-axes,
+.mb-design-funnel-seven {
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.6s ease;
+}
+
+.mb-design-funnel-s0 .mb-design-funnel-catalogue,
+.mb-design-funnel-s1 .mb-design-funnel-catalogue,
+.mb-design-funnel-s2 .mb-design-funnel-axes,
+.mb-design-funnel-s3 .mb-design-funnel-axes,
+.mb-design-funnel-s4 .mb-design-funnel-axes,
+.mb-design-funnel-s4 .mb-design-funnel-seven {
+  opacity: 1;
+}
+
+.mb-design-funnel-s1 .mb-design-funnel-rest {
+  opacity: 0.6;
+}
+
+/* the library alone sits in the middle of the drawing */
+.mb-design-funnel-s0 .mb-design-funnel-catalogue {
+  transform: translate(190px, 0);
+}
+
+.mb-design-funnel-move {
+  transition: transform 0.8s ease;
+}
+
+/* an id stays readable over the dots behind it */
+.mb-design-funnel-tag {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 640px) {
+  .mb-design-funnel-scroll {
+    overflow-x: auto;
+  }
+
+  .mb-design-funnel-account {
+    min-height: 5.8em;
+  }
+}

@@ -256,6 +256,15 @@ html[data-theme="dark"] .rx-fig {
   font-variant-numeric: tabular-nums;
 }
 
+/* the collaborators on the area's papers: one line under the page's subtitle,
+   set into the gap above the lead panel so that the panel keeps its place */
+.rx-byline {
+  margin: -1.45rem 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  color: var(--global-text-color-light);
+}
+
 .rx-paper {
   margin: 0 0 1.25rem;
   padding-left: 0.85rem;

@@ -15,6 +15,8 @@ toc:
 {% for f in site.static_files %}{% if f.path contains '/assets/research/sparsemax-stl/css/' and f.name != 'sparsemax.css' %}<link rel="stylesheet" href="{{ f.path | relative_url }}">
 {% endif %}{% endfor %}
 
+<p class="rx-byline">Collaborators: <a href="{{ site.data.coauthors.matheu[0].url }}">Ryan Matheu</a>, <a href="{{ site.data.coauthors.baras[0].url }}">John S. Baras</a>, <a href="{{ site.data.coauthors.belta[0].url }}">Calin Belta</a></p>
+
 <figure class="rx-fig rx-hero" data-rx="handoff-loop">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
   <figcaption><strong>Re-planning after a hold-up.</strong> All 33 until constraints hold on the executed motion, with a smallest robustness of 0.28 against −0.41 on the plan that ignores the hold-up.</figcaption>
@@ -22,9 +24,9 @@ toc:
 
 Two arms of a dual-arm manipulator pass through a shared hand-off zone. The zone is divided into cells, only one arm may occupy a cell at a time, and each arm visits the cells on a schedule and must reach waypoints on time. The specification is a conjunction of one until per scheduled visit, which keeps the other arm out of the cell until the visitor has left it, and one eventually per waypoint.
 
-A model predictive controller enforces the specification. At every control period it solves a nonlinear program over the coming time steps, subject to the dynamics and to a smoothed robustness of every conjunct at or above a margin. In this run one arm is held up, its schedule moves with it, and the controller re-plans every 0.5 s over a horizon of 2 s from the simulated state of a rigid-body simulation of both arms. All 33 until constraints and all 21 reach constraints hold in exact semantics on the executed motion, with a smallest until robustness of 0.28 against −0.41 on the motion that ignores the hold-up, and the arms stay at least 38 mm apart.
+A model predictive controller enforces the specification: at every control period it solves a nonlinear program subject to the dynamics and to a smoothed robustness of every conjunct at or above a margin. In this run one arm is held up, its schedule moves with it, and the controller re-plans every 0.5 s over a horizon of 2 s on a rigid-body simulation of both arms. All 33 until constraints and all 21 reach constraints hold in exact semantics on the executed motion, and the arms stay at least 38 mm apart.
 
-Every control period after the first takes 0.09 to 0.47 s with the sparsemax robustness and the sparse derivatives described here. The solve alone of the sound log-sum-exp in CasADi and IPOPT takes 0.49 to 1.45 s.
+Every control period after the first takes 0.09 to 0.47 s with the sparsemax robustness and its sparse derivatives, where the solve alone of the sound log-sum-exp in CasADi and IPOPT takes 0.49 to 1.45 s.
 
 <figure class="rx-fig rx-plate">
   <img src="{{ '/assets/research/sparsemax-stl/media/dual-arm-overview.jpg' | relative_url }}" width="1400" height="933" loading="lazy" alt="A rendered dual-arm robot with two hands reaching over a table. Five overlapping rings on a board below mark the cells of the hand-off zone, and a blue and an orange line trace the paths of the two hands.">
@@ -35,10 +37,10 @@ Every control period after the first takes 0.09 to 0.47 s with the sparsemax rob
 
 A gradient-based solver that enforces a Signal Temporal Logic (STL) specification does not evaluate the specification itself. STL assigns a trajectory a scalar robustness, a nesting of minima and maxima over predicates and time samples whose sign determines satisfaction. The nesting is nonsmooth, so the solver differentiates a smooth surrogate of every extremum and accepts a trajectory as feasible when the surrogate is nonnegative. The surrogate therefore decides which trajectories the solver accepts and how its gradient is allocated among the time samples.
 
-In safety-critical trajectory optimization the surrogate needs two properties. It must be sound: nonnegative only on trajectories that satisfy the specification. And at each temporal operator, the weight of its gradient on the violating samples must stay bounded away from zero, however long the horizon. The approximations in use, the log-sum-exp, its sound variant and the generalized-mean robustness, do not have both. SparseMax-∂STL replaces every extremum by a lower approximation whose gradient is a sparsemax projection, and the robustness built from them has both. The same exact zeros then make the derivatives of a planning program sparse, which a second paper turns into interior-point solves up to 27 times faster.
+In safety-critical trajectory optimization the surrogate needs two properties. It must be sound: nonnegative only on trajectories that satisfy the specification. And at each temporal operator, the weight of its gradient on the violating samples must stay bounded away from zero, however long the horizon. The approximations in use, the log-sum-exp, its sound variant and the generalized-mean robustness, do not have both. SparseMax-∂STL replaces every extremum by a lower approximation whose gradient is a sparsemax projection, and the robustness built from them has both. The same exact zeros then make the derivatives of a planning program sparse, which we turn, in a second paper, into interior-point solves up to 27 times faster.
 
 <ol class="rx-thread">
-  <li><a href="#sparsemax-lower-extrema"><span class="rx-thread-n">1</span><span><strong>Sound robustness with horizon-independent gradient allocation.</strong> Lower approximations of the minimum and the maximum whose gradients are sparsemax projections: a lower bound of the exact robustness with an error known before optimization, and a gradient weight on the violating samples that does not depend on the horizon.</span></a></li>
+  <li><a href="#sparsemax-lower-extrema"><span class="rx-thread-n">1</span><span><strong>Sound robustness with horizon-independent gradient allocation.</strong> A lower bound of the exact robustness with an error known before optimization, and a gradient weight on the violating samples that does not depend on the horizon.</span></a></li>
   <li><a href="#sparse-derivatives-from-the-specification"><span class="rx-thread-n">2</span><span><strong>Specification-aware sparse differentiation.</strong> The sparsity pattern that the dynamics and the specification prescribe, its restriction to the sparsemax supports at the current trajectory, and the exact sparse Hessian that brings a re-planning solve to three updates.</span></a></li>
 </ol>
 
@@ -80,8 +82,6 @@ $$
 Q^+_\gamma(z)=M_\gamma(z)+\frac{\gamma}{2m},\qquad Q^-_\gamma(z)=-M_\gamma(-z)-\frac{\gamma}{2}.
 $$
 
-Each lies at most $$\varepsilon$$ below its extremum when $$\gamma=2\varepsilon/(1-1/m)$$.
-
 <figure class="rx-fig" data-rx="simplex-weights">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
   <figcaption><strong>Weights on the simplex.</strong> Sparsemax puts the whole weight on the three samples in the zone, where the sound LSE leaves 0.13 on the waiting samples and the GMR weights sum to 0.90.</figcaption>
@@ -96,7 +96,6 @@ $$
 $$
 
 The band is independent of $$z$$ and is at most $$\gamma/2$$ for any number of samples.
-
 
 Replace the extremum at every internal node $$v$$ of the evaluation graph by its operator with $$m_v$$ children and parameter $$\gamma_v$$. With the budget $$B_v=b_{m_v}(\gamma_v)+\max_{u\in\mathrm{ch}(v)}B_u$$, every node satisfies
 
@@ -114,7 +113,7 @@ $$
 \widehat\rho\ \ge\ -\delta-e+\frac{\log n}{\beta}
 $$
 
-with $$e$$ the error of the inner minima. At $$\beta=\log\lvert I\rvert/\varepsilon$$ the log-sum-exp reports the violated node as satisfied whenever $$\delta+e<\varepsilon\log n/\log\lvert I\rvert$$. The sparsemax lower extrema give it a negative value.
+with $$e$$ the error of the inner minima, so the log-sum-exp reports the violated node as satisfied whenever $$\delta+e<\log n/\beta$$. The sparsemax lower extrema give it a negative value.
 
 <figure class="rx-fig" data-rx="sign-flip">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
@@ -130,11 +129,6 @@ $$
 $$
 
 Let a node have $$k$$ extreme children and $$N$$ other children a gap $$\Delta$$ away from them, $$m=k+N$$. Both smoothed values lie within $$\varepsilon$$ below the exact extremum for every $$k$$, $$N$$ and $$\Delta$$.
-
-<figure class="rx-fig" data-rx="error-band">
-  <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>Inside the error band.</strong> Sparsemax and the sound LSE lie at most ε below the exact extremum for every number of children.</figcaption>
-</figure>
 
 The weights of the two operators on the $$k$$ children are
 
@@ -164,7 +158,7 @@ $$
 \phi=(\neg\mathrm{Red}\ \mathbf U_{I_1}\,\mathrm{Green})\ \wedge\ \mathbf F_{I_2}\mathbf G_{[0,2]}\mathrm{Blue}\ \wedge\ \mathbf G\,\neg\mathrm{Obstacle}\ \wedge\ \mathbf G\,\mathrm{Boundary}.
 $$
 
-The initial trajectory cuts 0.015 m into Red and then waits beside it until the window opens. The unicycle is in Green through the whole window, so all 21 witnesses tie and the plain log-sum-exp is positive on it. Minimizing the control effort subject to each smoothed robustness, the constraint on the plain log-sum-exp returns a trajectory that cuts 0.058 m into Red. The sound log-sum-exp and sparsemax keep the unicycle 0.045 and 0.087 m outside, and with a required margin of 0.2 m only these two lower bounds return a trajectory that meets it.
+The initial trajectory cuts 0.015 m into Red and then waits beside it until the window opens. The unicycle is in Green through the whole window, so all 21 witnesses tie and the plain log-sum-exp is positive on it. Minimizing the control effort subject to each smoothed robustness, the constraint on the plain log-sum-exp returns a trajectory that cuts into Red. The sound log-sum-exp and sparsemax keep the unicycle outside, and with a required margin of 0.2 m only these two lower bounds return a trajectory that meets it.
 
 <figure class="rx-fig" data-rx="unicycle-returned">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
@@ -172,11 +166,6 @@ The initial trajectory cuts 0.015 m into Red and then waits beside it until the 
 </figure>
 
 As the wait beside Red grows from 3 to 130 s, the weight of sparsemax on the samples inside Red stays 1.000, and that of the log-sum-exp falls from 0.68 to 0.19.
-
-<figure class="rx-fig" data-rx="unicycle-weights">
-  <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
-  <figcaption><strong>Weight inside Red.</strong> The weight of sparsemax on the violating samples is independent of the wait.</figcaption>
-</figure>
 
 ## A manipulator beside a person
 
@@ -198,7 +187,7 @@ where sep and slow bound the separation of the manipulator from the person, spee
   <figcaption><strong>The until conjunct at H = 10 s.</strong> Sparsemax places weight 1.000 on the samples inside the zone, and the plain LSE reports +0.023 on a conjunct whose exact robustness is −0.05.</figcaption>
 </figure>
 
-On the initial trajectories the end effector overshoots into the zone on its way to the pick pose and the manipulator then waits at that pose until the pick window closes. The end effector is inside the zone at 18 or 19 samples, and the wait holds 287 to 3787 samples as the horizon grows from 10 to 80 s. All 51 witnesses tie, and the plain log-sum-exp reports +0.023 on a conjunct whose exact robustness is −0.05. The weight of sparsemax on the samples inside the zone is 1.000 at every horizon, while that of the sound log-sum-exp falls from 0.216 to 0.036. The chain rule carries these weights to the torques: the part of the torque gradient that passes through the samples inside the zone has the same norm at 10 and 80 s under sparsemax and falls by a factor of 5.4 under the log-sum-exp.
+On the initial trajectories the end effector overshoots into the zone on its way to the pick pose and the manipulator then waits at that pose until the pick window closes. The end effector is inside the zone at 18 or 19 samples, and the wait holds 287 to 3787 samples as the horizon grows from 10 to 80 s. All 51 witnesses tie, and the plain log-sum-exp is positive on the violated conjunct. The weight of sparsemax on the samples inside the zone stays at 1.000 while that of the sound log-sum-exp falls with the horizon, and the chain rule carries these weights to the torques: the part of the torque gradient that passes through the samples inside the zone has the same norm at 10 and 80 s under sparsemax and falls by a factor of 5.4 under the log-sum-exp.
 
 <figure class="rx-fig" data-rx="manipulator-weights">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
@@ -234,7 +223,7 @@ and the gradient of every node lies inside both: $$\operatorname{supp}\nabla_w y
   <figcaption><strong>Static and active patterns.</strong> The supports keep four of the root row's seven columns, and the three rows take two reverse products instead of three.</figcaption>
 </figure>
 
-Structural detection, as in CasADi, propagates dependencies through the operations of a program and returns the prescribed pattern for sparsemax exactly as it does for the log-sum-exp. The zeros of sparsemax depend on the point. The method reads the supports in one evaluation of the constraints, builds the supports' pattern, and reuses it at the next point when a margin test confirms that it still holds: strict gaps $$\eta_v$$ between the child values and the threshold, with Lipschitz bounds $$L_v$$ of the node inputs, preserve every support, the pattern and a cached coloring within the radius $$\min_v \eta_v/(2L_v)$$.
+Structural detection, as in CasADi, propagates dependencies through the operations of a program and returns the prescribed pattern for sparsemax exactly as it does for the log-sum-exp. The zeros of sparsemax depend on the point. The method reads the supports in one evaluation of the constraints, builds the supports' pattern, and reuses it, with its cached coloring, at the next point when a margin test confirms that every support still holds.
 
 ### A Hessian confined to the supports
 
@@ -268,7 +257,7 @@ zero outside $$S_v\times S_v$$, while the Hessian of a log-sum-exp node is nonze
 
 ### Derivative products and solve times
 
-On the five-cell zone the prescribed Hessian pattern is a staircase of blocks spanned by the until windows, and the supports leave a narrow band: the Hessian-vector products fall from 1,204 to 63, a factor of 19. On the 64-cell circle, where many until windows overlap, the Jacobian products fall from 102 to 13.
+On the five-cell zone the prescribed Hessian pattern is a staircase of blocks spanned by the until windows, and the supports leave a narrow band. On the 64-cell circle, where many until windows overlap, the Jacobian products fall from 102 to 13.
 
 <figure class="rx-fig" data-rx="products-horizon">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>

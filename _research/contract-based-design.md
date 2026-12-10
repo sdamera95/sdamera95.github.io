@@ -15,6 +15,8 @@ toc:
 {% for f in site.static_files %}{% if f.path contains '/assets/research/contract-based-design/css/' and f.name != 'contract.css' %}<link rel="stylesheet" href="{{ f.path | relative_url }}">
 {% endif %}{% endfor %}
 
+<p class="rx-byline">Collaborators: <a href="{{ site.data.coauthors.matheu[0].url }}">Ryan Matheu</a>, <a href="{{ site.data.coauthors.baras[0].url }}">John S. Baras</a>, <a href="{{ site.data.coauthors.belta[0].url }}">Calin Belta</a></p>
+
 <figure class="rx-fig rx-hero" data-rx="three-deliveries">
   <div class="rx-stage"><noscript>This figure is interactive and needs JavaScript.</noscript></div>
   <figcaption><strong>Three deliveries, one draw.</strong> A delivery admitted by the mission-only harness passes within 0.22 m of the worker against the required 0.40 m.</figcaption>
@@ -193,7 +195,7 @@ The ongoing study moves the delegation onto a full autonomy stack: a Nova Carter
   <figcaption><strong>The stack and its contracts.</strong> Every assumption a fixed constituent places on the policy's command is a preservation obligation of the policy's computed requirement.</figcaption>
 </figure>
 
-The delegation runs on Strands Labs software. The policy is a policy class of Strands Robots, and the delegate is a Strands AI Function whose post-conditions are the kernel's, one per guarantee conjunct. The study compares three conditions, with the agent, the round budget, the scenarios and the live draws held the same in each.
+The delegation runs on Strands Labs software. The policy is a policy class of Strands Robots, and the delegate is a Strands AI Function whose post-conditions are the kernel's, one per guarantee conjunct. We compare three conditions, with the agent, the round budget, the scenarios and the live draws held the same in each.
 
 <div class="rx-table" markdown="1">
 

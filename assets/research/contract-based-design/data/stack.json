@@ -43,7 +43,7 @@
     {
       "id": "perception",
       "name": "Perception of people",
-      "origin": "Isaac ROS, with the fusion node and tracker written for the study",
+      "origin": "Isaac ROS, with our fusion node and tracker",
       "nodes": [
         { "name": "YOLOv8 detector on TensorRT", "package": "isaac_ros_yolov8" },
         { "name": "Segment Anything 2", "package": "isaac_ros_segment_anything2" },
@@ -74,7 +74,7 @@
     {
       "id": "dock",
       "name": "Charging dock",
-      "origin": "contract and harness stand-in written for the study",
+      "origin": "our contract and harness stand-in",
       "nodes": [],
       "reads": ["policy"],
       "publishes": ["dock state"],

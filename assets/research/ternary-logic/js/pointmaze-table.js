@@ -75,7 +75,7 @@ export function mount(root) {
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(Object.keys(GROUPS)[i] === group)));
     const soft = (r) => (group === "pred" ? r.soft : null);
     box.replaceChildren(h("table", { class: "rx-table" },
-      h("caption", { class: "rx-sr", text: `Table I of the paper, ${g.name} columns, in percent.` }),
+      h("caption", { class: "rx-sr", text: `Table I of our CDC 2026 paper, ${g.name} columns, in percent.` }),
       h("thead", {},
         h("tr", {},
           h("th", { scope: "col", class: "rx-l", text: "" }),

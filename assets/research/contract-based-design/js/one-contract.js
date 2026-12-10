@@ -1,9 +1,10 @@
 // One required clause of the dispatched requirement is one kernel object, and
 // that object is the constraint in the architecture model, the line of the
 // work order the language model reads, and the verdict on a live episode
-// (paper 1, Section 5). The verdict is computed with the kernel on the
-// recorded episode of each delivery: which signal set the margin, when, and
-// by how much.
+// (paper 1, Section 5). The figure opens on the clause and its verdict, which
+// is computed with the kernel on the recorded episode of each delivery: which
+// signal set the margin, when, and by how much. The clause's three other
+// forms sit behind a switch.
 
 import { h, load } from "../../common/js/base.js";
 import { render, truth, margin, exact } from "./kernel.js";
@@ -111,20 +112,27 @@ export async function mount(root) {
   const workLine = h("div", { class: "cb-formula cb-one-contract-small" });
   const readout = h("div", { class: "rx-readout cb-one-contract-says" });
 
+  // the clause as the model, the kernel and the work order hold it: closed until asked for
+  let open = false;
   const panel = (title, ...kids) => h("div", { class: "cb-one-contract-panel" }, h("div", { class: "cb-one-contract-head", text: title }), ...kids);
+  const forms = h("div", { class: "cb-one-contract-panels", id: "cb-one-contract-forms", hidden: "" },
+    panel("The architecture model stores it (SysML v2)", sysText),
+    panel("The kernel holds it (expression tree)", treeBox),
+    panel("The language model reads it (work order)", workLine));
+  const toggle = h("button", { class: "rx-btn cb-one-contract-toggle", type: "button", "aria-controls": "cb-one-contract-forms", onclick: () => { open = !open; draw(); } });
+
   root.append(
-    h("div", { class: "cb-one-contract-lede", text: "One clause of the dispatched requirement, as each stage of the pipeline holds it." }),
-    h("div", { class: "cb-one-contract-headline" }, headName, headMath),
+    h("div", { class: "cb-one-contract-lede", text: "One clause of the dispatched requirement and its verdict on a recorded delivery." }),
     h("div", { class: "cb-one-contract-grid" },
       list,
-      h("div", { class: "cb-one-contract-panels" },
-        panel("The architecture model stores it (SysML v2)", sysText),
-        panel("The kernel holds it (expression tree)", treeBox),
-        panel("The language model reads it (work order)", workLine))),
-    h("div", { class: "cb-one-contract-panel cb-one-contract-live" },
-      h("div", { class: "rx-controls cb-one-contract-pick" },
-        h("span", { class: "cb-one-contract-head", text: "The evaluator scores it on a live episode of the" }), select, swatch),
-      readout));
+      h("div", { class: "cb-one-contract-main" },
+        h("div", { class: "cb-one-contract-headline" }, headName, headMath),
+        h("div", { class: "cb-one-contract-panel cb-one-contract-live" },
+          h("div", { class: "rx-controls cb-one-contract-pick" },
+            h("span", { class: "cb-one-contract-head", text: "Verdict on a live episode of the" }), select, swatch),
+          readout),
+        toggle,
+        forms)));
 
   // ------------------------------------------------------------------
   // the expression tree, children indented under their parent, atoms typeset
@@ -142,19 +150,21 @@ export async function mount(root) {
   // the verdict on the recorded episode, in one sentence
 
   const unit = (n) => (gloss.signals[n].unit ? `\\,\\mathrm{${gloss.signals[n].unit}}` : "");
+  // a distance to the centimetre, as the paper prints one
+  const val = (x, n) => (gloss.signals[n].unit === "m" ? Math.abs(x).toFixed(2) : two(x));
   const plain = (n) => (gloss.signals[n].unit ? ` ${gloss.signals[n].unit}` : "");
 
   function atomSays(a, row) {
     const m = margin(a, row);
     const read = a.w.flatMap((w, i) => (w === 0 ? [] : [i]));
     if (read.length === 1) {
-      const i = read[0], n = names[i], value = `\\(${symbol(n)} = ${two(row[i])}${unit(n)}\\)`;
+      const i = read[0], n = names[i], value = `\\(${symbol(n)} = ${val(row[i], n)}${unit(n)}\\)`;
       if (m === 0) return `${value}, at its limit`;
-      return `${value}, ${two(m)}${plain(n)} ${(a.w[i] < 0) === (m > 0) ? "under" : "over"} its limit`;
+      return `${value}, ${val(m, n)}${plain(n)} ${(a.w[i] < 0) === (m > 0) ? "under" : "over"} its limit`;
     }
     const i = read.find((k) => a.w[k] === 1), n = names[i], need = row[i] - m;
-    const value = `\\(${symbol(n)} = ${two(row[i])}${unit(n)}\\)`;
-    return m >= 0 ? `${value} against ${two(need)}${plain(n)} needed` : `${value}, ${two(m)}${plain(n)} short of ${two(need)}${plain(n)}`;
+    const value = `\\(${symbol(n)} = ${val(row[i], n)}${unit(n)}\\)`;
+    return m >= 0 ? `${value} against ${val(need, n)}${plain(n)} needed` : `${value}, ${val(m, n)}${plain(n)} short of ${val(need, n)}${plain(n)}`;
   }
 
   // a Boolean signal that was true beside the deciding atom
@@ -190,14 +200,20 @@ export async function mount(root) {
     headName.textContent = SHORT[pick];
     headName.title = cap(gloss.clauses[pick]);
     setMath(headMath, texParts(e, names, opts));
-    sysText.textContent = `require constraint ${con.name} {\n${con.sysml.split("\n").map((l) => `    ${l}`).join("\n")}\n}`;
-    if (treeBox.dataset.name !== pick) {
-      treeBox.dataset.name = pick;
-      window.MathJax?.typesetClear?.([treeBox]);
-      treeBox.replaceChildren(h("ul", {}, node(e)));
+    toggle.textContent = open ? "Hide its three forms" : "Show it in the model, the kernel and the work order";
+    toggle.setAttribute("aria-expanded", String(open));
+    forms.hidden = !open;
+    // the forms are filled while open, so that their formulas are typeset in view
+    if (open) {
+      sysText.textContent = `require constraint ${con.name} {\n${con.sysml.split("\n").map((l) => `    ${l}`).join("\n")}\n}`;
+      if (treeBox.dataset.name !== pick) {
+        treeBox.dataset.name = pick;
+        window.MathJax?.typesetClear?.([treeBox]);
+        treeBox.replaceChildren(h("ul", {}, node(e)));
+      }
+      treeBox.setAttribute("aria-label", `The clause as the kernel's expression tree: ${render(e, names, opts)}`);
+      workLine.textContent = render(e, names, opts);
     }
-    treeBox.setAttribute("aria-label", `The clause as the kernel's expression tree: ${render(e, names, opts)}`);
-    workLine.textContent = render(e, names, opts);
     swatch.className = `cb-one-contract-line cb-one-contract-${D.key}`;
     swatch.setAttribute("aria-label", `line of the ${D.label}`);
     setText(readout, verdict(clause));

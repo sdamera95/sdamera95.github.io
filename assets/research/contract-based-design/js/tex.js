@@ -27,6 +27,15 @@ const SYMBOL = {
 
 export const symbol = (name) => SYMBOL[name] ?? `\\mathrm{${name.replace(/_/g, "\\_")}}`;
 
+// the unit of each signal, and the decimals the paper's tables print for a bound in that unit
+const UNIT = {
+  c_true: "m", c_gap: "m", c_stamp: "m", c_rep: "m", s_r: "m", s_r_gap: "m", d_r: "m", d_r_gap: "m",
+  k_ext: "m", k_ext_gap: "m", g_true: "m", g_est: "m", e_loc: "m", walk_offset: "m", walk_return: "m",
+  age: "s", gap: "s", elapsed: "s", y_true: "rad", y_est: "rad", e_yaw: "rad",
+  v: "m/s", v_est: "m/s", w: "rad/s", w_before_stop: "rad/s", w_true: "rad/s", w_rate: "rad/s", w_lo: "rad/s", w_hi: "rad/s",
+};
+const DECIMALS = { m: 2, s: 2, rad: 2, "m/s": 1, "rad/s": 1 };
+
 // ------------------------------------------------------------------
 // atoms
 
@@ -37,6 +46,13 @@ function num(x) {
 }
 
 const one = (c) => Math.abs(c - 1) < 1e-12;
+
+// a bound as the paper prints it: 0.40 m, 0.10 m, 1.0 rad/s; zero and whole seconds stay as they are
+function bound(x, unit) {
+  const text = num(x), d = DECIMALS[unit] ?? 0;
+  if (x === 0 || (unit === "s" && Number.isInteger(x)) || (text.split(".")[1]?.length ?? 0) >= d) return text;
+  return x.toFixed(d);
+}
 
 // unit terms first, then the terms of each weight under one factor: s + 1.5 (age + gap)
 function sum(terms) {
@@ -57,11 +73,13 @@ function affine(a, names) {
   let b = Math.abs(a.b) < 1e-9 ? 0 : a.b;
   if (Math.abs(b - Number(b.toFixed(6))) <= 2e-9) b = Number(b.toFixed(6));
   const ge = a.strict ? ">" : "\\ge", le = a.strict ? "<" : "\\le";
+  // the constant is in the unit of the terms that enter with weight one
+  const terms = [...pos, ...neg], unit = UNIT[(terms.find(([c]) => one(c)) ?? terms[0])?.[1]];
   const sides = !pos.length && !neg.length ? ["0", ge, num(-b)]
-    : !neg.length ? [sum(pos), ge, num(-b)]
-    : !pos.length ? [sum(neg), le, num(b)]
-    : b > 0 ? [sum(neg), le, `${sum(pos)} + ${num(b)}`]
-    : b < 0 ? [sum(pos), ge, `${num(-b)} + ${sum(neg)}`]
+    : !neg.length ? [sum(pos), ge, bound(-b, unit)]
+    : !pos.length ? [sum(neg), le, bound(b, unit)]
+    : b > 0 ? [sum(neg), le, `${sum(pos)} + ${bound(b, unit)}`]
+    : b < 0 ? [sum(pos), ge, `${bound(-b, unit)} + ${sum(neg)}`]
     : [sum(pos), ge, sum(neg)];
   // a bound over three signals or more may wrap after its relation
   return pos.length + neg.length > 2 ? [`${sides[0]} ${sides[1]}{}`, sides[2]] : [sides.join(" ")];

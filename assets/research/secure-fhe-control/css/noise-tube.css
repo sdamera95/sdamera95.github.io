@@ -1,0 +1,32 @@
+.fc-noise-tube-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.fc-noise-tube-draw {
+  position: relative;
+  --rx-minw: 520px;
+}
+
+@media (max-width: 640px) {
+  .fc-noise-tube-draw {
+    width: 520px;
+  }
+}
+
+/* sits on the dashed line it names; its background hides a rule behind it */
+.fc-noise-tube-radius {
+  position: absolute;
+  transform: translateY(calc(-100% - 3px));
+  padding: 0 3px;
+  background: var(--rx-surface);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.fc-noise-tube-halo {
+  paint-order: stroke;
+  stroke: var(--rx-surface);
+  stroke-width: 3px;
+}

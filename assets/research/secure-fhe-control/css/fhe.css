@@ -1,0 +1,51 @@
+/* Colours of the secure FHE control page. Each colour is one of the two
+   systems the page couples: the plant, the ciphertext, its refresh, and the
+   key with the flooding that protects it. Every pair was checked with a
+   palette validator against the site's card surfaces in both themes. The
+   adversary is never a colour: it is drawn in the text ink, hatched or
+   crossed, with its label. */
+
+.rx-fig {
+  --fc-p: #0072b2;
+  --fc-c: #a9448a;
+  --fc-r: #009e73;
+  --fc-k: #b87400;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --fc-p: #2f8fd6;
+  --fc-c: #b8559a;
+  --fc-r: #12ad82;
+  --fc-k: #c98a1e;
+}
+
+.fc-p { fill: var(--fc-p); }
+.fc-c { fill: var(--fc-c); }
+.fc-r { fill: var(--fc-r); }
+.fc-k { fill: var(--fc-k); }
+.fc-s-p { stroke: var(--fc-p); }
+.fc-s-c { stroke: var(--fc-c); }
+.fc-s-r { stroke: var(--fc-r); }
+.fc-s-k { stroke: var(--fc-k); }
+
+.fc-p-tint { fill: color-mix(in srgb, var(--fc-p) var(--rx-tint), var(--rx-surface)); }
+.fc-c-tint { fill: color-mix(in srgb, var(--fc-c) var(--rx-tint), var(--rx-surface)); }
+.fc-r-tint { fill: color-mix(in srgb, var(--fc-r) var(--rx-tint), var(--rx-surface)); }
+.fc-k-tint { fill: color-mix(in srgb, var(--fc-k) var(--rx-tint), var(--rx-surface)); }
+
+/* a neutral band behind marks */
+.fc-shade { fill: color-mix(in srgb, var(--rx-mute) 14%, var(--rx-surface)); }
+.fc-shade-strong { fill: color-mix(in srgb, var(--rx-mute) 30%, var(--rx-surface)); }
+
+/* the adversary and whatever breaks a specification */
+.fc-s-x { stroke: var(--rx-ink); stroke-width: 1.6; fill: none; }
+
+.rx-key .kp { --k: var(--fc-p); }
+.rx-key .kc { --k: var(--fc-c); }
+.rx-key .kr { --k: var(--fc-r); }
+.rx-key .kk { --k: var(--fc-k); }
+.rx-key .ke { --k: var(--rx-ink); }
+.rx-key .kn { --k: var(--rx-mute); }
+
+/* the page opens with text, so the collaborators line needs room below it */
+.rx-byline { margin-bottom: 1.5rem; }

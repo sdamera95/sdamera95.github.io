@@ -1,0 +1,80 @@
+.rx-fig {
+  --fc-tm-space: #eef0f6;
+  --fc-tm-earth: #dfe5f1;
+  --fc-tm-coast: #7c8cc0;
+  --fc-tm-glow: #9fb4e6;
+  --fc-tm-star: transparent;
+}
+
+html[data-theme="dark"] .rx-fig {
+  --fc-tm-space: #03030a;
+  --fc-tm-earth: #0d1030;
+  --fc-tm-coast: #5560b4;
+  --fc-tm-glow: #5f7dff;
+  --fc-tm-star: #c9cdf2;
+}
+
+.fc-tm { container-type: inline-size; }
+
+.fc-tm-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.5rem;
+  gap: 0.75rem;
+}
+
+/* clipped, because the formula's hidden copy for screen readers is wider than the formula */
+.fc-tm-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--rx-ink);
+}
+
+.fc-tm-head span + span { color: var(--rx-mute); }
+
+.fc-tm-scene,
+.fc-tm-ct {
+  position: relative;
+  height: 13rem;
+}
+
+.fc-tm-scene canvas,
+.fc-tm-ct canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.fc-tm-scope { margin-top: 0.6rem; }
+.fc-tm-scope svg { min-width: 0; }
+
+.fc-tm-ctl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.9rem;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.fc-tm-ctl .rx-controls { margin: 0; }
+.fc-tm-ctl input[type="range"] { width: 100%; margin: 0; accent-color: var(--rx-accent); }
+
+.fc-tm-phases {
+  display: flex;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--rx-mute);
+}
+
+.fc-tm-phases span { border-left: 1px solid var(--rx-line); padding-left: 0.4rem; white-space: nowrap; overflow: hidden; }
+
+@container (max-width: 520px) {
+  .fc-tm-top { grid-template-columns: minmax(0, 1fr); }
+  .fc-tm-ct { height: 7rem; }
+}

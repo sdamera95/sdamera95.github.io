@@ -6,10 +6,15 @@
 // blend on Boolean inputs is the probability mass on gates that output T.
 
 import { h, s, fmt } from "./core.js";
+import { math, setMath } from "../../common/js/math.js";
 
 // Gate order of the slide (C:141). The constants are written False and True
 // because ⊥ stands for Unknown elsewhere on the page.
 const NAMES = ["False", "a ∧ b", "a ∧ ¬b", "a", "¬a ∧ b", "b", "a ⊕ b", "a ∨ b", "¬(a ∨ b)", "¬(a ⊕ b)", "¬b", "a ∨ ¬b", "¬a", "¬a ∨ b", "¬(a ∧ b)", "True"];
+// The drawing labels the gates in Unicode; the sentence under it is HTML and
+// typesets the same name.
+const SYMBOLS = { "∧": "\\wedge ", "∨": "\\vee ", "¬": "\\neg ", "⊕": "\\oplus " };
+const tex = (name) => (/^[A-Z]/.test(name) ? `\\text{${name}}` : name.replace(/[∧∨¬⊕]/g, (c) => SYMBOLS[c]));
 // In that order gate k outputs bit (3 − 2a − b) of k, so its truth table on
 // (0,0), (0,1), (1,0), (1,1) is k written in binary.
 const gate = (k, a, b) => (k >> (3 - 2 * a - b)) & 1;
@@ -27,17 +32,20 @@ function softmax(z) {
 // Two-input gates over q truth values: q^(q^2) (C:404-410).
 const gates = (q) => (q ** (q * q)).toLocaleString("en-US");
 
-const X0 = 60, X1 = 552, Y0 = 150, Y1 = 22, SLOT = (X1 - X0) / 16, BW = 18;
+const X0 = 60, X1 = 552, Y0 = 120, Y1 = 28, SLOT = (X1 - X0) / 16, BW = 18;
 const yp = (p) => Y0 - p * (Y0 - Y1);
 
 export function mount(root) {
   let t = 0, hard = false;
 
-  const bars = s("svg", { viewBox: "0 0 560 200", role: "img" });
-  const gaps = s("svg", { viewBox: "0 0 560 108", role: "img" });
-  const value = h("span", { class: "rx-ink", style: "white-space: nowrap" });
+  root.classList.add("rx-sg");
+  // the rotated gate names reach about 48 units below the baseline Y0
+  const bars = s("svg", { viewBox: "0 0 560 170", role: "img" });
+  const gaps = s("svg", { viewBox: "0 0 560 78", role: "img" });
+  const value = h("span", { class: "rx-math rx-sg-beta" });
   const slider = h("input", { type: "range", min: 0, max: 100, step: 1, value: 0, "aria-label": "Sharpness of the distribution", oninput: () => { t = Number(slider.value) / 100; hard = false; draw(); } });
-  const readout = h("div", { class: "rx-readout", "aria-live": "polite" });
+  const account = h("p", { class: "rx-account", "aria-live": "polite" });
+  const name = h("span", { class: "rx-math" });
 
   root.append(
     bars, gaps,
@@ -45,9 +53,10 @@ export function mount(root) {
       h("label", {}, "sharpness of the distribution", slider, value),
       h("button", { class: "rx-btn", type: "button", text: "Harden (argmax)", onclick: () => { hard = true; draw(); } }),
       h("button", { class: "rx-btn", type: "button", text: "Reset", onclick: () => { t = 0; slider.value = 0; hard = false; draw(); } })),
-    readout,
-    h("div", { class: "rx-readout" }, h("span", { class: "rx-dim" },
-      "two-input gates over q truth values, q", h("sup", { text: "q²" }), `: ${gates(2)} for q = 2, ${gates(3)} for q = 3, ${gates(4)} for q = 4`)));
+    account,
+    h("p", { class: "rx-sg-count" },
+      h("span", { class: "rx-dim" }, "two-input gates over ", math("q"), " truth values"),
+      math("q^{q^2}"), `: ${gates(2)} for `, math("q = 2"), `, ${gates(3)} for `, math("q = 3"), `, ${gates(4)} for `, math("q = 4")));
 
   function state() {
     const p = softmax(SCORES.map((z) => beta(t) * z));
@@ -67,8 +76,8 @@ export function mount(root) {
         s("text", { x: X0 - 8, y: yp(q), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-small", text: q === 0 || q === 1 ? q : q.toFixed(2) })
       );
     }
-    bars.append(s("text", { x: 4, y: 8, class: "rx-mute rx-label", text: "probability" }));
-    if (hard) bars.append(s("text", { x: X1, y: 8, "text-anchor": "end", class: "rx-mute rx-small", text: "dashed: the other gates before hardening" }));
+    bars.append(s("text", { x: 4, y: 8, class: "rx-mute rx-label", text: "probability of each gate" }));
+    if (hard) bars.append(s("text", { x: X1, y: 8, "text-anchor": "end", class: "rx-mute rx-small", text: "dashed: before hardening" }));
     p.forEach((pk, k) => {
       const cx = X0 + (k + 0.5) * SLOT, shown = hard ? (k === top ? 1 : 0) : pk;
       if (shown > 0) bars.append(s("rect", { x: cx - BW / 2, y: yp(shown), width: BW, height: Y0 - yp(shown), rx: 2, class: k === top ? "rx-accent" : "rx-mute", "fill-opacity": k === top ? 1 : 0.5 }));
@@ -84,20 +93,26 @@ export function mount(root) {
   }
 
   function drawGaps(rows) {
-    gaps.replaceChildren(s("text", { x: 0, y: 12, class: "rx-ink rx-head", text: "on the four inputs: soft output (dot) and output of the argmax gate (outlined)" }));
-    const W = 64;
+    gaps.replaceChildren(
+      s("text", { x: 0, y: 11, class: "rx-ink rx-head", text: "output on the four inputs" }),
+      // the key sits beside the label, where a phone shows it without scrolling
+      s("circle", { cx: 156, cy: 7, r: 4.5, class: "rx-accent" }),
+      s("text", { x: 165, y: 11, class: "rx-mute rx-label", text: "soft output" }),
+      s("rect", { x: 234, y: 0.5, width: 13, height: 13, rx: 3, class: "rx-none rx-s-ink", "stroke-width": 1.6 }),
+      s("text", { x: 253, y: 11, class: "rx-mute rx-label", text: "argmax gate" }));
+    const W = 64, ay = 47;
     rows.forEach(({ a, b, soft, out, gap }, i) => {
-      const px = 40 + i * 138, ay = 56, sx = px + soft * W, hx = px + out * W;
+      const px = 40 + i * 138, sx = px + soft * W, hx = px + out * W;
       gaps.append(
-        s("text", { x: px + W / 2, y: 34, "text-anchor": "middle", class: "rx-mute rx-label", text: `a = ${a ? "T" : "F"}, b = ${b ? "T" : "F"}` }),
+        s("text", { x: px + W / 2, y: 29, "text-anchor": "middle", class: "rx-mute rx-label", text: `a = ${a ? "T" : "F"}, b = ${b ? "T" : "F"}` }),
         s("line", { x1: px, y1: ay, x2: px + W, y2: ay, class: "rx-s-line", "stroke-width": 1 }),
         s("line", { x1: px, y1: ay - 4, x2: px, y2: ay + 4, class: "rx-s-mute", "stroke-width": 1 }),
         s("line", { x1: px + W, y1: ay - 4, x2: px + W, y2: ay + 4, class: "rx-s-mute", "stroke-width": 1 }),
         endCell(px - 26, ay, -1, !out), endCell(px + W + 8, ay, 1, out),
         s("line", { x1: sx, y1: ay, x2: hx, y2: ay, class: "rx-s-accent", "stroke-width": 3, "stroke-opacity": 0.55 }),
         s("circle", { cx: sx, cy: ay, r: 4.5, class: "rx-accent" }),
-        s("text", { x: px + W / 2, y: 84, "text-anchor": "middle", class: "rx-mute rx-small", text: `soft ${fmt(soft)} · gate ${out ? "T" : "F"}` }),
-        s("text", { x: px + W / 2, y: 100, "text-anchor": "middle", class: "rx-ink rx-num", text: `gap ${fmt(gap)}` })
+        s("text", { x: px - 26, y: 73, class: "rx-mute rx-small", text: `soft ${fmt(soft)}` }),
+        s("text", { x: px + W + 26, y: 73, "text-anchor": "end", class: "rx-ink rx-num", text: `gap ${fmt(gap)}` })
       );
     });
     gaps.setAttribute("aria-label", `Soft output and argmax gate output on the four Boolean inputs. Gaps: ${rows.map((r) => fmt(r.gap)).join(", ")}.`);
@@ -115,10 +130,11 @@ export function mount(root) {
     const worst = Math.max(...rows.map((r) => r.gap)), mean = rows.reduce((acc, r) => acc + r.gap, 0) / 4;
     drawBars(p, top);
     drawGaps(rows);
-    value.textContent = `β = ${fmt(beta(t))}`;
-    readout.replaceChildren(hard
-      ? `hardened by argmax to ${NAMES[top]} · at this sharpness the soft neuron differed from it by up to ${fmt(worst)}`
-      : `largest probability ${fmt(p[top])}, on ${NAMES[top]} · gap |soft − gate|: largest ${fmt(worst)}, mean ${fmt(mean)}`);
+    setMath(value, `\\beta = ${fmt(beta(t))}`);
+    setMath(name, tex(NAMES[top]));
+    account.replaceChildren(...(hard
+      ? ["Hardened by argmax to ", name, `; at this sharpness the soft neuron differed from it by up to ${fmt(worst)}.`]
+      : ["The likeliest gate is ", name, `, at ${fmt(p[top])}; the soft output differs from it by up to ${fmt(worst)}, mean ${fmt(mean)}.`]));
   }
 
   draw();

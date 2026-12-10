@@ -6,6 +6,7 @@
 // (sections/7-dt-lgn_appendix.tex:764-789) exactly.
 
 import { h, s, fmt } from "./core.js";
+import { math, setMath } from "../../common/js/math.js";
 
 const OPS = ["forced", 1, 2, 3, 4, 5, 6, 7, 8, 9, "val"];
 const TARGET = 0.98; // validation accuracy the chosen T must reach, 7-dt-lgn_appendix.tex:759
@@ -76,13 +77,15 @@ const opName = (op) => (op === "forced" ? "forced choice" : op === "val" ? "T ch
 // ------------------------------------------------------------------
 // layout of the two panels, which share the coverage axis
 
-const X0 = 62, X1 = 528;
+const X0 = 62, X1 = 568;
 const cx = (c) => X0 + c * (X1 - X0);
-const A = { top: 30, bot: 178, lo: 0.92, hi: 1.01 };
-const B = { top: 222, bot: 290, lo: 0, hi: 0.09 };
+const A = { top: 24, bot: 112, lo: 0.92, hi: 1.01 };
+const B = { top: 136, bot: 172, lo: 0, hi: 0.09 };
 const py = (P, v) => P.bot - ((v - P.lo) / (P.hi - P.lo)) * (P.bot - P.top);
 
-const PITCH = 12.4, CELL = 10.8, PER_ROW = 43;
+const PITCH = 13.3, CELL = 11.6, PER_ROW = 43;
+// where the three counts of a row label start: decided correctly, Unknown, decided wrongly
+const COLS = [84, 208, 408], KEY = 10;
 
 const dataUrl = () => new URL("../data/wdbc-abstention.json", import.meta.url);
 
@@ -98,11 +101,24 @@ function build(root, raw) {
   const sum = summarize(seeds), K = seeds.length;
   let op = "val", seedIx = seeds.findIndex((r) => r.seed === 44), table = false;
 
-  const curve = s("svg", { viewBox: "0 0 560 330", role: "img" });
-  const strip = s("svg", { viewBox: "0 0 560 138", role: "img" });
+  root.classList.add("rx-pe");
+  const curve = s("svg", { viewBox: "0 0 600 208", role: "img" });
+  const strip = s("svg", { viewBox: "0 0 600 73", role: "img" });
+  // On a phone each drawing scrolls in its own box, so the lines of text stay in place.
+  const curveBox = h("div", { class: "rx-pe-scroll" }, curve);
   // Built on first use: the theme restyles every <table> present at DOMContentLoaded.
   const tableBox = h("div", { class: "rx-pe-tablewrap", style: "display: none" });
-  const readout = h("div", { class: "rx-readout", "aria-live": "polite" });
+
+  // The sentence and the strip's label each hold one formula between two runs
+  // of text. The spans are made once and updated, so a redraw on hover does
+  // not typeset the same formula again.
+  const line = (cls) => {
+    const l = { pre: h("span", {}), T: h("span", { class: "rx-math" }), post: h("span", {}) };
+    l.el = h("p", { class: cls, "aria-live": "polite" }, l.pre, l.T, l.post);
+    return l;
+  };
+  const account = line("rx-account"), label = line("rx-pe-head");
+  account.el.append(h("span", { class: "rx-dim", text: `mean over ${K} seeds` }), ".");
 
   const pickOp = h("select", { "aria-label": "Readout", onchange: () => { op = OPS.find((o) => String(o) === pickOp.value); draw(); } },
     ...OPS.map((o) => h("option", { value: String(o), text: opName(o) })));
@@ -111,28 +127,30 @@ function build(root, raw) {
   const toggle = h("button", { class: "rx-btn", type: "button", "aria-pressed": "false", onclick: () => {
     table = !table;
     if (!tableBox.firstChild) buildTable();
-    curve.style.display = table ? "none" : "";
+    curveBox.style.display = table ? "none" : "";
     tableBox.style.display = table ? "" : "none";
     toggle.setAttribute("aria-pressed", String(table));
     toggle.textContent = table ? "Show as chart" : "Show as table";
   } }, "Show as table");
 
-  root.append(curve, tableBox, strip,
+  root.append(
+    h("p", { class: "rx-lede" }, "Numbered points are margins ", math("T"), "; coverage is the share of patients the circuit decides."),
+    curveBox, tableBox, label.el, h("div", { class: "rx-pe-scroll" }, strip),
     h("div", { class: "rx-controls" }, h("label", {}, "Readout", pickOp), h("label", {}, "Patients of", pickSeed), toggle),
-    readout);
+    account.el);
 
-  curve.setAttribute("aria-label", `WDBC, mean over ${K} seeds. Accuracy on decided patients against coverage as the threshold T goes from 1 to 9: from ${pct(sum[1].acc.mean)}% at ${pct(sum[1].coverage.mean)}% coverage to ${pct(sum[9].acc.mean)}% at ${pct(sum[9].coverage.mean)}%. Forced choice: ${pct(sum.forced.acc.mean)}% at full coverage, missing ${pct(sum.forced.missed)}% of malignant patients. T chosen on validation: ${pct(sum.val.acc.mean)}% at ${pct(sum.val.coverage.mean)}% coverage, missing ${pct(sum.val.missed)}%.`);
+  curve.setAttribute("aria-label", `WDBC, mean over ${K} seeds. Accuracy on decided patients against coverage as the margin T goes from 1 to 9: from ${pct(sum[1].acc.mean)}% at ${pct(sum[1].coverage.mean)}% coverage to ${pct(sum[9].acc.mean)}% at ${pct(sum[9].coverage.mean)}%. Forced choice: ${pct(sum.forced.acc.mean)}% at full coverage, missing ${pct(sum.forced.missed)}% of malignant patients. T chosen on validation: ${pct(sum.val.acc.mean)}% at ${pct(sum.val.coverage.mean)}% coverage, missing ${pct(sum.val.missed)}%.`);
 
   function axes() {
     curve.append(
-      s("text", { x: X0 - 34, y: A.top - 12, class: "rx-mute rx-label", text: "accuracy on decided patients (%)" }),
-      s("text", { x: X0 - 34, y: B.top - 12, class: "rx-mute rx-label", text: "malignant patients missed (% of malignant)" }),
-      s("text", { x: (X0 + X1) / 2, y: B.bot + 34, "text-anchor": "middle", class: "rx-mute rx-label", text: "coverage: share of patients the circuit decides (%)" }));
+      s("text", { x: X0 - 34, y: A.top - 14, class: "rx-mute rx-label", text: "accuracy on decided patients (%)" }),
+      s("text", { x: X0 - 34, y: B.top - 8, class: "rx-mute rx-label", text: "malignant patients missed (% of malignant)" }),
+      s("text", { x: (X0 + X1) / 2, y: B.bot + 31, "text-anchor": "middle", class: "rx-mute rx-label", text: "coverage (%)" }));
     for (const c of [0, 25, 50, 75, 100]) {
       curve.append(
         s("line", { x1: cx(c / 100), y1: A.top, x2: cx(c / 100), y2: A.bot, class: "rx-s-line", "stroke-width": 1, "stroke-opacity": 0.6 }),
         s("line", { x1: cx(c / 100), y1: B.top, x2: cx(c / 100), y2: B.bot, class: "rx-s-line", "stroke-width": 1, "stroke-opacity": 0.6 }),
-        s("text", { x: cx(c / 100), y: B.bot + 16, "text-anchor": "middle", class: "rx-mute rx-label", text: String(c) }));
+        s("text", { x: cx(c / 100), y: B.bot + 18, "text-anchor": "middle", class: "rx-mute rx-label", text: String(c) }));
     }
     for (const a of [92, 94, 96, 98, 100]) {
       curve.append(
@@ -167,10 +185,12 @@ function build(root, raw) {
     const down = ts.slice().reverse().map((t) => `${cx(sum[t].coverage.mean)} ${py(A, sum[t].acc.mean - sum[t].acc.sd)}`);
     curve.append(s("path", { d: `M${up.join(" L")} L${down.join(" L")} Z`, class: "rx-mute", "fill-opacity": 0.16 }));
 
-    for (const [P, val, text] of [[A, sum.forced.acc.mean, "forced choice"], [B, sum.forced.missed, "forced choice"]]) {
+    // The label sits above the line in the upper panel and below it in the lower one,
+    // where the panel's title is too close above.
+    for (const [P, val, dy] of [[A, sum.forced.acc.mean, -5], [B, sum.forced.missed, 10.5]]) {
       curve.append(
         s("line", { x1: X0, y1: py(P, val), x2: X1, y2: py(P, val), class: "rx-s-mute", "stroke-width": 1, "stroke-dasharray": "4 3" }),
-        s("text", { x: X0 + 4, y: py(P, val) - 5, class: "rx-mute rx-small", text }));
+        s("text", { x: X0 + 4, y: py(P, val) + dy, class: "rx-mute rx-small", text: "forced choice" }));
     }
 
     const at = (o) => cx(o === "forced" ? 1 : sum[o].coverage.mean);
@@ -184,12 +204,13 @@ function build(root, raw) {
     for (const o of OPS) {
       const x = at(o), ya = py(A, sum[o].acc.mean), yb = py(B, sum[o].missed);
       if (o === op) {
-        for (const yy of [ya, yb]) curve.append(s("circle", { cx: x, cy: yy, r: 8.5, class: "rx-none rx-s-accent", "stroke-width": 1.6 }));
+        for (const yy of [ya, yb]) curve.append(s("circle", { cx: x, cy: yy, r: 7.5, class: "rx-none rx-s-accent", "stroke-width": 1.6 }));
       }
       curve.append(mark(o, x, ya), mark(o, x, yb));
       if (typeof o === "number") curve.append(s("text", { x, y: ya - 12, "text-anchor": "middle", class: "rx-ink rx-small", text: String(o) }));
     }
-    curve.append(s("text", { x: at("val") - 7, y: py(A, sum.val.acc.mean - sum.val.acc.sd), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-small", text: "T chosen on validation" }));
+    curve.append(s("text", { x: at("val") - 7, y: py(A, sum.val.acc.mean - sum.val.acc.sd), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-small" },
+      s("tspan", { "font-style": "italic", text: "T" }), " chosen on validation"));
 
     for (const o of OPS) {
       for (const P of [A, B]) {
@@ -203,58 +224,61 @@ function build(root, raw) {
   // then ordered: decided correctly, Unknown, decided wrongly.
   function drawStrip() {
     strip.replaceChildren();
-    const sd = seeds[seedIx], T = op === "val" ? sd.T : op;
-    const tag = op === "val" ? `T = ${sd.T}, the T chosen on validation for this seed` : opName(op);
-    strip.append(s("text", { x: 14, y: 12, class: "rx-ink rx-label", text: `Test patients of seed ${sd.seed}, ${tag}` }));
+    const sd = seeds[seedIx], T = op === "val" ? sd.T : op, m = score(sd.test, T);
+    // The label gives the counts over all patients; each row label gives its own.
+    label.pre.textContent = `Test patients of seed ${sd.seed} ${op === "forced" ? "under forced choice" : "at "}`;
+    label.T.hidden = op === "forced";
+    if (op !== "forced") setMath(label.T, `T = ${T}`);
+    label.post.textContent = `${op === "val" ? ", chosen on validation" : ""}: ${m.decided} of ${m.n} decided, ${m.errors} wrong.`;
     const rank = (d, y) => (d === y ? 0 : d === null ? 1 : 2);
-    let top = 24;
+    let top = 0;
     for (const y of [0, 1]) {
       const rows = sd.test.filter((r) => r[2] === y).map(([s0, s1]) => ({ s0, s1, d: decide(s0, s1, T) }))
         .sort((p, q) => rank(p.d, y) - rank(q.d, y) || (p.s1 - p.s0) - (q.s1 - q.s0));
       const n = (k) => rows.filter((r) => rank(r.d, y) === k).length;
-      strip.append(s("text", { x: 14, y: top + 8, class: "rx-mute rx-small",
-        text: `${rows.length} ${WORD[y]}: ${n(0)} decided ${WORD[y]}, ${n(1)} Unknown, ${n(2)} decided ${WORD[1 - y]}${y === 0 ? " (missed)" : ""}` }));
+      // Each count stands beside a cell of its kind, so the row label is also the key.
+      const counts = [[y, `${n(0)} decided ${WORD[y]}`], [null, `${n(1)} Unknown, delegated to a clinician`], [1 - y, `${n(2)} decided ${WORD[1 - y]}${y === 0 ? " (missed)" : ""}`]];
+      strip.append(s("text", { x: 14, y: top + KEY / 2, "dominant-baseline": "central", class: "rx-ink rx-small", text: `${rows.length} ${WORD[y]}:` }));
+      counts.forEach(([d, text], k) => strip.append(
+        patient(COLS[k], top, { d }, null, KEY),
+        s("text", { x: COLS[k] + KEY + 4, y: top + KEY / 2, "dominant-baseline": "central", class: "rx-mute rx-small", text })));
       rows.forEach((r, i) => strip.append(patient(14 + (i % PER_ROW) * PITCH, top + 14 + Math.floor(i / PER_ROW) * PITCH, r, y)));
-      top += 14 + Math.ceil(rows.length / PER_ROW) * PITCH + 8;
+      top += 14 + Math.ceil(rows.length / PER_ROW) * PITCH + 5;
     }
-    let kx = 14;
-    for (const [d, text] of [[0, "M: decided malignant"], [1, "B: decided benign"], [null, "U: Unknown, delegated to a clinician"]]) {
-      strip.append(patient(kx, top + 4, { d }, null), s("text", { x: kx + CELL + 5, y: top + 4 + CELL / 2, "dominant-baseline": "central", class: "rx-mute rx-small", text }));
-      kx += CELL + 5 + text.length * 5.2 + 16;
-    }
-    const m = score(sd.test, T);
+    const tag = op === "val" ? `T = ${sd.T}, the T chosen on validation for this seed` : opName(op);
     strip.setAttribute("aria-label", `Test patients of seed ${sd.seed} at ${tag}: ${m.decided} of ${m.n} decided with ${m.errors} errors; of ${m.mal} malignant patients, ${m.missed} missed and ${m.delegated} delegated.`);
   }
 
-  function patient(x, y, r, truth) {
+  function patient(x, y, r, truth, size = CELL) {
     // Unknown wears the page's Unknown colour; the two classes wear the series colours.
     const [fillCls, lineCls] = r.d === null ? ["rx-u-tint", "rx-s-u"] : r.d === 0 ? ["rx-pe-c2-tint", "rx-pe-s-c2"] : ["rx-pe-c1-tint", "rx-pe-s-c1"];
     const g = s("g", {},
-      s("rect", { x, y, width: CELL, height: CELL, rx: 2, class: fillCls }),
-      s("rect", { x, y, width: CELL, height: CELL, rx: 2, class: `rx-none ${lineCls}`, "stroke-width": 1 }),
-      s("text", { x: x + CELL / 2, y: y + CELL / 2 + 0.5, "text-anchor": "middle", "dominant-baseline": "central", "font-weight": 700, class: "rx-ink rx-small", text: r.d === null ? "U" : r.d === 0 ? "M" : "B" }));
+      s("rect", { x, y, width: size, height: size, rx: 2, class: fillCls }),
+      s("rect", { x, y, width: size, height: size, rx: 2, class: `rx-none ${lineCls}`, "stroke-width": 1 }),
+      s("text", { x: x + size / 2, y: y + size / 2 + 0.5, "text-anchor": "middle", "dominant-baseline": "central", "font-weight": 700, class: "rx-ink rx-small", text: r.d === null ? "U" : r.d === 0 ? "M" : "B" }));
     if (truth !== null) {
       g.append(s("title", { text: `${WORD[truth]} patient; class sums: malignant ${r.s0}, benign ${r.s1}; verdict ${r.d === null ? "Unknown" : WORD[r.d]}` }));
     }
     return g;
   }
 
-  function drawReadout() {
-    const p = sum[op], sd = seeds[seedIx], T = op === "val" ? sd.T : op, m = score(sd.test, T);
-    readout.replaceChildren(
-      h("div", {}, h("span", { class: "rx-dim", text: `${opName(op)} · mean over ${K} seeds: ` }),
-        `coverage ${pct(p.coverage.mean)} ± ${pct(p.coverage.sd)}%, accuracy on decided ${pct(p.acc.mean)} ± ${pct(p.acc.sd)}%, malignant missed ${pct(p.missed)}%, delegated ${pct(p.delegated)}%`),
-      h("div", {}, h("span", { class: "rx-dim", text: `seed ${sd.seed}${op === "val" ? ` (T = ${T})` : ""}: ` }),
-        `decides ${m.decided} of ${m.n}, ${m.errors} wrong; of ${m.mal} malignant, ${m.missed} missed, ${m.delegated} delegated`));
+  function drawAccount() {
+    const p = sum[op];
+    account.pre.textContent = op === "forced" ? "Under forced choice" : op === "val" ? "With " : "At ";
+    account.T.hidden = op === "forced";
+    if (op !== "forced") setMath(account.T, op === "val" ? "T" : `T = ${op}`);
+    account.post.textContent = `${op === "val" ? " chosen on validation" : ""}, coverage is ${pct(p.coverage.mean)} ± ${pct(p.coverage.sd)}% and accuracy on decided patients is ${pct(p.acc.mean)} ± ${pct(p.acc.sd)}%; ${pct(p.missed)}% of malignant patients are missed and ${pct(p.delegated)}% delegated, `;
   }
 
   function buildTable() {
-    const head = ["Readout", "Coverage (%)", "Accuracy on decided (%)", "Malignant missed (%)", "Malignant delegated (%)"];
+    // The unit is tied to the word before it, so a column name that wraps keeps them on one line.
+    const head = ["Readout", "Coverage\u00a0(%)", "Accuracy on decided\u00a0(%)", "Malignant missed\u00a0(%)", "Malignant delegated\u00a0(%)"];
+    const name = (o) => (o === "forced" ? [opName(o)] : o === "val" ? [math("T"), " chosen on validation"] : [math(`T = ${o}`)]);
     tableBox.append(h("table", { class: "rx-pe-table" },
       h("caption", { class: "rx-sr", text: `WDBC operating points of the hardened circuit, test split, mean over ${K} seeds with ± SD across seeds.` }),
       h("thead", {}, h("tr", {}, ...head.map((t) => h("th", { scope: "col", text: t })))),
       h("tbody", {}, ...OPS.map((o) => h("tr", {},
-        h("th", { scope: "row", text: opName(o) }),
+        h("th", { scope: "row" }, ...name(o)),
         h("td", { text: o === "forced" ? "100" : `${pct(sum[o].coverage.mean)} ± ${pct(sum[o].coverage.sd)}` }),
         h("td", { text: `${pct(sum[o].acc.mean)} ± ${pct(sum[o].acc.sd)}` }),
         h("td", { text: pct(sum[o].missed) }),
@@ -266,7 +290,7 @@ function build(root, raw) {
     pickSeed.value = String(seedIx);
     drawCurve();
     drawStrip();
-    drawReadout();
+    drawAccount();
   }
 
   draw();

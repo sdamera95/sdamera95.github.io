@@ -23,11 +23,45 @@ html[data-theme="dark"] .rx-fig {
 .rx-s-qtc { stroke: var(--rx-qtc); }
 .rx-s-rnn { stroke: var(--rx-rnn); }
 
+/* the key under the table: sized so that it stays on one line in the text column */
 .rx-note {
-  margin: 0.45rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--rx-mute);
+}
+
+/* MathJax sets a formula larger than the text around it; in the small type
+   of the table and its key that makes the rows tall and the formulas heavy */
+.rx-note .rx-math,
+.rx-table .rx-math {
+  font-size: 0.88em;
+}
+
+[data-rx="pointmaze-table"] .rx-controls {
+  margin-top: 0;
+}
+
+/* room for the two-line column names of the Prediction view in every view,
+   so that the figure keeps its height when the view changes */
+[data-rx="pointmaze-table"] .rx-table thead th {
+  height: 2.82em;
+}
+
+/* the sentence is two lines at its longest: the figure keeps its height as the slider moves */
+[data-rx="dropout-replay"] .rx-account {
+  min-height: 2.9em;
+}
+
+[data-rx="dropout-replay"] .rx-controls {
+  margin-top: 0.5rem;
+}
+
+/* On a narrow stage the two plots are drawn one above the other at the
+   stage's own width, so they need no sideways scroll there. */
+[data-rx="dropout-replay"] svg.rx-stacked {
+  min-width: 0;
+  max-width: 26rem;
 }
 
 /* tables */
@@ -36,59 +70,77 @@ html[data-theme="dark"] .rx-fig {
   overflow-x: auto;
 }
 
-.rx-table {
+/* The theme sets the font size, padding and a top border on every cell of a
+   table that lacks its "table" class, and gives the table that class (with a
+   margin, a padding and a hover colour) if the table exists when the page has
+   loaded. The selectors below carry .rx-fig so that they win in both cases. */
+
+.rx-fig .rx-table {
   width: 100%;
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
   border-collapse: collapse;
+  background: none;
   font-size: 0.82rem;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--rx-ink);
 }
 
-.rx-table th,
-.rx-table td {
-  padding: 0.3rem 0.45rem;
+.rx-fig .rx-table th,
+.rx-fig .rx-table td {
+  padding: 0.2rem 0.35rem;
+  border: 0;
   border-bottom: 1px solid var(--rx-line);
+  font-size: inherit;
   text-align: right;
-  vertical-align: top;
+  vertical-align: baseline;
   white-space: nowrap;
 }
 
-.rx-table th {
+.rx-fig .rx-table th {
   font-weight: 500;
   color: var(--rx-mute);
 }
 
-.rx-table thead th {
+.rx-fig .rx-table thead th {
   border-bottom-color: var(--rx-mute);
+  vertical-align: top;
 }
 
-.rx-table .rx-l {
+.rx-fig .rx-table tbody tr:hover {
+  background: none;
+}
+
+.rx-fig .rx-table .rx-l {
   text-align: left;
 }
 
-.rx-table th[colspan],
-.rx-table td[colspan] {
+.rx-fig .rx-table th[colspan],
+.rx-fig .rx-table td[colspan] {
   text-align: center;
-}
-
-.rx-table td.rx-l {
-  white-space: normal;
 }
 
 .rx-table .rx-n {
   font-variant-numeric: tabular-nums;
 }
 
+/* the margin keeps the box around a highest value off the number beside it */
 .rx-table .rx-soft {
+  margin-left: 0.15em;
   color: var(--rx-mute);
   font-size: 0.92em;
 }
 
-.rx-table .rx-task {
+/* a formula's plain label, and what a column's two numbers are: small, under it */
+.rx-table .rx-task,
+.rx-table .rx-sub {
   display: block;
-  font-size: 0.92em;
+  font-size: 0.86em;
+  line-height: 1.2;
   color: var(--rx-mute);
+}
+
+.rx-table .rx-sub {
+  font-weight: 400;
 }
 
 /* On a phone the table scrolls sideways; the row names stay in view. */
@@ -100,22 +152,6 @@ html[data-theme="dark"] .rx-fig {
   background: var(--rx-surface);
 }
 
-/* formulas stay on one line */
-.rx-table .rx-formula {
-  font-size: 1.02em;
-  white-space: nowrap;
-}
-
-.rx-fig .rx-always {
-  display: inline-block;
-  width: 0.62em;
-  height: 0.62em;
-  margin: 0 0.08em 0 0.04em;
-  border: 1.3px solid currentColor;
-  border-radius: 1px;
-  vertical-align: -0.02em;
-}
-
 /* the highest value in a row within the group shown: bold and boxed */
 .rx-table .rx-best span.rx-v {
   font-weight: 700;
@@ -124,8 +160,8 @@ html[data-theme="dark"] .rx-fig {
   border-radius: 2px;
 }
 
-.rx-table tfoot th,
-.rx-table tfoot td {
+.rx-fig .rx-table tfoot th,
+.rx-fig .rx-table tfoot td {
   border-bottom: none;
   border-top: 1px solid var(--rx-mute);
 }

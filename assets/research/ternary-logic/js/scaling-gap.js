@@ -27,8 +27,8 @@ const MODELS = [
   { key: "dlgn", name: "DLGN", long: "DLGN, binary", c: "c2", square: true, dx: -8 },
 ];
 
-const X0 = 62, X1 = 516, LO = 38000, HI = 1300000;
-const YT = 76, YB = 278, A0 = 34, A1 = 56;
+const X0 = 62, X1 = 556, LO = 38000, HI = 1300000;
+const YT = 60, YB = 232, A0 = 34.5, A1 = 55.5;
 const x = (n) => X0 + ((Math.log(n) - Math.log(LO)) / (Math.log(HI) - Math.log(LO))) * (X1 - X0);
 const y = (a) => YB - ((a - A0) / (A1 - A0)) * (YB - YT);
 
@@ -42,6 +42,7 @@ const ROWS = RUNS.map(([n, dlgn, tlgn]) => {
 });
 
 const span = (st) => `${fmt(st.lo, 2)} to ${fmt(st.hi, 2)}`;
+const pc = (st) => `${fmt(st.mean, 2)}%`;
 
 function marker(m, cx, cy, filled) {
   const look = filled
@@ -55,25 +56,32 @@ function marker(m, cx, cy, filled) {
 export function mount(root) {
   let active = ROWS.length - 1, table = false;
 
-  const plot = s("svg", { viewBox: "0 0 560 314", role: "img" });
+  root.classList.add("rx-pe");
+  const plot = s("svg", { viewBox: "0 0 600 266", role: "img" });
+  // On a phone the drawing scrolls in this box, so the sentence under it stays in place.
+  const plotBox = h("div", { class: "rx-pe-scroll" }, plot);
   // Built on first use: the theme restyles every <table> present at DOMContentLoaded.
   const tableBox = h("div", { class: "rx-pe-tablewrap", style: "display: none" });
-  const readout = h("div", { class: "rx-readout", "aria-live": "polite" });
+  const account = h("p", { class: "rx-account", "aria-live": "polite" });
   const pick = h("select", { "aria-label": "Network size", onchange: () => { active = Number(pick.value); draw(); } },
     ...ROWS.map((r, i) => h("option", { value: i, text: `${sizeLabel(r.n)} neurons` })));
+  // the line above the chart says how to read its marks, so it goes with the chart
+  const lede = h("p", { class: "rx-lede", text: "Bars join soft networks to their hardened circuits; numbers give the hardening gap in points." });
   const toggle = h("button", { class: "rx-btn", type: "button", "aria-pressed": "false", onclick: () => {
     table = !table;
     if (!tableBox.firstChild) buildTable();
-    plot.style.display = table ? "none" : "";
+    lede.hidden = table;
+    plotBox.style.display = table ? "none" : "";
     tableBox.style.display = table ? "" : "none";
     toggle.setAttribute("aria-pressed", String(table));
     toggle.textContent = table ? "Show as chart" : "Show as table";
   } }, "Show as table");
 
-  root.append(plot, tableBox,
+  root.append(
+    lede,
+    plotBox, tableBox,
     h("div", { class: "rx-controls" }, h("label", {}, "Network size", pick), toggle),
-    readout,
-    h("p", { class: "rx-pe-note" }, "CIFAR-10 test accuracy, mean of 3 seeds. DLGN: the binary baseline, trained in the same codebase."));
+    account);
 
   // Two decimals for DLGN: its 512K mean gap is exactly 0.35, which the paper prints as 0.3.
   const gaps = (k, d) => ROWS.map((r) => fmt(r[k].gap.mean, d));
@@ -83,7 +91,7 @@ export function mount(root) {
   function legend() {
     const g = s("g", {});
     MODELS.forEach((m, i) => {
-      const ly = 12 + i * 18;
+      const ly = 8 + i * 17;
       g.append(s("text", { x: X0 - 34, y: ly, "dominant-baseline": "central", class: "rx-ink rx-label", text: m.long }));
       g.append(marker(m, X0 + 90, ly, false), s("text", { x: X0 + 99, y: ly, "dominant-baseline": "central", class: "rx-mute rx-label", text: "soft network" }));
       g.append(marker(m, X0 + 182, ly, true), s("text", { x: X0 + 191, y: ly, "dominant-baseline": "central", class: "rx-mute rx-label", text: "hardened circuit" }));
@@ -93,19 +101,19 @@ export function mount(root) {
 
   function drawPlot() {
     plot.replaceChildren(legend());
-    plot.append(s("text", { x: X0 - 34, y: YT - 14, class: "rx-mute rx-label", text: "test accuracy (%)" }));
+    plot.append(s("text", { x: X0 - 34, y: YT - 12, class: "rx-mute rx-label", text: "test accuracy (%)" }));
     const ax = x(ROWS[active].n);
-    plot.append(s("rect", { x: ax - 17, y: YT - 6, width: 34, height: YB - YT + 12, rx: 3, class: "rx-blank" }));
+    plot.append(s("rect", { x: ax - 17, y: YT - 4, width: 34, height: YB - YT + 8, rx: 3, class: "rx-blank" }));
     for (let a = 35; a <= 55; a += 5) {
       plot.append(
         s("line", { x1: X0, y1: y(a), x2: X1, y2: y(a), class: "rx-s-line", "stroke-width": 1, "stroke-opacity": 0.6 }),
         s("text", { x: X0 - 8, y: y(a), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-label", text: String(a) }));
     }
-    plot.append(s("text", { x: (X0 + X1) / 2, y: YB + 32, "text-anchor": "middle", class: "rx-mute rx-label", text: "neurons (log scale)" }));
+    plot.append(s("text", { x: (X0 + X1) / 2, y: YB + 29, "text-anchor": "middle", class: "rx-mute rx-label", text: "neurons (log scale)" }));
 
     ROWS.forEach((r, i) => {
       const cx = x(r.n);
-      plot.append(s("text", { x: cx, y: YB + 16, "text-anchor": "middle", class: i === active ? "rx-ink rx-label" : "rx-mute rx-label", text: sizeLabel(r.n) }));
+      plot.append(s("text", { x: cx, y: YB + 15, "text-anchor": "middle", class: i === active ? "rx-ink rx-label" : "rx-mute rx-label", text: sizeLabel(r.n) }));
     });
 
     // Bands first, then connectors, then marks, so no mark is hidden under another model's band.
@@ -122,7 +130,8 @@ export function mount(root) {
           } else {
             plot.append(marker(m, cx, y(d.soft.mean), false), marker(m, cx, y(d.circ.mean), true));
             if (m.key === "tlgn") {
-              plot.append(s("text", { x: cx + 7, y: y((d.soft.mean + d.circ.mean) / 2), "dominant-baseline": "central", class: "rx-ink rx-small", text: fmt(d.gap.mean, 1) }));
+              // outlined in the card's colour, so a grid line behind the number does not strike it through
+              plot.append(s("text", { x: cx + 7, y: y((d.soft.mean + d.circ.mean) / 2), "dominant-baseline": "central", class: "rx-ink rx-small rx-pe-s-surface", "paint-order": "stroke", "stroke-width": 3, "stroke-linejoin": "round", text: fmt(d.gap.mean, 1) }));
             }
           }
         }
@@ -132,24 +141,16 @@ export function mount(root) {
     ROWS.forEach((r, i) => {
       const prev = i ? (x(ROWS[i - 1].n) + x(r.n)) / 2 : X0;
       const next = i < ROWS.length - 1 ? (x(r.n) + x(ROWS[i + 1].n)) / 2 : X1;
-      plot.append(s("rect", { x: prev, y: YT - 6, width: next - prev, height: YB - YT + 30, class: "rx-pe-hit",
+      plot.append(s("rect", { x: prev, y: YT - 4, width: next - prev, height: YB - YT + 24, class: "rx-pe-hit",
         onmouseenter: () => { if (active !== i) { active = i; draw(); } } }));
     });
   }
 
-  function line(m, d) {
-    return h("div", {},
-      h("span", { class: "rx-dim", text: `${m.name} ` }),
-      `soft ${fmt(d.soft.mean, 2)} `, h("span", { class: "rx-dim", text: `(${span(d.soft)})` }),
-      ` · circuit ${fmt(d.circ.mean, 2)} `, h("span", { class: "rx-dim", text: `(${span(d.circ)})` }),
-      ` · gap ${fmt(d.gap.mean, 2)} pp `, h("span", { class: "rx-dim", text: `(${span(d.gap)})` }));
-  }
-
-  function drawReadout() {
-    const r = ROWS[active];
-    readout.replaceChildren(
-      h("div", {}, `${r.n.toLocaleString("en-US")} neurons`, h("span", { class: "rx-dim", text: " · test accuracy %, mean of 3 seeds (lowest to highest)" })),
-      ...MODELS.map((m) => line(m, r[m.key])));
+  function drawAccount() {
+    const r = ROWS[active], t = r.tlgn, d = r.dlgn;
+    account.replaceChildren(
+      `At ${r.n.toLocaleString("en-US")} neurons, ternary test accuracy is ${pc(t.soft)} soft and ${pc(t.circ)} hardened, a gap of ${fmt(t.gap.mean, 2)} points; binary is ${pc(d.soft)} soft and ${pc(d.circ)} hardened, a gap of ${fmt(d.gap.mean, 2)} points, `,
+      h("span", { class: "rx-dim", text: "mean of 3 seeds" }), ".");
   }
 
   function buildTable() {
@@ -166,7 +167,7 @@ export function mount(root) {
   function draw() {
     pick.value = String(active);
     drawPlot();
-    drawReadout();
+    drawAccount();
   }
 
   draw();

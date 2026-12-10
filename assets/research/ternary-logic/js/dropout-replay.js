@@ -76,19 +76,19 @@ function build(root, d) {
   // ------------------------------------------------------------------
   // top: trajectory 20, all five predicates present
 
-  const X0 = 112, P = 20, SZ = 18;
+  const X0 = 118, P = 18, SZ = 16;
   const cx = (t) => X0 + t * P;
-  const trace = s("svg", { viewBox: "0 0 560 274", role: "img" });
+  const trace = s("svg", { viewBox: "0 0 560 213", role: "img" });
   trace.append(
-    s("text", { x: 0, y: 12, class: "rx-ink rx-head", text: `S06, test trajectory ${d.trajectory}, all five predicates present` }),
-    s("text", { x: 0, y: 32, class: "rx-mute rx-small", text: "step" })
+    s("text", { x: 0, y: 11, class: "rx-ink rx-head", text: `S06, test trajectory ${d.trajectory}, all five predicates present` }),
+    s("text", { x: 0, y: 27, class: "rx-mute rx-small", text: "inputs, rounded at ±1/3" }),
+    s("text", { x: cx(19) + SZ + 8, y: 27, class: "rx-mute rx-small", text: "step" })
   );
   for (let t = 0; t < 20; t++) {
-    trace.append(s("text", { x: cx(t) + SZ / 2, y: 32, "text-anchor": "middle", class: "rx-mute rx-small", text: t }));
+    trace.append(s("text", { x: cx(t) + SZ / 2, y: 27, "text-anchor": "middle", class: "rx-mute rx-small", text: t }));
   }
-  trace.append(s("text", { x: 0, y: 49, class: "rx-mute rx-small", text: `inputs: predicates rounded to F, U, T at ±1/3, listed in the order they are dropped below` }));
   order.forEach((key, i) => {
-    const y = 55 + i * 21;
+    const y = 32 + i * P;
     trace.append(predLabel(0, y + SZ / 2, key));
     d.predicates[key].forEach((x, t) => {
       const v = tern(x);
@@ -98,8 +98,8 @@ function build(root, d) {
 
   const counts = {};
   trace.append(
-    s("text", { x: 0, y: 177, class: "rx-mute rx-small", text: "verdicts" }),
-    s("text", { x: 558, y: 177, "text-anchor": "end", class: "rx-mute rx-small", text: "equal to label" })
+    s("text", { x: 0, y: 135, class: "rx-mute rx-small", text: "verdicts" }),
+    s("text", { x: 558, y: 135, "text-anchor": "end", class: "rx-mute rx-small", text: "equal to label" })
   );
   const row = (y, name, vals, m) => {
     if (m) trace.append(marker(m, 5, y + SZ / 2), s("text", { x: 15, y: y + SZ / 2, "dominant-baseline": "central", class: "rx-ink rx-label", text: name }));
@@ -110,74 +110,90 @@ function build(root, d) {
       trace.append(s("text", { x: 558, y: y + SZ / 2, "text-anchor": "end", "dominant-baseline": "central", class: "rx-ink rx-num", text: `${counts[m]} / 20` }));
     }
   };
-  row(183, "label (CtQ)", d.label, null);
-  MONITORS.forEach(([m, name], i) => row(210 + i * 21, name, d[m], m));
+  row(140, "label (CtQ)", d.label, null);
+  MONITORS.forEach(([m, name], i) => row(159 + i * P, name, d[m], m));
   trace.setAttribute("aria-label", `Test trajectory ${d.trajectory} of specification S06 over 20 steps: the five predicate inputs, the label, and the verdicts of the three monitors with all predicates present. `
     + MONITORS.map(([m, name]) => `${name} equals the label at ${counts[m]} of 20 steps`).join(", ") + ".");
 
   // ------------------------------------------------------------------
-  // bottom: progressive dropout, test-set aggregate
+  // bottom: progressive dropout, test-set aggregate, one panel per rate.
+  // The panels sit side by side, or one above the other on a stage too
+  // narrow to keep two of them readable.
 
-  const PX0 = 80, PX1 = 520, PH = 96, TOPS = [64, 192];
-  const xs = (i) => PX0 + (i * (PX1 - PX0)) / 5;
-  const ys = (panel, v) => TOPS[panel] + (1 - v) * PH;
-  const drop = s("svg", { viewBox: "0 0 560 340", role: "img" });
-  const band = s("rect", { y: TOPS[0] - 8, width: 64, height: 268, rx: 4, class: "rx-blank" });
-  const ticks = [];
-  drop.append(
-    s("text", { x: 0, y: 12, class: "rx-ink rx-head", text: `Progressive dropout, all ${d.dropout.trajectories} test trajectories (${d.dropout.steps.toLocaleString("en-US")} steps)` }),
-    band
-  );
-  MONITORS.forEach(([m, name], i) => {
-    const x = 6 + i * 110;
-    drop.append(marker(m, x, 30), s("text", { x: x + 10, y: 30, "dominant-baseline": "central", class: "rx-ink rx-label", text: name }));
-  });
-  ["verdict preservation", "abstention: verdict Unknown"].forEach((title, panel) => {
-    drop.append(s("text", { x: 0, y: TOPS[panel] - 14, class: "rx-ink rx-label", text: title }));
-    for (const v of [0, 0.25, 0.5, 0.75, 1]) {
-      drop.append(
-        s("line", { x1: PX0 - 24, y1: ys(panel, v), x2: PX1 + 24, y2: ys(panel, v), class: "rx-s-line", "stroke-width": 1 }),
-        s("text", { x: PX0 - 30, y: ys(panel, v), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-small", text: `${v * 100}%` })
-      );
-    }
-  });
-  for (let i = 0; i < 6; i++) {
-    const a = s("text", { x: xs(i), y: 302, "text-anchor": "middle", class: "rx-label", text: i });
-    const b = s("text", { x: xs(i), y: 316, "text-anchor": "middle", class: "rx-small", text: i ? `+ ${NAMES[order[i - 1]][0]}` : "none" });
-    ticks.push([a, b]);
-    drop.append(a, b);
-  }
-  drop.append(s("text", { x: (PX0 + PX1) / 2, y: 334, "text-anchor": "middle", class: "rx-mute rx-small", text: "predicates replaced by Unknown, added left to right" }));
+  const PH = 64;
+  const WIDE = { w: 560, h: 143, left: [50, 336], top: [47, 47], step: 40, key: [357, 80, 14] };
+  const TALL = { w: 330, h: 292, left: [50, 50], top: [69, 182], step: 52, key: [6, 100, 36] };
+  const drop = s("svg", { role: "img" });
+  let g = null, bands, ticks;
+  const xs = (panel, i) => g.left[panel] + i * g.step;
+  const ys = (panel, v) => g.top[panel] + (1 - v) * PH;
 
-  for (const [m] of [MONITORS[2], MONITORS[0], MONITORS[1]]) {
-    ["pres", "abst"].forEach((key, panel) => {
-      const pts = d.dropout[m][key].map((v, i) => `${xs(i) + DODGE[m]},${ys(panel, v)}`).join(" ");
-      drop.append(s("polyline", { points: pts, class: `rx-none rx-s-${m}`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    });
-  }
-  for (const [m] of [MONITORS[2], MONITORS[0], MONITORS[1]]) {
-    ["pres", "abst"].forEach((key, panel) => {
-      d.dropout[m][key].forEach((v, i) => drop.append(marker(m, xs(i) + DODGE[m], ys(panel, v), { hollow: panel === 0 && i === 0 })));
-    });
-  }
-  drop.append(s("text", { x: xs(0) - 12, y: ys(0, 1) + 16, class: "rx-mute rx-small", text: "100% by definition" }));
-
-  const hit = s("rect", { x: PX0 - 44, y: TOPS[0] - 8, width: PX1 - PX0 + 88, height: 270, class: "rx-none", "pointer-events": "all" });
   const pick = (e) => {
     const r = drop.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 560;
-    set(Math.max(0, Math.min(5, Math.round(((x - PX0) / (PX1 - PX0)) * 5))));
+    const x = ((e.clientX - r.left) / r.width) * g.w;
+    const panel = x < (xs(0, 5) + g.left[1]) / 2 ? 0 : 1;
+    set(Math.max(0, Math.min(5, Math.round((x - g.left[panel]) / g.step))));
   };
-  hit.addEventListener("pointermove", pick);
-  hit.addEventListener("click", pick);
-  drop.append(hit);
+
+  function plots(geometry) {
+    g = geometry;
+    bands = g.top.map((top) => s("rect", { y: top - 8, width: 34, height: PH + 28, rx: 4, class: "rx-blank" }));
+    ticks = [];
+    drop.setAttribute("viewBox", `0 0 ${g.w} ${g.h}`);
+    drop.classList.toggle("rx-stacked", g === TALL);
+    drop.replaceChildren(
+      s("text", { x: 0, y: 18, class: "rx-ink rx-head", text: `Progressive dropout, all ${d.dropout.trajectories} test trajectories (${d.dropout.steps.toLocaleString("en-US")} steps)` }),
+      ...bands
+    );
+    MONITORS.forEach(([m, name], i) => {
+      const [x0, dx, y] = g.key, x = x0 + i * dx;
+      drop.append(marker(m, x, y), s("text", { x: x + 10, y, "dominant-baseline": "central", class: "rx-ink rx-label", text: name }));
+    });
+    ["verdict preservation", "abstention: verdict Unknown"].forEach((title, panel) => {
+      drop.append(s("text", { x: g.left[panel] - 18, y: g.top[panel] - 12, class: "rx-ink rx-label", text: title }));
+      for (const v of [0, 0.5, 1]) {
+        drop.append(
+          s("line", { x1: g.left[panel] - 18, y1: ys(panel, v), x2: xs(panel, 5) + 18, y2: ys(panel, v), class: "rx-s-line", "stroke-width": 1 }),
+          s("text", { x: g.left[panel] - 23, y: ys(panel, v), "text-anchor": "end", "dominant-baseline": "central", class: "rx-mute rx-small", text: `${v * 100}%` })
+        );
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = s("text", { x: xs(panel, i), y: g.top[panel] + PH + 15, "text-anchor": "middle", class: "rx-label", text: i });
+        ticks.push([a, i]);
+        drop.append(a);
+      }
+    });
+    // the axis title is one line under two panels and breaks in two under one
+    const axis = ["predicates replaced by Unknown, in the order", order.map((key) => NAMES[key][0]).join(", ")];
+    (g === TALL ? axis : [axis.join(" ")]).forEach((text, j) =>
+      drop.append(s("text", { x: g.w / 2, y: g.top[1] + PH + 29 + 12 * j, "text-anchor": "middle", class: "rx-mute rx-small", text })));
+
+    for (const [m] of [MONITORS[2], MONITORS[0], MONITORS[1]]) {
+      ["pres", "abst"].forEach((key, panel) => {
+        const pts = d.dropout[m][key].map((v, i) => `${xs(panel, i) + DODGE[m]},${ys(panel, v)}`).join(" ");
+        drop.append(s("polyline", { points: pts, class: `rx-none rx-s-${m}`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      });
+    }
+    for (const [m] of [MONITORS[2], MONITORS[0], MONITORS[1]]) {
+      ["pres", "abst"].forEach((key, panel) => {
+        d.dropout[m][key].forEach((v, i) => drop.append(marker(m, xs(panel, i) + DODGE[m], ys(panel, v), { hollow: panel === 0 && i === 0 })));
+      });
+    }
+    drop.append(s("text", { x: xs(0, 0) - 12, y: ys(0, 1) + 17, class: "rx-mute rx-small", text: "100% by definition" }));
+
+    const hit = s("rect", { x: g.left[0] - 20, y: g.top[0] - 8, width: xs(1, 5) + 40 - g.left[0], height: g.top[1] - g.top[0] + PH + 28, class: "rx-none", "pointer-events": "all" });
+    hit.addEventListener("pointermove", pick);
+    hit.addEventListener("click", pick);
+    drop.append(hit);
+  }
 
   // ------------------------------------------------------------------
-  // controls, readout, notes
+  // controls, the sentence, the values as a table
 
   const dropped = (n) => (n ? order.slice(0, n).map((key) => NAMES[key][0]).join(", ") : "none");
+  const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : a[0]);
   const slider = h("input", { type: "range", min: 0, max: 5, step: 1, value: 0, oninput: () => set(Number(slider.value)) });
-  const readout = h("div", { class: "rx-readout", "aria-live": "polite" });
+  const account = h("p", { class: "rx-account", "aria-live": "polite" });
 
   const short = { ctq: "CtQ", qtc: "QtC", rnn: "RNN" };
   const table = h("table", { class: "rx-table" },
@@ -198,28 +214,39 @@ function build(root, d) {
       tableBtn.textContent = tableBox.hidden ? "Show values as a table" : "Hide the table";
     } });
 
-  root.append(trace,
+  root.append(h("div", { class: "rx-scroll" }, trace),
     drop,
     h("div", { class: "rx-controls" }, h("label", {}, "Predicates dropped", slider), tableBtn),
-    readout,
+    account,
     tableBox);
 
+  let shown = null;
   function set(n) {
+    // a pointer crossing the plots asks for the same step many times over
+    if (n === shown) return;
+    shown = n;
     slider.value = n;
     slider.setAttribute("aria-valuetext", `${n} dropped: ${dropped(n)}`);
-    band.setAttribute("x", xs(n) - 32);
-    ticks.forEach(([a, b], i) => {
-      a.setAttribute("class", `rx-label ${i === n ? "rx-ink" : "rx-mute"}`);
-      b.setAttribute("class", `rx-small ${i === n ? "rx-ink" : "rx-mute"}`);
-    });
-    const line = (key) => MONITORS.map(([m]) => `${short[m]} ${pct(d.dropout[m][key][n])}`).join(" · ");
-    readout.replaceChildren(
-      h("div", {}, h("span", { class: "rx-dim", text: `${n} dropped (${dropped(n)})` })),
-      h("div", {}, h("span", { class: "rx-dim", text: "preservation: " }), n ? line("pres") : "100% for all three, by definition"),
-      h("div", {}, h("span", { class: "rx-dim", text: "abstention: " }), line("abst"))
-    );
-    drop.setAttribute("aria-label", `Progressive dropout over all ${d.dropout.trajectories} test trajectories. With ${n} predicates dropped (${dropped(n)}): preservation ${n ? line("pres") : "100% by definition"}; abstention ${line("abst")}.`);
+    bands.forEach((band, panel) => band.setAttribute("x", xs(panel, n) - 17));
+    ticks.forEach(([a, i]) => a.setAttribute("class", `rx-label ${i === n ? "rx-ink" : "rx-mute"}`));
+    const rates = (key) => list(MONITORS.map(([m]) => pct(d.dropout[m][key][n])));
+    const who = list(MONITORS.map(([m]) => short[m]));
+    const parts = n
+      ? ["With ", list(order.slice(0, n).map((key) => NAMES[key][0])), ` dropped, ${who} keep `, rates("pres"), " of their verdicts and answer Unknown at ", rates("abst"), " of steps."]
+      : ["With ", "all five predicates present", `, ${who} keep `, "100%", " of their verdicts by definition and answer Unknown at ", rates("abst"), " of steps."];
+    account.replaceChildren(...parts.map((text, i) => (i % 2 ? text : h("span", { class: "rx-dim", text }))));
+    drop.setAttribute("aria-label", `Progressive dropout over all ${d.dropout.trajectories} test trajectories. ${parts.join("")}`);
   }
 
-  set(0);
+  function fit() {
+    const geometry = root.clientWidth < 520 ? TALL : WIDE;
+    if (geometry === g) return;
+    plots(geometry);
+    const n = shown ?? 0;
+    shown = null;
+    set(n);
+  }
+
+  fit();
+  new ResizeObserver(fit).observe(root);
 }

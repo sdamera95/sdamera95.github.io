@@ -1,0 +1,27 @@
+/* softmax-gates figure. The page links every file in this folder, so every
+   rule is scoped to the figure's own classes. */
+
+.rx-sg .rx-controls {
+  margin-top: 0.5rem;
+}
+
+/* β runs from 0.60 to 18.00: a fixed width keeps the buttons in place */
+.rx-sg-beta {
+  min-width: 5.4em;
+  color: var(--rx-ink);
+  white-space: nowrap;
+}
+
+/* the gate count: a small muted label, then the formula and its values */
+.rx-sg-count {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--rx-ink);
+}
+
+.rx-sg-count .rx-dim {
+  margin-right: 0.7em;
+  font-size: 0.8rem;
+  color: var(--rx-mute);
+}

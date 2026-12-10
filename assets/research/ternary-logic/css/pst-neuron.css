@@ -1,0 +1,40 @@
+/* pst-neuron figure. The page links every file in this folder, so every
+   rule is scoped to the figure's own classes. */
+
+/* The heads of the three tables: each column starts where its table does in
+   the drawing below, which is 560 units wide with tables at 32, 224 and 416. */
+.rx-pn-heads {
+  display: grid;
+  grid-template-columns: calc(100% * 32 / 560) calc(100% * 192 / 560) calc(100% * 192 / 560) minmax(0, 1fr);
+  margin: 0.35rem 0 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--rx-ink);
+}
+
+.rx-pn-heads > span:first-child {
+  grid-column: 2;
+}
+
+.rx-pn .rx-controls {
+  margin-top: 0.5rem;
+}
+
+/* room for two lines, so the figure keeps its height while the sentence changes */
+.rx-pn .rx-account {
+  min-height: 2.9em;
+}
+
+/* on a phone the drawings keep a readable width and scroll sideways; the
+   heads keep the same width so that they stay over their tables */
+@media (max-width: 640px) {
+  .rx-pn-tables {
+    min-width: var(--rx-minw, 480px);
+  }
+
+  .rx-pn-heads {
+    font-size: 0.68rem;
+  }
+}

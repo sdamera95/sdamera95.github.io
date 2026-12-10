@@ -5,8 +5,10 @@
 // and the decided values F and T are incomparable (C:345, C:352-380).
 
 import { h, s, TRITS, cls, letter, numeral, word, cell } from "./core.js";
+import { setMath } from "../../common/js/math.js";
 
 const NOT = (a) => -a || 0; // || 0 turns −0 into 0
+const tex = (v) => (v > 0 ? "+1" : v < 0 ? "-1" : "0"); // a truth value inside a formula
 const CS = 30, STEP = 34; // cell size, and cell size plus gap
 
 // Node positions [x, y] in the two Hasse diagrams; larger values sit higher.
@@ -18,7 +20,9 @@ export function mount(root) {
 
   const tables = s("svg", { viewBox: "0 0 310 264", role: "img", style: "--rx-minw: 300px" });
   const orders = s("svg", { viewBox: "0 0 290 264", role: "img", style: "--rx-minw: 280px" });
-  const readout = h("div", { class: "rx-readout", "aria-live": "polite" });
+  // the three connectives at the chosen inputs, each a formula followed by its truth value's letter
+  const parts = [0, 1, 2].map(() => ({ f: h("span", { class: "rx-math" }), w: h("span", {}) }));
+  const readout = h("p", { class: "rx-account", "aria-live": "polite" }, ...parts.flatMap(({ f, w }) => [f, w]));
 
   const buttons = { a: [], b: [] };
   const row = (name) => h("div", { class: "rx-controls", role: "group", "aria-label": `input ${name}`, style: name === "b" ? "margin-top: 0.4rem" : null },
@@ -113,11 +117,15 @@ export function mount(root) {
       buttons.b[j].setAttribute("aria-pressed", v === b);
     });
     const and = Math.min(a, b), or = Math.max(a, b), na = NOT(a);
-    readout.replaceChildren(
-      `a ∧ b = min(${numeral(a)}, ${numeral(b)}) = ${numeral(and)}, ${letter(and)} · `,
-      `a ∨ b = max(${numeral(a)}, ${numeral(b)}) = ${numeral(or)}, ${letter(or)} · `,
-      `¬a = −(${numeral(a)}) = ${numeral(na)}, ${letter(na)}`
-    );
+    const lines = [
+      [`a \\wedge b = \\min(${tex(a)}, ${tex(b)}) = ${tex(and)}`, and],
+      [`a \\vee b = \\max(${tex(a)}, ${tex(b)}) = ${tex(or)}`, or],
+      [`\\neg a = -(${tex(a)}) = ${tex(na)}`, na],
+    ];
+    lines.forEach(([formula, v], i) => {
+      setMath(parts[i].f, formula);
+      parts[i].w.textContent = ` (${letter(v)})${i < 2 ? ", " : "."}`;
+    });
   }
 
   draw();

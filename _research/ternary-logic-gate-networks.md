@@ -5,7 +5,7 @@ description: Three-valued Logic Gate Circuits that can answer Unknown
 meta_description: "A guided account of polynomial surrogate training, recurrent ternary logic gate networks for temporal logic monitoring, differentiable ternary temporal logic, and ongoing work on solver-checked monitors for a quadruped."
 importance: 1
 listed: true
-papers: "NeuS 2026 · CDC 2026 · arXiv 2610.04662 · ongoing work"
+papers: "NeuS 2026 · CDC 2026 · arXiv 2610.04662 · arXiv 2612.22822"
 idea: "We train circuits of three-valued logic gates by gradient descent, with nine parameters per neuron reaching all 19,683 ternary gates. A recurrent circuit of these gates monitors temporal logic online and answers unknown when the logic says it must."
 collaborators:
   - { name: "Ryan Matheu", key: matheu }
@@ -215,6 +215,8 @@ The third value matters most in closed loop. A task that is not finished at the 
 
 ## Ongoing: longer horizons and an exact check
 
+<p class="rx-paper"><strong>Under review, 2026.</strong> <a href="https://arxiv.org/abs/2612.22822">arXiv:2612.22822</a></p>
+
 Our current work, on gated recurrent ternary logic gate networks (GR-DTLGN), extends the recurrent monitor to long windows, checks the hardened circuit exactly against a reference monitor, and moves to a harder testbed, the quadruped. The recorded runs are driven by a teacher policy that sees the terrain; a student policy distilled from it sees only depth images and its own joints.
 
 <figure class="rx-fig">
@@ -247,5 +249,6 @@ We pose the question to the Z3 solver by bounded model checking from the start s
 - S. S. Damera, R. Matheu, A. G. Puranic, J. S. Baras. *Polynomial surrogate training for differentiable ternary logic gate networks.* NeuS 2026. [arXiv:2603.00302](https://arxiv.org/abs/2603.00302). Code: [sdamera95/DiffTernLGN](https://github.com/sdamera95/DiffTernLGN).
 - S. S. Damera, R. Matheu, A. G. Puranic, J. S. Baras, C. Belta. *On the stability and realizability of recurrent polynomial surrogate ternary logic gate networks.* CDC 2026. [arXiv:2605.24649](https://arxiv.org/abs/2605.24649).
 - R. Matheu, S. S. Damera, J. S. Baras, C. Belta. *Differentiable ternary temporal logic semantics with polynomial surrogate networks.* Under review, 2026. [arXiv:2610.04662](https://arxiv.org/abs/2610.04662).
+- S. S. Damera, R. Matheu, J. S. Baras, C. Belta. *Runtime monitoring of robot behavior with model-checked differentiable ternary logic networks.* Under review, 2026. [arXiv:2612.22822](https://arxiv.org/abs/2612.22822).
 
 <script type="module" data-rx-area="ternary-logic" src="{{ '/assets/research/common/js/main.js' | relative_url }}"></script>
